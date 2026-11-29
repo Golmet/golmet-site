@@ -99,13 +99,18 @@
     <p class="gm-demo-done">{{ demo.done }}</p>
   </section>
 
-  <!-- ENGINES: credibilidade no meio da página -->
+  <!-- ENGINES: credibilidade no meio da página — faixa própria com fundo
+       de superfície e linhas de borda, sem flutuar entre o terminal e a
+       seção seguinte (29/11/2026). -->
   <section class="gm-engines" aria-label="Engines suportados">
-    <p class="gm-engines-label">{{ engines.label }}</p>
-    <div class="gm-engine-chips">
-      @for (engine of engines.engines; track engine) {
-        <span class="gm-engine-chip">{{ engine }}</span>
-      }
+    <div class="gm-engines-inner">
+      <h2 class="gm-engines-title">{{ engines.label }}</h2>
+      <p class="gm-engines-apoio">{{ engines.apoio }}</p>
+      <div class="gm-engine-chips">
+        @for (engine of engines.engines; track engine) {
+          <span class="gm-engine-chip">{{ engine }}</span>
+        }
+      </div>
     </div>
   </section>
 
@@ -116,11 +121,19 @@
       @for (item of differentiation.items; track item.title) {
         <article class="gm-diff-item">
           <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
+          <p class="gm-diff-item-text">
+            @for (seg of codeSegments(item.text); track $index) {
+              @if (seg.code) {
+                <code class="gm-code-inline">{{ seg.v }}</code>
+              } @else {
+                {{ seg.v }}
+              }
+            }
+          </p>
         </article>
       }
     </div>
-    <p class="gm-under-the-hood">{{ differentiation.underTheHood }}</p>
+    <a class="gm-diff-docs" [routerLink]="locale === 'pt-BR' ? '/docs/pt-br' : '/docs'">{{ differentiation.docsLabel }}</a>
   </section>
 
   <!-- JORNADA: 3 trilhas de adoção -->

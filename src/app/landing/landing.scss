@@ -213,13 +213,6 @@
 
 // ── CTAs ────────────────────────────────────────────────────────
 
-.gm-ctas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gm-space-2);
-  margin-top: 22px;
-}
-
 .gm-cta {
   border: 1px solid var(--gm-border);
   border-radius: var(--gm-radius);
@@ -232,34 +225,6 @@
 
 .gm-cta:hover {
   border-color: var(--gm-ouro);
-  color: var(--gm-ouro);
-}
-
-.gm-cta-primary {
-  background: var(--gm-ouro);
-  border-color: var(--gm-ouro);
-  color: var(--gm-obsidiana);
-  font-weight: 600;
-}
-
-.gm-cta-primary:hover {
-  background: #f0c262;
-  color: var(--gm-obsidiana);
-}
-
-.gm-copy {
-  background: var(--gm-code-chip);
-  border: 1px solid var(--gm-border);
-  border-left: none;
-  border-radius: 0 6px 6px 0;
-  color: var(--gm-text);
-  cursor: pointer;
-  font-size: 0.8rem;
-  padding: 0 12px;
-  white-space: nowrap;
-}
-
-.gm-copy:hover {
   color: var(--gm-ouro);
 }
 
@@ -305,6 +270,7 @@
   border: none;
   border-radius: 0;
   color: var(--gm-obsidiana);
+  cursor: pointer;
   font-size: 15px; // peso de CTA primário (feedback 28/11/2026)
   display: flex;
   align-items: center;
@@ -325,19 +291,6 @@
   outline-offset: 2px;
 }
 
-.gm-step-command {
-  background: var(--gm-code-bg);
-  border: 1px solid var(--gm-border);
-  border-radius: 6px 0 0 6px;
-  color: var(--gm-amber);
-  flex: 1;
-  font-size: 0.92rem;
-  min-width: 0;
-  overflow-x: auto;
-  padding: 7px 12px;
-  white-space: nowrap;
-}
-
 .gm-badge {
   background: rgba(255, 107, 53, 0.12);
   border: 1px solid var(--gm-amber);
@@ -354,7 +307,10 @@
 .gm-demo-done {
   color: var(--gm-text-muted);
   font-size: 0.95rem;
-  margin: 12px 0 0;
+  line-height: 1.5;
+  margin: 12px auto 0;
+  max-width: 42rem; // ~70 caracteres: sem palavra órfã na 2ª linha
+  text-wrap: pretty;
 }
 
 // ── Benefícios: simples, direto, limpo ──────────────────────────
@@ -560,26 +516,58 @@
   font-size: 0.9em; // não passa da altura da linha do texto ao redor
 }
 
-// ── Engines ─────────────────────────────────────────────────────
+// ── Engines: faixa própria com fundo de superfície ──────────────
+// Sem flutuar entre o terminal e a seção seguinte (29/11/2026):
+// fundo de superfície + linhas de borda, ~48px da legenda do terminal,
+// ~40px de respiro interno e ~64px até "Por que a doc não apodrece"
+// (48px de margem + 16px de gap do grid).
+.gm-engines {
+  background: var(--gm-surface);
+  border-radius: var(--gm-radius);
+  border-top: 1px solid var(--gm-border);
+  border-bottom: 1px solid var(--gm-border);
+  margin: 32px 0 0;
+  padding: 40px 0;
+}
+
+// O mesmo contêiner/borda esquerda das demais seções
+.gm-engines-inner {
+  padding: 0 var(--gm-space-3);
+}
+
+.gm-engines-title {
+  color: var(--gm-text);
+  font-size: clamp(1.125rem, 2vw, 1.25rem); // 18–20px
+  font-weight: 600;
+  margin: 0 0 var(--gm-space-1);
+}
+
+.gm-engines-apoio {
+  color: var(--gm-text-muted);
+  font-size: 0.9375rem; // 15px
+  line-height: 1.5;
+  margin: 0 0 var(--gm-space-3);
+}
 
 .gm-engine-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--gm-space-1);
+  flex-wrap: wrap; // quebra de linha permitida em mobile
+  gap: 12px;
 }
 
 .gm-engine-chip {
+  background-color: var(--gm-surface);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06));
   border: 1px solid var(--gm-border);
   border-radius: 999px;
   color: var(--gm-text);
-  font-size: 0.85rem;
-  padding: 4px 14px;
+  font-size: 0.9375rem; // 15px
+  padding: 10px 16px;
 }
 
-.gm-engines-label {
-  color: var(--gm-text-muted);
-  font-size: 0.95rem;
-  margin: 0 0 var(--gm-space-2);
+// A seção seguinte aproxima-se: 48 + 16 (gap do grid) = ~64px
+.gm-landing > .gm-engines + .gm-differentiation {
+  margin-top: 48px;
 }
 
 // ── Diferenciação ───────────────────────────────────────────────
@@ -609,18 +597,31 @@
 }
 
 .gm-diff-item p {
-  color: var(--gm-text);
-  font-size: 0.95rem;
+  color: var(--gm-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
   margin: 0;
 }
 
-.gm-under-the-hood {
-  border-top: 1px solid var(--gm-border);
-  color: var(--gm-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: var(--gm-space-2) 0 0;
-  padding-top: var(--gm-space-2);
+// Código inline nos cards: mono âmbar, um passo abaixo do texto — o mesmo
+// acabamento do golmet validate na legenda do bloco de evidência (29/11)
+.gm-code-inline {
+  color: var(--gm-ouro);
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.9em;
+}
+
+// Link "Detalhes na documentação" abaixo dos cards — pequeno, à esquerda
+.gm-diff-docs {
+  color: var(--gm-ouro);
+  display: inline-block;
+  font-size: 0.9rem;
+  margin-top: var(--gm-space-2);
+  text-decoration: none;
+}
+
+.gm-diff-docs:hover {
+  color: #f0c262;
 }
 
 // ── Jornada: 3 trilhas de adoção ────────────────────────────────
@@ -660,6 +661,10 @@
   font-size: 0.95rem;
   line-height: 1.55;
   margin: 0;
+  // Reserva 3 linhas: as primeiras caixas de comando das 3 trilhas começam
+  // na mesma altura, mesmo com taglines de comprimentos diferentes
+  min-height: 4.42rem;
+  text-wrap: balance;
 }
 
 .gm-track-head {
@@ -707,9 +712,15 @@
 }
 
 .gm-track-link {
-  color: var(--gm-amber);
+  color: var(--gm-ouro);
   font-size: 0.95rem;
   margin-top: auto;
+  text-decoration: none;
+}
+
+.gm-track-link:hover {
+  color: #f0c262;
+  text-decoration: underline;
 }
 
 // ── FAQ ─────────────────────────────────────────────────────────

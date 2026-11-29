@@ -71,12 +71,13 @@ export interface CopyTree {
     };
     readonly engines: {
       readonly label: string;
+      readonly apoio: string;
       readonly engines: readonly string[];
     };
     readonly differentiation: {
       readonly heading: string;
       readonly items: readonly { readonly title: string; readonly text: string }[];
-      readonly underTheHood: string;
+      readonly docsLabel: string;
     };
     readonly journey: {
       readonly heading: string;
@@ -117,6 +118,9 @@ export interface CopyTree {
     readonly title: string;
     readonly message: string;
     readonly hint: string;
+  };
+  readonly topButton: {
+    readonly label: string;
   };
   readonly footer: {
     readonly links: { readonly docs: string; readonly github: string; readonly npm: string };
@@ -231,6 +235,7 @@ const ptBR: CopyTree = {
     },
     engines: {
       label: 'Funciona com o seu agente',
+      apoio: 'Os requisitos ficam no seu git. Troque de engine sem migrar nada.',
       engines: ['OpenCode', 'Claude Code', 'Cursor', 'Codex', 'Gemini CLI', 'Copilot CLI', 'VS Code Copilot'],
     },
     differentiation: {
@@ -249,12 +254,11 @@ const ptBR: CopyTree = {
           text: 'Um binário determinístico valida estados e evidência. A verdade não depende só do prompt.',
         },
       ],
-      underTheHood:
-        'Sob o capô vivem o FORMATO, o contrato que define o projeto, o programa determinístico que confere tudo e a camada de inteligência artificial que executa o processo. Detalhes na documentação.',
+      docsLabel: 'Detalhes na documentação →',
     },
     journey: {
       heading: 'Sua jornada com o GOLMET',
-      note: 'Três trilhas. Todas começam com o mesmo comando.',
+      note: 'Três trilhas. Todas partem da mesma instalação.',
       badge: `v${CLI_VERSION}`,
       tracks: [
         {
@@ -270,12 +274,8 @@ const ptBR: CopyTree = {
               desc: 'Cria a pasta do seu produto com requisitos e decisões já estruturados.',
             },
             {
-              command: 'golmet status',
-              desc: 'Mostra o que já existe no projeto e o estado de cada parte.',
-            },
-            {
               command: 'golmet validate',
-              desc: 'Compara a documentação com o código e avisa se algo ficou para trás.',
+              desc: 'Valida a estrutura: cada regra com dono, estado e evidência.',
             },
           ],
           docPath: '/docs/pt-br/getting-started-5-minutes',
@@ -285,9 +285,18 @@ const ptBR: CopyTree = {
           title: 'Adotar no produto',
           tagline: 'Repo existente? O guardião lê o código e propõe as regras, e você confirma o que é verdade.',
           steps: [
-            { command: 'golmet doctor', desc: '' },
-            { command: 'golmet adopt .', desc: '' },
-            { command: 'golmet validate', desc: '' },
+            {
+              command: 'golmet doctor',
+              desc: 'Confere a instalação e aponta o que falta.',
+            },
+            {
+              command: 'golmet adopt .',
+              desc: 'Lê o código que já existe e mostra as regras de negócio escondidas nele.',
+            },
+            {
+              command: 'golmet validate',
+              desc: 'Valida a estrutura: cada regra com dono, estado e evidência.',
+            },
           ],
           docPath: '/docs/pt-br/concepts/reverse',
           docLabel: 'Do legado ao FORMATO →',
@@ -296,9 +305,18 @@ const ptBR: CopyTree = {
           title: 'Escala para o time',
           tagline: 'Onboarding do dev #2 sem manual, com clone, doctor e pack.',
           steps: [
-            { command: 'golmet pack', desc: '' },
-            { command: 'golmet doctor', desc: '' },
-            { command: 'clone + sync', desc: '' },
+            {
+              command: 'git clone <org-repo>',
+              desc: 'Herda o kit do Golmet e os requisitos versionados ao clonar a organização.',
+            },
+            {
+              command: 'golmet doctor',
+              desc: 'Confere a instalação e aponta o que falta.',
+            },
+            {
+              command: 'golmet pack add <org-repo>',
+              desc: 'Sincroniza e aplica o pack da org no config do engine.',
+            },
           ],
           docPath: '/docs/pt-br/concepts/organization',
           docLabel: 'Checklist do time →',
@@ -335,7 +353,7 @@ const ptBR: CopyTree = {
       heading: 'Cansado de doc em que ninguém confia?',
       text: 'Um comando. Um workspace. A verdade versionada no seu git.',
       command: 'npm i -g golmet-cli',
-      release: `v${CLI_VERSION} · Licença MIT · sem cadastro`,
+      release: `v${CLI_VERSION} · Licença MIT`,
     },
   },
   portal: {
@@ -354,6 +372,9 @@ const ptBR: CopyTree = {
     message:
       'Este endereço não existe no site. O guardião só afirma o que cita evidência.',
     hint: 'Use a busca ou volte pelos caminhos abaixo.',
+  },
+  topButton: {
+    label: 'Voltar ao topo',
   },
   footer: {
     links: {
@@ -471,6 +492,7 @@ const en: CopyTree = {
     },
     engines: {
       label: 'Works with your agent',
+      apoio: 'Your requirements live in your git. Switch engines without migrating anything.',
       engines: ['OpenCode', 'Claude Code', 'Cursor', 'Codex', 'Gemini CLI', 'Copilot CLI', 'VS Code Copilot'],
     },
     differentiation: {
@@ -489,12 +511,11 @@ const en: CopyTree = {
           text: "A deterministic binary validates states and evidence. Truth doesn't depend on the prompt alone.",
         },
       ],
-      underTheHood:
-        'Under the hood live the FORMAT, the contract that defines the project, the deterministic program that checks everything and the artificial intelligence layer that runs the process. Details in the docs.',
+      docsLabel: 'Details in the docs →',
     },
     journey: {
       heading: 'Your GOLMET journey',
-      note: 'Three tracks. All of them start with the same command.',
+      note: 'Three tracks. All of them start from the same install.',
       badge: `v${CLI_VERSION}`,
       tracks: [
         {
@@ -510,12 +531,8 @@ const en: CopyTree = {
               desc: 'Creates your product folder with requirements and decisions already structured.',
             },
             {
-              command: 'golmet status',
-              desc: 'Shows what already exists in the project and the state of each part.',
-            },
-            {
               command: 'golmet validate',
-              desc: 'Compares the documentation with the code and warns you if anything fell behind.',
+              desc: 'Validates structure: every rule has an owner, a state and evidence.',
             },
           ],
           docPath: '/docs/getting-started-5-minutes',
@@ -525,9 +542,18 @@ const en: CopyTree = {
           title: 'Adopt it on your product',
           tagline: 'Existing repo? The guardian reads the code and proposes the rules, and you confirm what is true.',
           steps: [
-            { command: 'golmet doctor', desc: '' },
-            { command: 'golmet adopt .', desc: '' },
-            { command: 'golmet validate', desc: '' },
+            {
+              command: 'golmet doctor',
+              desc: 'Checks the installation and points out what is missing.',
+            },
+            {
+              command: 'golmet adopt .',
+              desc: 'Reads your existing code and surfaces the business rules hidden in it.',
+            },
+            {
+              command: 'golmet validate',
+              desc: 'Validates structure: every rule has an owner, a state and evidence.',
+            },
           ],
           docPath: '/docs/concepts/reverse',
           docLabel: 'From legacy to FORMAT →',
@@ -536,9 +562,18 @@ const en: CopyTree = {
           title: 'Scale to the team',
           tagline: 'Dev #2 onboarding without a manual, with clone, doctor and pack.',
           steps: [
-            { command: 'golmet pack', desc: '' },
-            { command: 'golmet doctor', desc: '' },
-            { command: 'clone + sync', desc: '' },
+            {
+              command: 'git clone <org-repo>',
+              desc: 'Inherits the GOLMET kit and the versioned requirements when you clone the organization.',
+            },
+            {
+              command: 'golmet doctor',
+              desc: 'Checks the installation and points out what is missing.',
+            },
+            {
+              command: 'golmet pack add <org-repo>',
+              desc: 'Syncs and applies the org pack to your engine config.',
+            },
           ],
           docPath: '/docs/concepts/organization',
           docLabel: 'Team checklist →',
@@ -575,7 +610,7 @@ const en: CopyTree = {
       heading: 'Tired of docs nobody trusts?',
       text: 'One command. One workspace. Versioned truth in your git.',
       command: 'npm i -g golmet-cli',
-      release: `v${CLI_VERSION} · MIT license · no sign-up`,
+      release: `v${CLI_VERSION} · MIT license`,
     },
   },
   portal: {
@@ -593,6 +628,9 @@ const en: CopyTree = {
     title: 'Page not found',
     message: "This address doesn't exist on the site. The guardian only states what cites evidence.",
     hint: 'Use the search or go back through the paths below.',
+  },
+  topButton: {
+    label: 'Back to top',
   },
   footer: {
     links: {

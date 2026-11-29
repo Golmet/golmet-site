@@ -46,25 +46,26 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(compiled.querySelector('.gm-hero-actions a[href*="npmjs"]')).toBeNull();
   });
 
-  it('trilha "Testar hoje" absorve o quickstart: 4 passos com descrição e selo de versão', () => {
+  it('trilha "Testar hoje" absorve o quickstart: 3 passos com descrição e selo de versão', () => {
     const fixture = TestBed.createComponent(Landing);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     // card isolado "Como começar" não existe mais
     expect(compiled.querySelector('.gm-quickstart')).toBeNull();
-    // trilha 1: 4 passos (install, init, status, validate) com descrição curta
+    // trilha 1: 3 passos (install, init, validate — o status saiu: o
+    // validate já mostra o resultado) com descrição curta
     const firstTrackSteps = compiled.querySelectorAll('.gm-track:first-of-type .gm-track-cmd');
-    expect(firstTrackSteps.length).toBe(4);
+    expect(firstTrackSteps.length).toBe(3);
     expect(firstTrackSteps[0]?.textContent).toContain('npm i -g golmet-cli');
-    expect(compiled.querySelectorAll('.gm-track:first-of-type .gm-track-step-desc').length).toBe(4);
+    expect(compiled.querySelectorAll('.gm-track:first-of-type .gm-track-step-desc').length).toBe(3);
     // selo de versão migrou para o cabeçalho da trilha
     expect(compiled.querySelector('.gm-track .gm-badge')?.textContent).toContain(`v${CLI_VERSION}`);
     // comandos nas trilhas são conteúdo — sem botão de copiar
     expect(compiled.querySelectorAll('.gm-track .gm-copy').length).toBe(0);
   });
 
-  it('os comandos da trilha 1 espelham a demo interativa (mesma sequência)', () => {
+  it('os comandos da trilha 1 estão contidos na demo interativa (mesma ordem)', () => {
     const fixture = TestBed.createComponent(Landing);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -75,7 +76,10 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     const demoButtons = Array.from(compiled.querySelectorAll('.gm-term-step-cmd')).map(
       (el) => el.textContent?.trim(),
     );
-    expect(guideCommands).toEqual(demoButtons);
+    // a trilha 1 não tem o status (saiu no ajuste de contagem 3/3/3), mas
+    // os comandos que restaram aparecem na demo na mesma ordem
+    expect(demoButtons).toEqual(['npm i -g golmet-cli', 'golmet init nome-produto', 'golmet status', 'golmet validate']);
+    expect(guideCommands).toEqual(['npm i -g golmet-cli', 'golmet init nome-produto', 'golmet validate']);
   });
 
   it('demo interativa: revela a saída real passo a passo e permite recomeçar', async () => {
@@ -179,8 +183,9 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(compiled.querySelector('.gm-engine-chip')?.textContent).toContain('OpenCode');
     expect(compiled.querySelectorAll('.gm-diff-item').length).toBe(3);
     expect(compiled.querySelector('.gm-diff-item')?.textContent).toContain('Markdown in your git');
-    // FORMATO + KIT + RUNTIME condensados
-    expect(compiled.querySelector('.gm-under-the-hood')?.textContent).toContain('FORMAT');
+    // link "Detalhes na documentação" substituiu o parágrafo under-the-hood
+    expect(compiled.querySelector('.gm-diff-docs')?.textContent).toContain('Details in the docs');
+    expect(compiled.querySelector('.gm-under-the-hood')).toBeNull();
   });
 
   it('jornada: 3 trilhas com passos reais e links para a documentação', () => {
@@ -197,8 +202,10 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     });
     // trilhas começam com o mesmo comando real
     expect(compiled.textContent).toContain('npm i -g golmet-cli');
-    // trilhas 2 e 3 sem botão de copiar (comando é conteúdo)
-    expect(compiled.querySelectorAll('.gm-track:nth-of-type(2) .gm-track-step-desc').length).toBe(0);
+    // trilha 2: 3 comandos com descrição (3.2); validate com a descrição nova (3.3)
+    const track2Descs = compiled.querySelectorAll('.gm-track:nth-of-type(2) .gm-track-step-desc');
+    expect(track2Descs.length).toBe(3);
+    expect(track2Descs[2]?.textContent).toContain('Validates structure: every rule has an owner');
   });
 
   it('FAQ com 3 objeções respondidas antes do CTA final', () => {

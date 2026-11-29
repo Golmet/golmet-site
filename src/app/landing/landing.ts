@@ -46,4 +46,10 @@ export class Landing {
       })
       .catch(() => {});
   }
+
+  /** Divide uma string com crases em segmentos texto/código — o que está
+   * entre crases renderiza como código inline (29/11/2026). */
+  protected codeSegments(text: string): ReadonlyArray<{ code: boolean; v: string }> {
+    return text.split('`').map((v, i) => ({ code: i % 2 === 1, v }));
+  }
 }
