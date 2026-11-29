@@ -247,6 +247,132 @@
   color: var(--gm-amber);
 }
 
+// ── Float button "voltar ao topo" — O Guardião de Pedra (29/11/2026) ──
+// Redesenho estrutural (análise de causa raiz: 12 camadas disputando
+// 46px não liam como "rocha" — consolidado em 1 metáfora só). 4 placas
+// angulares baixo-poli (como uma gema cortada) com um VÃO real entre
+// elas — a mesma assinatura do Arki: as JUNTAS entre placas acendem em
+// lava dourada, não "rachaduras desenhadas por cima" de uma face sólida.
+// Uma única camada de glow atrás das placas é a luz inteira do sistema.
+//
+// Montagem: os pedaços caem no lugar vindos de cima com o vão aberto e a
+// luz no pico, quicam ao assentar e selam (vão fecha) enquanto a luz
+// esfria para o ember dormente.
+// Quebra: antecipação → o vão ESTALA aberto com a luz no pico (o "crack")
+// → HOLD breve (a pose que confirma "a pedra partiu") → as placas se
+// desprendem e CAEM pela gravidade (empurrão curto + aceleração vertical)
+// → a luz apaga por último.
+// prefers-reduced-motion: instantâneo, sem coreografia (ver app.ts).
+.gm-top-btn {
+  background: none;
+  border: none;
+  bottom: 24px;
+  cursor: pointer;
+  height: 58px;
+  padding: 0;
+  position: fixed;
+  right: 24px;
+  // Pré-hidratação/prerender: oculto até o gsap assumir (autoAlpha).
+  visibility: hidden;
+  width: 58px;
+  z-index: 30;
+}
+
+.gm-top-btn:focus-visible {
+  outline: 2px solid var(--gm-text);
+  outline-offset: 2px;
+}
+
+.gm-top-btn:hover.is-visible {
+  filter: brightness(1.12);
+}
+
+// A luz entre as placas — ÚNICA camada de glow do sistema, atrás de
+// tudo. Mesma pegada da pedra (inset 0) e núcleo pequeno com cauda longa:
+// as rochas dominam, a luz só aparece pelos vãos e um filete de borda.
+.gm-glow {
+  background: radial-gradient(
+    circle,
+    #fff6d8 0%,
+    #ffd980 14%,
+    #f2ab36 32%,
+    rgba(226, 118, 36, 0.55) 56%,
+    rgba(210, 96, 28, 0.18) 80%,
+    rgba(200, 88, 24, 0) 100%
+  );
+  border-radius: 50%;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+// As 4 placas: facetas baixo-poli de um sólido cortado. O hub (ponto
+// onde as fraturas se encontram) é DESCENTRALIZADO e as bordas entre
+// placas são SERRILHADAS — fratura irregular de pedra, não um cruz
+// simétrico. Cada placa tem tom de faceta PRÓPRIO (luz de cima-esquerda)
+// e um realce rasante — é isso que dá volume (box-shadow/border não
+// servem aqui: o clip-path corta tudo que fica fora do polígono).
+// transform-origin no centroide de cada placa: é a escala que abre o
+// vão (quebra) e fecha (montagem).
+.gm-plate {
+  inset: 0;
+  position: absolute;
+}
+
+.gm-plate-a {
+  background:
+    radial-gradient(ellipse 75% 55% at 34% 24%, rgba(240, 236, 226, 0.2), transparent 62%),
+    linear-gradient(150deg, #3a424c 0%, #22272f 48%, #14181e 100%);
+  clip-path: polygon(56% 44%, 50% 2%, 83.94% 16.06%, 98% 50%, 74% 54%, 62% 62%);
+  transform-origin: 70.5% 38%;
+}
+
+.gm-plate-b {
+  background:
+    radial-gradient(ellipse 60% 50% at 68% 28%, rgba(255, 214, 130, 0.12), transparent 60%),
+    linear-gradient(215deg, #333a44 0%, #1e232b 50%, #11151b 100%);
+  clip-path: polygon(62% 62%, 74% 54%, 98% 50%, 83.94% 83.94%, 50% 98%, 46% 72%);
+  transform-origin: 69% 70%;
+}
+
+.gm-plate-c {
+  background:
+    radial-gradient(ellipse 65% 50% at 30% 70%, rgba(233, 230, 223, 0.1), transparent 60%),
+    linear-gradient(35deg, #2e353e 0%, #1b2028 55%, #0e1218 100%);
+  clip-path: polygon(46% 72%, 50% 98%, 16.06% 83.94%, 2% 50%, 28% 48%, 44% 60%);
+  transform-origin: 31% 69%;
+}
+
+.gm-plate-d {
+  background:
+    radial-gradient(ellipse 62% 58% at 30% 30%, rgba(240, 236, 226, 0.22), transparent 64%),
+    linear-gradient(325deg, #3c444e 0%, #232931 50%, #151a21 100%);
+  clip-path: polygon(44% 60%, 28% 48%, 2% 50%, 16.06% 16.06%, 50% 2%, 56% 44%);
+  transform-origin: 33% 36%;
+}
+
+// ── Chevron dourado ──────────────────────────────────────────────
+// Sombra escura atrás: o vértice das fraturas fica exatamente sob a
+// seta e é o ponto mais largo do vão — sem o contraste, a luz ofusca o
+// ícone no repouso.
+.gm-chevron {
+  align-items: center;
+  color: var(--gm-ouro);
+  display: flex;
+  filter: drop-shadow(0 1px 3px rgba(10, 12, 16, 0.95)) drop-shadow(0 0 2px rgba(10, 12, 16, 0.9));
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+@media (max-width: 719px) {
+  .gm-top-btn {
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
 // Mobile (≤719px): mesmo recuo de 20px da landing no footer.
 @media (max-width: 719px) {
   .gm-footer-grid {

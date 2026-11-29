@@ -64,3 +64,23 @@
     </p>
   </div>
 </footer>
+<button
+  type="button"
+  class="gm-top-btn"
+  (click)="toTop()"
+  [attr.aria-label]="copy.topButton.label"
+>
+  <!-- Redesenho estrutural (29/11/2026): 4 placas facetadas com vão real
+       entre elas + 1 camada de glow só — a assinatura do Arki (juntas que
+       acendem), não rachaduras desenhadas por cima de uma face sólida. -->
+  <span class="gm-glow" aria-hidden="true"></span>
+  <span class="gm-plate gm-plate-a" aria-hidden="true"></span>
+  <span class="gm-plate gm-plate-b" aria-hidden="true"></span>
+  <span class="gm-plate gm-plate-c" aria-hidden="true"></span>
+  <span class="gm-plate gm-plate-d" aria-hidden="true"></span>
+  <span class="gm-chevron" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </span>
+</button>
