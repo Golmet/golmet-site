@@ -52,12 +52,14 @@
 }
 
 .gm-terminal-body {
-  // Corpo protagonista: nunca colapsa (o terminal nasce vazio na auto-demo)
-  // e usa fonte de leitura real — 0.82rem era pequeno para a peça central.
+  // Fonte de leitura real — 0.82rem era pequeno para a peça central.
+  // Sem min-height alta (29/11/2026): o espaço sobrando abaixo da última
+  // linha de saída não passa de ~1 linha de código — o corpo cresce COM
+  // a saída (auto-height), e o min-height só garante o respiro mínimo.
   font-size: 0.95rem;
   line-height: 1.6;
   margin: 0;
-  min-height: clamp(16rem, 32vw, 22rem);
+  min-height: 4.25rem;
   overflow-x: auto;
   padding: 1.25rem;
 }
@@ -137,6 +139,8 @@
   border-color: var(--gm-amber);
   color: var(--gm-amber);
 }
+
+// (animação de quebra/remonte das rochas: testada e removida a pedido do operador 28/11/2026)
 
 .gm-term-reset {
   background: none;
