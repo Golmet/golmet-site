@@ -12,7 +12,10 @@
       [class.gm-t-fix]="line.kind === 'fix'"
       [class.gm-t-blank]="line.kind === 'blank'"
     >{{ line.text || ' ' }}</span>
-}@if (visibleLines().length === 0) {<span class="gm-t-idle">❯ clique em um comando abaixo para rodar</span>
+}@if (visibleLines().length === 0) {<span class="gm-t-idle">❯ clique em um comando abaixo para rodar<span
+      class="gm-t-cursor"
+      aria-hidden="true"
+    ></span></span>
 }</code></pre>
   <div class="gm-terminal-steps" role="group" aria-label="Rodar comandos do kit — saída real">
     @for (step of steps; track step.command; let i = $index) {

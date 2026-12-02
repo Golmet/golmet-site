@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, inject, NgZone, OnDestroy, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Terminal } from '../shared/terminal/terminal';
@@ -16,8 +16,9 @@ import { COPY, Locale } from '../shared/copy/copy';
   styleUrl: './landing.scss',
   templateUrl: './landing.html',
 })
-export class Landing {
+export class Landing implements AfterViewInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
+  private readonly zone = inject(NgZone);
 
   /** locale da rota ativa — / e /pt-BR usam o MESMO componente (RN-011-1). */
   protected readonly locale: Locale = (this.route.snapshot.data['locale'] ?? 'en') as Locale;
@@ -45,6 +46,46 @@ export class Landing {
         setTimeout(() => this.copiedStep.set(null), 2000);
       })
       .catch(() => {});
+  }
+
+  /** Observador do reveal discreto (29/11/2026) — desconectado no destroy. */
+  private revealObserver?: IntersectionObserver;
+
+  /**
+   * Reveal: aplica o estado escondido SÓ no cliente após hidratar e revela
+   * cada seção uma vez ao entrar na viewport. Guardas: reduced motion (o
+   * conteúdo nunca é escondido), IntersectionObserver ausente (ambientes de
+   * teste/legado) e SSR (ngAfterViewInit não roda no servidor).
+   */
+  ngAfterViewInit(): void {
+    const reduceMotion =
+      typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || typeof IntersectionObserver === 'undefined') return;
+
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (targets.length === 0) return;
+
+    this.zone.runOutsideAngular(() => {
+      this.revealObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('gm-reveal-in');
+            this.revealObserver?.unobserve(entry.target); // uma vez só
+          }
+        },
+        // revela cedo o suficiente para o fade começar dentro da viewport
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      );
+      targets.forEach((el) => {
+        el.classList.add('gm-reveal-init');
+        this.revealObserver?.observe(el);
+      });
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.revealObserver?.disconnect();
   }
 
   /** Divide uma string com crases em segmentos texto/código — o que está

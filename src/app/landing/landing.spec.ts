@@ -46,6 +46,41 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(compiled.querySelector('.gm-hero-actions a[href*="npmjs"]')).toBeNull();
   });
 
+  it('hero vivo: camadas decorativas fora da árvore acessível e valores estáticos', () => {
+    const fixture = TestBed.createComponent(Landing);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    // o img da Arki segue acessível (o aria-hidden é POR camada decorativa,
+    // nunca no stage que a contém — o leitor de tela continua lendo o alt)
+    const img = compiled.querySelector('.gm-hero-arki');
+    expect(img?.getAttribute('aria-hidden')).toBeNull();
+
+    // glow + pulso da joia: aria-hidden direto; brasas: cobertas pela
+    // camada ancestral aria-hidden (o atributo não precisa se repetir)
+    const decor = compiled.querySelectorAll('.gm-arki-glow, .gm-gem-pulse');
+    expect(decor.length).toBe(2);
+    decor.forEach((el) => expect(el.getAttribute('aria-hidden')).toBe('true'));
+
+    // 8 brasas com valores escritos à mão (sem Math.random na renderização):
+    // atrasos distintos, 4 shapes de janela visível, todas dentro da camada
+    // aria-hidden que as esconde do leitor de tela
+    const embers = compiled.querySelectorAll<HTMLElement>('.gm-ember');
+    expect(embers.length).toBe(8);
+    embers.forEach((el) => {
+      expect(el.closest('.gm-ember-layer')?.getAttribute('aria-hidden')).toBe('true');
+    });
+    const delays = Array.from(embers).map((el) => el.style.getPropertyValue('--delay'));
+    expect(new Set(delays).size).toBe(8);
+    const names = Array.from(embers).map((el) => el.style.getPropertyValue('--kf'));
+    expect(new Set(names).size).toBe(4); // 4 shapes de janela visível (dur/20)
+
+    // H1 em dois tempos: 1ª frase no span dourado, 2ª em span próprio —
+    // a entrada só da segunda não muda o texto acessível do h1
+    expect(compiled.querySelector('.gm-hl')?.textContent?.length).toBeGreaterThan(0);
+    expect((compiled.querySelector('.gm-title-follow')?.textContent ?? '').length).toBeGreaterThan(0);
+  });
+
   it('trilha "Testar hoje" absorve o quickstart: 3 passos com descrição e selo de versão', () => {
     const fixture = TestBed.createComponent(Landing);
     fixture.detectChanges();
@@ -61,6 +96,8 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(compiled.querySelectorAll('.gm-track:first-of-type .gm-track-step-desc').length).toBe(3);
     // selo de versão migrou para o cabeçalho da trilha
     expect(compiled.querySelector('.gm-track .gm-badge')?.textContent).toContain(`v${CLI_VERSION}`);
+    // selo da camada experimental na trilha "Adotar no produto"
+    expect(compiled.querySelectorAll('.gm-track')[1]?.querySelector('.gm-badge')?.textContent).toContain('Experimental');
     // comandos nas trilhas são conteúdo — sem botão de copiar
     expect(compiled.querySelectorAll('.gm-track .gm-copy').length).toBe(0);
   });
@@ -208,15 +245,17 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(track2Descs[2]?.textContent).toContain('Validates structure: every rule has an owner');
   });
 
-  it('FAQ com 3 objeções respondidas antes do CTA final', () => {
+  it('FAQ responde as objeções antes do CTA final (10 perguntas)', () => {
     const fixture = TestBed.createComponent(Landing);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     const items = compiled.querySelectorAll('.gm-faq-item');
-    expect(items.length).toBe(3);
+    expect(items.length).toBe(10);
     expect(items[0].querySelector('summary')).not.toBeNull();
-    expect(compiled.textContent).toContain(COPY.en.landing.faq.items[2].question);
+    // primeira objeção (LLM/API) e última pergunta prática (uninstall)
+    expect(compiled.textContent).toContain(COPY.en.landing.faq.items[0].question);
+    expect(compiled.textContent).toContain(COPY.en.landing.faq.items[9].question);
   });
 
   it('CTA final como pergunta + link externo + comando copiável', async () => {

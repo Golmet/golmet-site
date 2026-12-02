@@ -30,7 +30,7 @@
   gap: 4px;
   padding: var(--gm-space-2) var(--gm-space-3);
   text-decoration: none;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--motion-fast) ease;
 }
 
 .gm-doc-pager-card:hover {

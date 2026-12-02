@@ -99,7 +99,7 @@ details.gm-toc-group + details.gm-toc-group {
   content: '›';
   display: inline-block;
   margin-left: 6px;
-  transition: transform 0.15s ease;
+  transition: transform var(--motion-fast) ease;
 }
 
 details[open] > .gm-toc-group-name::after {
@@ -223,8 +223,8 @@ details[open] > .gm-toc-group-name::after {
   padding: 4px 12px;
   text-decoration: none;
   transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
+    color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease;
 }
 
 .gm-docs-toc-link {

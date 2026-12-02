@@ -21,10 +21,17 @@
   --gm-space-4: 3rem;
   --gm-radius: 8px;
 
-  // Tipografia — escala única de h2 (auditoria M-03)
+  // Tipografia - escala única de h2 (auditoria M-03)
   // Escala tipográfica equilibrada (feedback do operador 27/11/2026):
   // H2 sobe para fechar o salto vs H1 (2.7× → 1.9×)
   --gm-h2: clamp(1.3rem, 2.6vw, 1.55rem);
+
+  // Movimento (01/12/2026 — análise de polimento): micro = hovers e
+  // feedback, base = aberturas discretas, slow = reveals. Valores únicos
+  // de uma só ocorrência (200/260/450ms) ficam literais junto do uso.
+  --motion-fast: 150ms;
+  --motion-base: 300ms;
+  --motion-slow: 500ms;
 
   // Código e terminal (auditoria M-04 — cores fora de tokens)
   --gm-code-bg: #0f1114;
@@ -201,7 +208,7 @@ body {
   }
 
   tbody tr {
-    transition: background-color 0.15s ease;
+    transition: background-color var(--motion-fast) ease;
   }
 
   tbody tr:hover {
@@ -219,3 +226,105 @@ body {
     white-space: nowrap;
   }
 }
+
+// ── Keyframes das brasas do hero (globais de propósito) ──────────
+// O encapsulado Emulated do Angular renomeia @keyframes declarados em
+// estilos de componente (_ngcontent-..._nome) e reescreve referências
+// literais na mesma compilação — mas a referência via custom property
+// inline (--kf) não é reescrita. Os nomes precisam existir sem prefixo,
+// então os 4 shapes vivem aqui e o landing.scss só aponta via var().
+// Referência visual: brasas sobem uma vez por ciclo mestre de 20s
+// (padrão periódico — no máximo 3 visíveis simultâneas, provado por
+// varredura do ciclo; detalhes em landing.scss).
+@keyframes gm-ember-a {
+  0% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  3% {
+    opacity: 0.8;
+  }
+
+  18% {
+    animation-timing-function: ease-in;
+    opacity: 0.8;
+  }
+
+  25%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--rise) * -1));
+  }
+}
+
+@keyframes gm-ember-b {
+  0% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  3% {
+    opacity: 0.8;
+  }
+
+  24% {
+    animation-timing-function: ease-in;
+    opacity: 0.8;
+  }
+
+  30%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--rise) * -1));
+  }
+}
+
+@keyframes gm-ember-c {
+  0% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  4% {
+    opacity: 0.8;
+  }
+
+  34% {
+    animation-timing-function: ease-in;
+    opacity: 0.8;
+  }
+
+  40%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--rise) * -1));
+  }
+}
+
+@keyframes gm-ember-d {
+  0% {
+    animation-timing-function: ease-out;
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  4% {
+    opacity: 0.8;
+  }
+
+  39% {
+    animation-timing-function: ease-in;
+    opacity: 0.8;
+  }
+
+  45%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--rise) * -1));
+  }
+}
+

@@ -52,6 +52,11 @@
   gap: var(--gm-space-3);
   justify-items: center;
   text-align: center;
+  // O glow respirando da Arki é maior que o stage (inset -12%) e, em telas
+  // estreitas, passa da borda da página. clip barre a pintura horizontal sem
+  // criar scroll container (overflow hidden converteria overflow-y em auto);
+  // o drop-shadow vertical da pedra não é afetado.
+  overflow-x: clip;
 }
 
 .gm-hero-copy {
@@ -105,6 +110,35 @@
   margin-top: 24px;
 }
 
+// ── Entrada completa do hero (J, 01/12/2026) ────────────────────
+// O H1 tem dois tempos; subtítulo e ações entram na MESMA linguagem
+// (450ms/6px ease-out) em cascata — antes elas poupadam na tela. Reduced
+// motion: instantâneo (bloco no fim do arquivo).
+.gm-sub,
+.gm-hero-actions {
+  animation: gm-hero-rise 450ms ease-out both;
+}
+
+.gm-sub {
+  animation-delay: 230ms;
+}
+
+.gm-hero-actions {
+  animation-delay: 330ms;
+}
+
+@keyframes gm-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 // "Ver no GitHub" na mesma altura do bloco de instalação (46px)
 .gm-hero-actions .gm-cta {
   display: inline-flex;
@@ -112,14 +146,146 @@
   height: 46px;
 }
 
-.gm-hero-arki {
-  border-radius: var(--gm-radius);
-  filter: drop-shadow(0 16px 36px rgba(255, 107, 53, 0.22));
-  height: auto;
+// ── Hero vivo: camadas decorativas da Arki (29/11/2026) ─────────
+// Estado estático (sem animação / prefers-reduced-motion) = hero anterior,
+// IDÊNTICO: a animação só acrescenta. Só opacity/transform animados; tudo
+// decorativo é aria-hidden + pointer-events: none; sem CLS; o LCP não
+// muda (mesmo src, mesmo tamanho, mesmo carregamento da imagem).
+
+// O stage herda o box do img (lugar no grid + tetos) — o layout estático
+// não muda de posição nem de tamanho.
+.gm-arki-stage {
   justify-self: center;
   max-height: 320px;
+  position: relative;
+}
+
+.gm-hero-arki {
+  border-radius: var(--gm-radius);
+  display: block;
+  filter: drop-shadow(0 16px 36px rgba(255, 107, 53, 0.22));
+  height: auto;
+  max-height: 320px;
   object-fit: contain;
+  position: relative; // acima do glow
   width: auto;
+  z-index: 1;
+}
+
+// A1 — brilho respirando atrás da Arki. O drop-shadow estático continua;
+// o glow novo fica BEM DENTRO do quadrado do asset (raio visível ~25% do
+// box, a zero antes das bordas) — um halo maior revelava o quadrado da
+// imagem (feedback do operador 29/11/2026). Intensidade discreta para não
+// dobrar o brilho da pedra.
+.gm-arki-glow {
+  animation: gm-glow-breathe 5.5s ease-in-out alternate infinite;
+  background: radial-gradient(ellipse 36% 36% at 50% 58%, rgba(255, 107, 53, 0.3) 0%, rgba(255, 107, 53, 0) 70%);
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+@keyframes gm-glow-breathe {
+  from {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: scale(1.07);
+  }
+}
+
+// A2 — pulso da joia da testa. Posição medida por scan de pixels do asset:
+// centro ~(46%, 19%) da imagem — em % do contêiner para acompanhar
+// qualquer tamanho.
+.gm-gem-pulse {
+  animation: gm-gem-breathe 3.2s ease-in-out alternate infinite;
+  background: radial-gradient(circle, rgba(232, 180, 74, 0.9) 0%, rgba(232, 180, 74, 0) 70%);
+  border-radius: 50%;
+  height: 11%;
+  left: 46%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 19%;
+  transform: translate(-50%, -50%);
+  width: 11%;
+  z-index: 3;
+}
+
+@keyframes gm-gem-breathe {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.35;
+  }
+}
+
+// A3 — brasas esparsas. Período mestre de 20s: cada brasa sobe UMA vez por
+// ciclo e o padrão é exatamente periódico — a varredura do ciclo completo
+// prova no máximo 3 visíveis simultâneas (desktop e mobile). Subidas de
+// 5–9s: a janela visível de cada shape de keyframe = dur/20 do ciclo.
+// --dur/--delay/--kf/posição ficam estáticos no HTML, escritos à mão
+// (sem Math.random — sem divergência de hidratação).
+.gm-ember-layer {
+  inset: 0;
+  // Brasas não vazam para o texto; o clip é irmão do img, não ancestral,
+  // então o drop-shadow estático da pedra não é cortado.
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.gm-ember {
+  animation: var(--kf) 20s linear var(--delay) infinite;
+  background: var(--c);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--c); // estático — brilho sem animar filter
+  height: var(--size);
+  left: var(--x);
+  opacity: 0; // antes do 1º ciclo e entre ciclos: invisível
+  top: var(--y);
+  width: var(--size);
+}
+
+// Os 4 shapes de keyframe (janela visível = dur/20 do ciclo) vivem em
+// src/styles.scss — globais de propósito: o encapsulado Emulated do
+// Angular renomeia keyframes de componente, quebrando a referência via
+// var(--kf) inline. Shapes: A = 25% (5s) · B = 30% (6s) · C = 40% (8s)
+// · D = 45% (9s).
+
+// Mobile parte de 5 brasas; as 3 restantes entram no desktop (≥900px).
+.gm-e4,
+.gm-e6,
+.gm-e7 {
+  display: none;
+}
+
+// A4 — H1 em dois tempos: 1ª linha imediata; 2ª entra com fade+rise.
+// fill both: antes do atraso a 2ª linha fica invisível (entrada real).
+.gm-title-follow {
+  animation: gm-title-rise 450ms ease-out 150ms both;
+  display: inline-block; // transform não se aplica a inline puro
+}
+
+@keyframes gm-title-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 // Desktop (≥900px): texto à esquerda, Arki à direita, stats banda larga.
@@ -143,11 +309,22 @@
   // com teto para não crescer demais em monitores grandes. 440px = presença
   // máxima (decisão do operador 28/11/2026 — o vão pós-ações volta a ~109px,
   // tradeoff aceito: ela é o melhor ativo visual da página).
-  .gm-hero-arki {
+  .gm-arki-stage {
     align-self: stretch;
     height: 100%;
     max-height: 440px;
     padding: 12px 0;
+  }
+
+  .gm-hero-arki {
+    height: 100%; // preenche o content box do stage (definido pelo stretch)
+    max-height: none; // o teto agora é do stage
+  }
+
+  .gm-e4,
+  .gm-e6,
+  .gm-e7 {
+    display: block; // 8 brasas no desktop (5 no mobile)
   }
 }
 
@@ -221,6 +398,7 @@
   font-weight: 500;
   padding: 12px 24px;
   text-decoration: none;
+  transition: border-color var(--motion-fast) ease-out, color var(--motion-fast) ease-out;
 }
 
 .gm-cta:hover {
@@ -278,11 +456,33 @@
   font-weight: 600;
   min-width: 96px;
   padding: 0 18px;
+  transition: background-color var(--motion-fast) ease-out, color var(--motion-fast) ease-out;
 }
 
 .gm-install-copy:hover {
   background: #f0c262;
   color: var(--gm-obsidiana);
+}
+
+// Feedback tátil da cópia: o rótulo vira "Copiado" e o botão pulsa uma vez.
+// A classe gm-copied vai e volta (copiedStep reseta em 2s) — o pulso
+// re-dispara a cada cópia.
+.gm-install-copy.gm-copied {
+  animation: gm-copied-pulse 260ms ease-out;
+}
+
+@keyframes gm-copied-pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 // Foco por teclado: dourado some sobre o botão dourado — usa o claro do tema.
@@ -618,6 +818,7 @@
   font-size: 0.9rem;
   margin-top: var(--gm-space-2);
   text-decoration: none;
+  transition: color var(--motion-fast) ease-out;
 }
 
 .gm-diff-docs:hover {
@@ -716,6 +917,7 @@
   font-size: 0.95rem;
   margin-top: auto;
   text-decoration: none;
+  transition: color var(--motion-fast) ease-out;
 }
 
 .gm-track-link:hover {
@@ -729,6 +931,22 @@
   display: grid;
   gap: var(--gm-space-1);
   margin-top: var(--gm-space-2);
+  // Interpolação de height até 'auto': sem suporte, a abertura fica
+  // instantânea (comportamento atual) — degradação graciosa.
+  interpolate-size: allow-keywords;
+}
+
+// Abertura animada do FAQ: o conteúdo cresce 300ms em vez de pular.
+// ::details-content só existe onde há suporte — nos outros browsers a
+// regra é descartada inteira e o <details> nativo segue igual.
+.gm-faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size var(--motion-base) ease-out, content-visibility 300ms allow-discrete;
+}
+
+.gm-faq-item[open]::details-content {
+  block-size: auto;
 }
 
 .gm-faq-item {
@@ -744,6 +962,7 @@
   font-weight: 600;
   list-style: none;
   padding: 14px 16px;
+  transition: color var(--motion-fast) ease-out;
 }
 
 .gm-faq-item summary::-webkit-details-marker {
@@ -755,10 +974,12 @@
   content: '+';
   float: right;
   font-weight: 700;
+  transition: transform 200ms ease-out;
 }
 
 .gm-faq-item[open] summary::after {
-  content: '−';
+  // '+' rotaciona para '×': o glifo não troca, só gira (29/11/2026)
+  transform: rotate(45deg);
 }
 
 .gm-faq-item summary:hover {
@@ -826,4 +1047,68 @@
   color: var(--gm-amber);
   font-size: 0.95rem;
   margin: 0;
+}
+
+// ── Reveal discreto (29/11/2026) ────────────────────────────────
+// Seções nascem visíveis (SSR/sem-JS nunca escondem conteúdo); o JS do
+// componente aplica gm-reveal-init APÓS hidratar e troca por gm-reveal-in
+// quando a seção entra na viewport — uma vez só, fade+rise, sem CLS.
+// Reduced motion: o JS nem aplica as classes (guard no matchMedia).
+.gm-reveal-init {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.gm-reveal-init.gm-reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--motion-slow) ease-out, transform var(--motion-slow) ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+// Cascata das trilhas só no grid lado a lado: empilhado no mobile, cada
+// card já entra naturalmente escalonado pelo scroll — o delay inline
+// composto deixava a 3ª trilha 240ms lenta depois de visível.
+@media (max-width: 899px) {
+  .gm-reveal-init.gm-reveal-in {
+    transition-delay: 0ms;
+  }
+}
+
+// Reduced motion por último: vence a cascata contra os overrides acima.
+// Sem camadas nem coreografia — o hero fica IDÊNTICO ao estado estático
+// anterior (o drop-shadow da pedra permanece; glow/brasas/joia saem).
+@media (prefers-reduced-motion: reduce) {
+  .gm-arki-glow,
+  .gm-ember,
+  .gm-gem-pulse {
+    display: none;
+  }
+
+  .gm-title-follow {
+    animation: none;
+  }
+
+  // Entrada do hero (J): subtítulo/ações instantâneos
+  .gm-sub,
+  .gm-hero-actions {
+    animation: none;
+  }
+
+  .gm-install-copy.gm-copied {
+    animation: none;
+  }
+
+  .gm-faq-item summary::after,
+  .gm-faq-item summary,
+  .gm-cta,
+  .gm-install-copy,
+  .gm-diff-docs,
+  .gm-track-link {
+    transition: none;
+  }
+
+  .gm-faq-item::details-content {
+    transition: none;
+  }
 }

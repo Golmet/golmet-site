@@ -3,14 +3,15 @@
   <!-- HERO: headline com apelo + Arki + stats reais + ação primária -->
   <section class="gm-hero">
     <div class="gm-hero-copy">
-      <h1><span class="gm-hl">{{ copy.titleLead }}</span> {{ copy.titleFollow }}</h1>
-      <p class="gm-sub">{{ copy.sub }}</p>
+      <h1><span class="gm-hl">{{ copy.titleLead }}</span> <span class="gm-title-follow">{{ copy.titleFollow }}</span></h1>
+      <p class="gm-sub" data-reveal>{{ copy.sub }}</p>
       <div class="gm-hero-actions">
         <div class="gm-install-block">
           <code class="gm-install-command">{{ copy.install.command }}</code>
           <button
             type="button"
             class="gm-install-copy"
+            [class.gm-copied]="copiedStep() === 'hero'"
             (click)="copyStep({ title: 'hero', command: copy.install.command })"
             [attr.aria-label]="'Copiar ' + copy.install.command"
           >
@@ -20,17 +21,31 @@
         <a class="gm-cta" href="https://github.com/Golmet/golmet-cli" target="_blank" rel="noopener">{{ ctas.github }}</a>
       </div>
     </div>
-    <img
-      class="gm-hero-arki"
-      src="branding/arki-hero.webp"
-      width="640"
-      height="640"
-      alt="Arki, o golem guardião de obsidiana — mascote do GOLMET"
-      loading="eager"
-      decoding="async"
-      fetchpriority="high"
-    />
-    <dl class="gm-stats">
+    <span class="gm-arki-stage">
+      <span class="gm-arki-glow" aria-hidden="true"></span>
+      <span class="gm-ember-layer" aria-hidden="true">
+        <span class="gm-ember gm-e1" style="--x: 34%; --y: 74%; --dx: -18px; --rise: 190px; --dur: 5s; --delay: 0.5s; --kf: gm-ember-a; --size: 3px; --c: #ff6b35"></span>
+        <span class="gm-ember gm-e2" style="--x: 52%; --y: 82%; --dx: 10px; --rise: 150px; --dur: 6s; --delay: 2.8s; --kf: gm-ember-b; --size: 2px; --c: #e8b44a"></span>
+        <span class="gm-ember gm-e3" style="--x: 64%; --y: 68%; --dx: -8px; --rise: 170px; --dur: 6s; --delay: 5.5s; --kf: gm-ember-b; --size: 4px; --c: #ff6b35"></span>
+        <span class="gm-ember gm-e4" style="--x: 44%; --y: 79%; --dx: 22px; --rise: 200px; --dur: 8s; --delay: 8s; --kf: gm-ember-c; --size: 3px; --c: #e8b44a"></span>
+        <span class="gm-ember gm-e5" style="--x: 58%; --y: 78%; --dx: -14px; --rise: 160px; --dur: 9s; --delay: 11s; --kf: gm-ember-d; --size: 3px; --c: #ff6b35"></span>
+        <span class="gm-ember gm-e6" style="--x: 38%; --y: 66%; --dx: 12px; --rise: 210px; --dur: 6s; --delay: 14s; --kf: gm-ember-b; --size: 2px; --c: #ff6b35"></span>
+        <span class="gm-ember gm-e7" style="--x: 68%; --y: 80%; --dx: -22px; --rise: 140px; --dur: 5s; --delay: 17.5s; --kf: gm-ember-a; --size: 2px; --c: #e8b44a"></span>
+        <span class="gm-ember gm-e8" style="--x: 47%; --y: 70%; --dx: -6px; --rise: 220px; --dur: 5s; --delay: 0s; --kf: gm-ember-a; --size: 2px; --c: #e8b44a"></span>
+      </span>
+      <img
+        class="gm-hero-arki"
+        src="branding/arki-hero.webp"
+        width="640"
+        height="640"
+        alt="Arki, o golem guardião de obsidiana — mascote do GOLMET"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <span class="gm-gem-pulse" aria-hidden="true"></span>
+    </span>
+    <dl class="gm-stats" data-reveal style="--reveal-delay: 450ms">
       @for (stat of copy.stats; track stat.label) {
         <div class="gm-stat">
           <dt class="gm-stat-value">{{ stat.value }}</dt>
@@ -41,7 +56,7 @@
   </section>
 
   <!-- BENEFÍCIOS: simples, direto, limpo -->
-  <section class="gm-benefits" aria-label="O que o Golmet resolve">
+  <section class="gm-benefits" aria-label="O que o Golmet resolve" data-reveal>
     <h2 class="gm-benefits-title">{{ benefits.heading }}</h2>
     <div class="gm-benefit-grid">
       @for (item of benefits.items; track item.title) {
@@ -56,7 +71,7 @@
   <!-- TECNICO: como funciona por dentro, para quem já se convenceu -->
   <!-- Grid plano: [card | texto] e [seta | vazio] alternados — a seta é uma
        linha própria de altura fixa, centrada no vão entre os cards. -->
-  <section class="gm-tech" aria-label="Como o Golmet funciona por dentro">
+  <section class="gm-tech" aria-label="Como o Golmet funciona por dentro" data-reveal>
     <h2 class="gm-tech-heading">{{ tech.heading }}</h2>
     <div class="gm-tech-stack">
       @for (layer of tech.layers; track layer.name; let i = $index) {
@@ -93,7 +108,7 @@
   </section>
 
   <!-- DEMO: o visitante RODA os comandos e vê a saída real -->
-  <section class="gm-demo" id="gm-demo" aria-label="O produto em ação">
+  <section class="gm-demo" id="gm-demo" aria-label="O produto em ação" data-reveal>
     <h2>{{ demo.heading }}</h2>
     <app-terminal />
     <p class="gm-demo-done">{{ demo.done }}</p>
@@ -102,7 +117,7 @@
   <!-- ENGINES: credibilidade no meio da página — faixa própria com fundo
        de superfície e linhas de borda, sem flutuar entre o terminal e a
        seção seguinte (29/11/2026). -->
-  <section class="gm-engines" aria-label="Engines suportados">
+  <section class="gm-engines" aria-label="Engines suportados" data-reveal>
     <div class="gm-engines-inner">
       <h2 class="gm-engines-title">{{ engines.label }}</h2>
       <p class="gm-engines-apoio">{{ engines.apoio }}</p>
@@ -115,7 +130,7 @@
   </section>
 
   <!-- DIFERENCIAÇÃO -->
-  <section class="gm-differentiation" aria-label="Diferenciação">
+  <section class="gm-differentiation" aria-label="Diferenciação" data-reveal>
     <h2>{{ differentiation.heading }}</h2>
     <div class="gm-diff-items">
       @for (item of differentiation.items; track item.title) {
@@ -138,15 +153,18 @@
 
   <!-- JORNADA: 3 trilhas de adoção -->
   <section class="gm-journey" id="gm-jornada" aria-label="Jornada de adoção">
-    <h2>{{ journey.heading }}</h2>
-    <p class="gm-section-note">{{ journey.note }}</p>
+    <h2 data-reveal>{{ journey.heading }}</h2>
+    <p class="gm-section-note" data-reveal>{{ journey.note }}</p>
     <div class="gm-track-grid">
       @for (track of journey.tracks; track track.title; let i = $index) {
-        <article class="gm-track">
+        <article class="gm-track" data-reveal [style.--reveal-delay]="80 * i + 'ms'">
           <div class="gm-track-head">
             <h3>{{ track.title }}</h3>
             @if (i === 0) {
               <span class="gm-badge">{{ journey.badge }}</span>
+            }
+            @if (track.badge) {
+              <span class="gm-badge">{{ track.badge }}</span>
             }
           </div>
           <p class="gm-track-tagline">{{ track.tagline }}</p>
@@ -167,7 +185,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="gm-faq" aria-label="Perguntas frequentes">
+  <section class="gm-faq" aria-label="Perguntas frequentes" data-reveal>
     <h2>{{ faq.heading }}</h2>
     <div class="gm-faq-list">
       @for (item of faq.items; track item.question) {
@@ -180,13 +198,13 @@
   </section>
 
   <!-- CTA FINAL como pergunta -->
-  <section class="gm-final-cta" aria-label="Comece hoje">
+  <section class="gm-final-cta" aria-label="Comece hoje" data-reveal>
     <h2>{{ finalCta.heading }}</h2>
     <p>{{ finalCta.text }}</p>
     <div class="gm-final-actions">
       <div class="gm-install-block">
         <code class="gm-install-command">{{ finalCta.command }}</code>
-        <button type="button" class="gm-install-copy" (click)="copyStep({ title: 'final', command: finalCta.command })" aria-label="Copiar comando de instalação">
+        <button type="button" class="gm-install-copy" [class.gm-copied]="copiedStep() === 'final'" (click)="copyStep({ title: 'final', command: finalCta.command })" aria-label="Copiar comando de instalação">
           {{ copiedStep() === 'final' ? ctas.copied : ctas.copy }}
         </button>
       </div>
