@@ -66,13 +66,23 @@ export class App implements OnDestroy {
   protected readonly lang = inject(LangService);
   protected readonly locales = LOCALES;
 
-  /** Estado lógico do botão "voltar ao topo" — aparece após ~480px. */
+  /** Estado lógico do botão "voltar ao topo" - aparece após ~480px. */
   protected readonly showTop = signal(false);
+
+  /** Header sticky: classe .gm-scrolled para o fundo translúcido. */
+  private syncHeader(): void {
+    this.host.nativeElement
+      .querySelector('.gm-header')
+      ?.classList.toggle('gm-scrolled', window.scrollY > 8);
+  }
 
   /** A coreografia visual é da timeline GSAP (app.scss só posiciona). */
   private breakTl: gsap.core.Timeline | null = null;
   private assembleTl: gsap.core.Timeline | null = null;
-  private readonly onScroll = (): void => this.syncTopButton();
+  private readonly onScroll = (): void => {
+    this.syncHeader();
+    this.syncTopButton();
+  };
 
   /** Locale da rota ativa — reativo à navegação (RN-011). */
   protected readonly activeLocale = toSignal(
@@ -101,6 +111,8 @@ export class App implements OnDestroy {
     // sem disparar CD a cada frame.
     afterNextRender(() => {
       if (!isPlatformBrowser(this.platformId)) return;
+      // Header sticky: estado correto já no load (refresh no meio da página)
+      this.syncHeader();
       const btn = this.topBtn();
       if (!btn) return;
       this.ngZone.runOutsideAngular(() => {

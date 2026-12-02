@@ -10,6 +10,21 @@
 .gm-header {
   border-bottom: 1px solid var(--gm-border);
   padding: var(--gm-space-2) 0;
+  // Navbar permanente (análise de polimento 01/12/2026, aprovada):
+  // o acesso a Docs/GitHub/idioma acompanha toda a rolagem. Abaixo do
+  // Guardião (z 30) na pilha de flutuantes.
+  position: sticky;
+  top: 0;
+  transition: background-color var(--motion-fast) ease-out;
+  z-index: 20;
+}
+
+// Rolou? Fundo translúcido + blur para o conteúdo passar por baixo do nav
+// sem vazar pelas letras. A borda inferior já existe no estado base.
+.gm-header.gm-scrolled {
+  // obsidiana translúcida (#1a1d21 a 88%)
+  backdrop-filter: blur(8px);
+  background: rgba(26, 29, 33, 0.88);
 }
 
 // O padding horizontal vive no inner (border-box 1120px), assim a marca
@@ -54,6 +69,7 @@
   font-weight: 500;
   padding: 8px 12px;
   text-decoration: none;
+  transition: background-color var(--motion-fast) ease-out, color var(--motion-fast) ease-out;
 }
 
 .gm-nav a:hover {
@@ -128,6 +144,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   padding: 5px 8px;
+  transition: color var(--motion-fast) ease-out;
   white-space: nowrap;
 }
 
@@ -213,6 +230,7 @@
   font-size: 1rem;
   text-decoration: none;
   padding: 6px 10px;
+  transition: background-color var(--motion-fast) ease-out, color var(--motion-fast) ease-out;
 }
 
 .gm-footer-links a:hover {
@@ -241,6 +259,7 @@
 .gm-footer-copyright a {
   color: var(--gm-text-muted);
   text-decoration: none;
+  transition: color var(--motion-fast) ease-out;
 }
 
 .gm-footer-copyright a:hover {
@@ -272,6 +291,7 @@
   padding: 0;
   position: fixed;
   right: 24px;
+  transition: filter var(--motion-fast) ease-out;
   // Pré-hidratação/prerender: oculto até o gsap assumir (autoAlpha).
   visibility: hidden;
   width: 58px;
@@ -385,3 +405,4 @@
     padding-right: 20px;
   }
 }
+
