@@ -89,6 +89,8 @@ export interface CopyTree {
         readonly steps: readonly { readonly command: string; readonly desc: string }[];
         readonly docPath: string;
         readonly docLabel: string;
+        // Selo opcional por trilha (ex.: camada experimental)
+        readonly badge?: string;
       }[];
     };
     readonly faq: {
@@ -229,7 +231,7 @@ const ptBR: CopyTree = {
         },
         {
           title: 'Sistema legado deixa de ser uma caixa preta',
-          text: 'O Golmet lê o código que já existe e mostra as regras de negócio escondidas nele, cada uma com o arquivo e a linha. Você confirma o que é verdade, e o time segue com uma base que todo mundo entende.',
+          text: 'O Golmet lê o código que já existe e mostra as regras de negócio escondidas nele, cada uma com o arquivo e a linha. Você confirma o que é verdade, e o time segue com uma base que todo mundo entende. (Camada em experimentação e melhorias.)',
         },
       ],
     },
@@ -283,6 +285,7 @@ const ptBR: CopyTree = {
         },
         {
           title: 'Adotar no produto',
+          badge: 'Em experimentação',
           tagline: 'Repo existente? O guardião lê o código e propõe as regras, e você confirma o que é verdade.',
           steps: [
             {
@@ -341,6 +344,49 @@ const ptBR: CopyTree = {
         {
           question: 'Quanto custa?',
           answer: 'Nada. Licença MIT no GitHub, binário nativo no npm. Sem plano e sem cadastro.',
+        },
+        {
+          question: 'E se a documentação divergir do código?',
+          answer:
+            'O validate bloqueia. Cada regra carrega dono, estado e evidência — `[arquivo:linha @hash]` — e exit ' +
+            'diferente de zero trava o merge no CI. Divergência vira erro antes da produção, não nota de rodapé.',
+        },
+        {
+          question: 'Funciona com projeto legado?',
+          answer:
+            'Sim — com transparência: a camada de engenharia reversa ainda está em fase de experimentação e ' +
+            'melhorias. Ela lê o código congelado e documenta o que ele é — modelos, contratos e regras, toda ' +
+            'afirmação com evidência. O que existe entra como candidato a confirmar, nunca como palpite do modelo.',
+        },
+        {
+          question: 'Como escala para o time?',
+          answer:
+            'O kit vive num repositório da organização: o dev #2 herda requisitos, normas e conhecimento ' +
+            'acumulado ao clonar. Sem manual e sem ilhas — o que um projeto aprende, os outros herdam.',
+        },
+        {
+          question: 'O que preciso ter instalado?',
+          answer:
+            'Node e npm. `npm i -g golmet-cli` e um comando de instalação configuram engine, skills e catálogo ' +
+            'MCP. O modo testado de ponta a ponta: Opencode + perfil completo.',
+        },
+        {
+          question: 'Preciso de algum serviço na nuvem?',
+          answer:
+            'Não. Os dados são lidos localmente — o Golmet materializa skills no engine e lê o seu projeto na ' +
+            'sua máquina. Sem cadastro e sem serviço para manter.',
+        },
+        {
+          question: 'Como atualizo o Golmet?',
+          answer:
+            '`golmet upgrade` atualiza a instalação Go/binário; via npm, `npm update -g golmet-cli`. A atualização ' +
+            'é por sua mão — nada de update automático.',
+        },
+        {
+          question: 'Como desinstalo?',
+          answer:
+            '`golmet uninstall` remove por camadas, descobrindo o estado real do manifest e do engine. Tudo sai ' +
+            'por padrão — menos o repositório do pack, que nunca é tocado.',
         },
       ],
     },
@@ -486,7 +532,7 @@ const en: CopyTree = {
         },
         {
           title: 'Legacy systems stop being a black box',
-          text: 'GOLMET reads the existing code and surfaces the business rules hidden in it, each one with its file and line. You confirm what is true, and the team moves forward on a base everyone understands.',
+          text: 'GOLMET reads the existing code and surfaces the business rules hidden in it, each one with its file and line. You confirm what is true, and the team moves forward on a base everyone understands. (This layer is experimental and under active improvement.)',
         },
       ],
     },
@@ -540,6 +586,7 @@ const en: CopyTree = {
         },
         {
           title: 'Adopt it on your product',
+          badge: 'Experimental',
           tagline: 'Existing repo? The guardian reads the code and proposes the rules, and you confirm what is true.',
           steps: [
             {
@@ -598,6 +645,49 @@ const en: CopyTree = {
         {
           question: 'How much does it cost?',
           answer: 'Nothing. MIT license on GitHub, native binary on npm. No plan and no signup.',
+        },
+        {
+          question: 'What if the documentation diverges from the code?',
+          answer:
+            'validate blocks it. Every rule carries an owner, a state and evidence — `[file:line @hash]` — and a ' +
+            'non-zero exit stops the merge in CI. Divergence becomes an error before production, not a footnote.',
+        },
+        {
+          question: 'Does it work with a legacy project?',
+          answer:
+            'Yes — with transparency: the reverse engineering layer is still experimental and under active ' +
+            'improvement. It reads the frozen code and documents what it IS — models, contracts and rules, ' +
+            'every claim with evidence. What exists enters as a candidate to confirm, never as a model guess.',
+        },
+        {
+          question: 'How does it scale to a team?',
+          answer:
+            'The kit lives in an organization repository: dev #2 inherits requirements, rules and accumulated ' +
+            'knowledge by cloning. No manual and no islands — what one project learns, the others inherit.',
+        },
+        {
+          question: 'What do I need installed?',
+          answer:
+            'Node and npm. `npm i -g golmet-cli` plus one install command sets up engine, skills and the MCP ' +
+            'catalog. The end-to-end tested mode: Opencode + full profile.',
+        },
+        {
+          question: 'Do I need any cloud service?',
+          answer:
+            'No. Data is read locally — GOLMET materializes skills into the engine and reads your project from ' +
+            'your machine. No signup and no service to maintain.',
+        },
+        {
+          question: 'How do I update GOLMET?',
+          answer:
+            '`golmet upgrade` updates the Go/binary installation; on npm, `npm update -g golmet-cli`. Updates are ' +
+            'on your hand — nothing automatic.',
+        },
+        {
+          question: 'How do I uninstall?',
+          answer:
+            '`golmet uninstall` removes layer by layer, discovering the real state from the manifest and engine ' +
+            'config. Everything goes by default — except the pack repository, which is never touched.',
         },
       ],
     },
