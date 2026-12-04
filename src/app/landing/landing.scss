@@ -102,6 +102,12 @@
   max-width: 34rem;
 }
 
+// A marca no fecho do sub: dourado + negrito, o único destaque do parágrafo
+.gm-sub-brand {
+  color: var(--gm-ouro);
+  font-weight: 700;
+}
+
 .gm-hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -580,6 +586,8 @@
   text-align: left;
 }
 
+// Card compacto só com o nome (veto do operador 03/12/2026: descrição
+// dentro do card); descrição na coluna da direita, empilha no mobile.
 .gm-tech-stack {
   align-items: center;
   display: grid;
@@ -598,9 +606,7 @@
   border: 1px solid var(--gm-border);
   border-left: 3px solid var(--gm-ouro);
   border-radius: var(--gm-radius);
-  display: grid;
-  gap: 2px;
-  padding: 10px 16px;
+  padding: 18px 16px;
 }
 
 .gm-tech-layer-name {
@@ -609,12 +615,7 @@
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-}
-
-.gm-tech-layer-role {
-  color: var(--gm-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  text-transform: uppercase;
 }
 
 .gm-tech-text {

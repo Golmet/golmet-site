@@ -29,7 +29,7 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(img!.getAttribute('loading')).toBe('eager');
     // headline em ouro, sem badge de release na dobra
     expect(compiled.querySelector('.gm-hero-badge')).toBeNull();
-    expect(compiled.querySelector('.gm-hl')?.textContent).toContain('Every AI writes code');
+    expect(compiled.querySelector('.gm-hl')?.textContent).toContain('AI multiplied the code');
     // stats reais, nada de ROI inventado
     const stats = compiled.querySelectorAll('.gm-stat');
     expect(stats.length).toBe(4);
@@ -160,21 +160,25 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(buttons[0].disabled).toBeFalsy();
   });
 
-  it('tecnico: card por camada com texto ao lado, setas e evidência', () => {
+  it('tecnico: card por camada (nome uppercase, sem descricao), setas e evidencia', () => {
     const fixture = TestBed.createComponent(Landing);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
+    // 3 camadas, só o nome em uppercase no card (papel removido — veto do
+    // operador 03/12/2026); descrição na coluna da direita
+    const names = Array.from(compiled.querySelectorAll('.gm-tech-layer-name')).map((el) => el.textContent?.trim());
+    expect(names).toEqual(['Methodology', 'CLI', 'Agentic Workflow']);
+    expect(compiled.querySelectorAll('.gm-tech-layer-role').length).toBe(0);
     const text = Array.from(compiled.querySelectorAll('.gm-tech-text'))
       .map((el) => el.textContent)
       .join(' ');
+    expect(compiled.querySelectorAll('.gm-tech-text').length).toBe(3);
+    // descrição FORA do card, na coluna da direita (veto do operador)
+    expect(compiled.querySelectorAll('.gm-tech-layer .gm-tech-text').length).toBe(0);
     expect(text).toContain('Lives in your git');
-    expect(text).toContain('deterministic binary');
+    expect(text).toContain('validates the Methodology');
     expect(text).toContain('guided by the gm-* skills');
-    // conteúdo removido no refactor 27/11 não volta
-    expect(text).not.toContain('cognitive load');
-    expect(text).not.toContain('reference companies');
-    expect(text).not.toContain('automated check');
 
     // setas com semântica do árbitro + bloco de evidência com divergência
     const section = compiled.querySelector('.gm-tech')!.textContent ?? '';
@@ -306,7 +310,7 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('.gm-hero h1')?.textContent).toContain('Toda IA escreve código');
+    expect(compiled.querySelector('.gm-hero h1')?.textContent).toContain('A IA multiplicou o código');
     expect(compiled.textContent).toContain('comandos lançados');
     expect(compiled.querySelector('.gm-track .gm-badge')?.textContent).toContain(`v${CLI_VERSION}`);
     // trilha 1 com docs localizadas

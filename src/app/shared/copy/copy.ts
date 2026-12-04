@@ -39,7 +39,8 @@ export interface CopyTree {
     readonly hero: {
       readonly titleLead: string;
       readonly titleFollow: string;
-      readonly sub: string;
+      readonly subLead: string;
+      readonly subBrand: string;
       readonly install: { readonly command: string };
       readonly stats: readonly { readonly value: string; readonly label: string }[];
     };
@@ -52,7 +53,6 @@ export interface CopyTree {
       readonly arrows: readonly { readonly text: string; readonly code: string }[];
       readonly layers: readonly {
         readonly name: string;
-        readonly role: string;
         readonly text: string;
       }[];
       readonly evidence: {
@@ -136,12 +136,11 @@ export interface CopyTree {
 const ptBR: CopyTree = {
   landing: {
     hero: {
-      titleLead: 'Toda IA escreve código.',
-      titleFollow: 'Nenhuma responde por ele.',
-      sub:
-        'O Golmet é um workflow agêntico de desenvolvimento de software: requisitos versionados que o ' +
-        'agente é obrigado a seguir, evidência de arquivo e hash em cada regra, e validate bloqueando ' +
-        'divergência antes da produção.',
+      titleLead: 'A IA multiplicou o código.',
+      titleFollow: 'Falta multiplicar você.',
+      subLead:
+        'Enquanto você lê isso, alguém produziu uma sprint inteira sozinho. Não foi talento. Foi',
+      subBrand: 'Golmet.',
       install: { command: 'npm i -g golmet-cli' },
       stats: [
         { value: '18', label: 'comandos lançados' },
@@ -163,25 +162,22 @@ const ptBR: CopyTree = {
       layers: [
         {
           name: 'Metodologia',
-          role: 'o contrato',
           text:
             'A especificação do projeto: arquivos markdown com estados, transições e responsável por cada regra. Mora no seu git.',
         },
         {
-          name: 'KIT',
-          role: 'o árbitro',
+          name: 'CLI',
           text:
             'Um binário determinístico que valida a Metodologia e confere cada regra contra o código. Os portões H1 a H10 bloqueiam o avanço se algo divergir.',
         },
         {
           name: 'Workflow Agêntico',
-          role: 'o agente',
           text:
             'O seu agente de IA (Claude Code, Cursor, OpenCode...) escreve e programa sob esse contrato, guiado pelas habilidades gm-*.',
         },
       ],
       evidence: {
-        tag: 'evidência · KIT',
+        tag: 'evidência · CLI',
         line: '[src/pedido.ts:42 @a3f9c1]',
         drift: '-> código mudou → @7e21b0',
         verdict: 'x diverge',
@@ -438,11 +434,11 @@ const ptBR: CopyTree = {
 const en: CopyTree = {
   landing: {
     hero: {
-      titleLead: 'Every AI writes code.',
-      titleFollow: 'None of them answers for it.',
-      sub:
-        'GOLMET is an end-to-end agentic development workflow: requirements the agent must follow, file and ' +
-        'hash evidence on every rule, and validate blocking divergence before production.',
+      titleLead: 'AI multiplied the code.',
+      titleFollow: 'Multiplying you comes next.',
+      subLead:
+        'While you read this, someone shipped an entire sprint alone. It was not talent. It was',
+      subBrand: 'GOLMET.',
       install: { command: 'npm i -g golmet-cli' },
       stats: [
         { value: '18', label: 'commands shipped' },
@@ -464,25 +460,22 @@ const en: CopyTree = {
       layers: [
         {
           name: 'Methodology',
-          role: 'the contract',
           text:
             "The project's specification: markdown files with states, transitions and an owner for every rule. Lives in your git.",
         },
         {
-          name: 'KIT',
-          role: 'the referee',
+          name: 'CLI',
           text:
             'A deterministic binary that validates the Methodology and checks every rule against the code. Gates H1 through H10 block progress when anything diverges.',
         },
         {
           name: 'Agentic Workflow',
-          role: 'the agent',
           text:
             'Your AI agent (Claude Code, Cursor, OpenCode...) writes code under this contract, guided by the gm-* skills.',
         },
       ],
       evidence: {
-        tag: 'evidence · KIT',
+        tag: 'evidence · CLI',
         line: '[src/pedido.ts:42 @a3f9c1]',
         drift: '-> code changed → @7e21b0',
         verdict: 'x diverges',
