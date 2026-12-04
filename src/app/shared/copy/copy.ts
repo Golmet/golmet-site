@@ -162,7 +162,7 @@ const ptBR: CopyTree = {
       ],
       layers: [
         {
-          name: 'FORMATO v1',
+          name: 'Metodologia',
           role: 'o contrato',
           text:
             'A especificação do projeto: arquivos markdown com estados, transições e responsável por cada regra. Mora no seu git.',
@@ -171,10 +171,10 @@ const ptBR: CopyTree = {
           name: 'KIT',
           role: 'o árbitro',
           text:
-            'Um binário determinístico que valida o FORMATO e confere cada regra contra o código. Os portões H1 a H10 bloqueiam o avanço se algo divergir.',
+            'Um binário determinístico que valida a Metodologia e confere cada regra contra o código. Os portões H1 a H10 bloqueiam o avanço se algo divergir.',
         },
         {
-          name: 'RUNTIME',
+          name: 'Workflow Agêntico',
           role: 'o agente',
           text:
             'O seu agente de IA (Claude Code, Cursor, OpenCode...) escreve e programa sob esse contrato, guiado pelas habilidades gm-*.',
@@ -302,7 +302,7 @@ const ptBR: CopyTree = {
             },
           ],
           docPath: '/docs/pt-br/concepts/reverse',
-          docLabel: 'Do legado ao FORMATO →',
+          docLabel: 'Do legado à Metodologia →',
         },
         {
           title: 'Escala para o time',
@@ -463,7 +463,7 @@ const en: CopyTree = {
       ],
       layers: [
         {
-          name: 'FORMAT v1',
+          name: 'Methodology',
           role: 'the contract',
           text:
             "The project's specification: markdown files with states, transitions and an owner for every rule. Lives in your git.",
@@ -472,10 +472,10 @@ const en: CopyTree = {
           name: 'KIT',
           role: 'the referee',
           text:
-            'A deterministic binary that validates the FORMAT and checks every rule against the code. Gates H1 through H10 block progress when anything diverges.',
+            'A deterministic binary that validates the Methodology and checks every rule against the code. Gates H1 through H10 block progress when anything diverges.',
         },
         {
-          name: 'RUNTIME',
+          name: 'Agentic Workflow',
           role: 'the agent',
           text:
             'Your AI agent (Claude Code, Cursor, OpenCode...) writes code under this contract, guided by the gm-* skills.',
@@ -603,7 +603,7 @@ const en: CopyTree = {
             },
           ],
           docPath: '/docs/concepts/reverse',
-          docLabel: 'From legacy to FORMAT →',
+          docLabel: 'From legacy to Methodology →',
         },
         {
           title: 'Scale to the team',
