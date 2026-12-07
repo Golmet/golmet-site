@@ -139,19 +139,19 @@ const ptBR: CopyTree = {
       titleLead: 'A IA multiplicou o código.',
       titleFollow: 'Falta multiplicar você.',
       subLead:
-        'Enquanto você lê isso, alguém produziu uma sprint inteira sozinho. Não foi talento. Foi',
+        'Enquanto você lê isso, alguém entregou uma sprint inteira sozinho. Não foi talento. Foi',
       subBrand: 'Golmet.',
       install: { command: 'npm i -g golmet-cli' },
       stats: [
         { value: '18', label: 'comandos lançados' },
-        { value: '7', label: 'engines suportados' },
+        { value: '7', label: 'agentes de IA suportados' },
         { value: '0', label: 'dependências de runtime' },
-        { value: 'MIT', label: 'custo zero' },
+        { value: 'MIT', label: 'licença aberta, custo zero' },
       ],
     },
     demo: {
       heading: 'O que você vai ver no terminal',
-      done: 'Entre o status e o validate, alguém criou a primeira feature com a referência ao código errada. O Golmet pegou na hora. Na sua máquina, os comandos respondem igual.',
+      done: 'No terminal acima, um dev criou a primeira feature com a referência ao código errada. O validate pegou na hora. Na sua máquina, os comandos respondem igual.',
     },
     tech: {
       heading: 'Como o Golmet faz tudo isso?',
@@ -168,26 +168,26 @@ const ptBR: CopyTree = {
         {
           name: 'CLI',
           text:
-            'Um binário determinístico que valida a Metodologia e confere cada regra contra o código. Os portões H1 a H10 bloqueiam o avanço se algo divergir.',
+            'Um binário determinístico — mesmo veredito para a mesma entrada — que valida a Metodologia e confere cada regra contra o código. Dez portões de verificação (H1 a H10) bloqueiam o avanço se algo divergir.',
         },
         {
           name: 'Workflow Agêntico',
           text:
-            'O seu agente de IA (Claude Code, Cursor, OpenCode...) escreve e programa sob esse contrato, guiado pelas habilidades gm-*.',
+            'O seu agente de IA (Claude Code, Cursor, OpenCode...) programa sob esse contrato, guiado pelas habilidades gm-*, as instruções que ele lê antes de agir.',
         },
       ],
       evidence: {
         tag: 'evidência · CLI',
         line: '[src/pedido.ts:42 @a3f9c1]',
-        drift: '-> código mudou → @7e21b0',
+        drift: '→ código mudou → @7e21b0',
         verdict: 'x diverge',
         caption: 'Cada regra cita arquivo, linha e hash do código. Se o hash divergir, o',
         captionCode: 'golmet validate',
-        captionTail: 'avisa antes de entrar no projeto.',
+        captionTail: 'bloqueia a entrada no projeto.',
       },
     },
     benefits: {
-      heading: 'Veja tudo que o Golmet oferece',
+      heading: 'O que o Golmet resolve',
       items: [
         {
           title: 'Requisitos organizados e versionados',
@@ -195,7 +195,7 @@ const ptBR: CopyTree = {
         },
         {
           title: 'Da ideia à especificação técnica em minutos',
-          text: 'Descreva o que precisa ser feito em linguagem simples. A IA transforma em análise funcional, análise técnica, modelo de dados e tarefas detalhadas. O time revisa e aprova tudo antes de programar.',
+          text: 'Descreva o que precisa ser feito em linguagem simples. A IA transforma essa descrição em análise funcional, análise técnica, modelo de dados e tarefas detalhadas. O time revisa e aprova tudo antes de programar.',
         },
         {
           title: 'A IA programa dentro das regras do projeto',
@@ -203,11 +203,11 @@ const ptBR: CopyTree = {
         },
         {
           title: 'Todo código é conferido antes de entrar no projeto',
-          text: 'Quando o código fica pronto, o Golmet compara com a especificação aprovada e mostra qualquer divergência. Erro de interpretação não chega ao time.',
+          text: 'Quando o código fica pronto, o Golmet o compara com a especificação aprovada e mostra qualquer divergência. Erro de interpretação não chega ao time.',
         },
         {
           title: 'Documentos para a IA e documentos para pessoas',
-          text: 'O Golmet separa os dois mundos. Os documentos de trabalho ficam no formato que a máquina entende, e os documentos de leitura são escritos para pessoas, com uma camada de linguística que estuda como humanos leem e compreendem. O resultado é leitura fluida, fácil, clara e sem excesso.',
+          text: 'O Golmet separa os dois mundos. Os documentos de trabalho ficam no formato que a máquina entende. Os de leitura são escritos para pessoas, com uma camada de linguística que estuda como humanos leem e compreendem. O resultado: leitura clara, sem excesso.',
         },
         {
           title: 'O conhecimento não fica preso em quem escreveu',
@@ -215,19 +215,19 @@ const ptBR: CopyTree = {
         },
         {
           title: 'Desenvolvedor novo produzindo em minutos',
-          text: 'Quem chega clona o projeto e roda o doctor, o comando que confere se o Golmet está instalado e configurado corretamente, aponta o que falta e mostra como resolver.',
+          text: 'Quem chega clona o projeto e roda o doctor. O comando confere a instalação, aponta o que falta e mostra como resolver.',
         },
         {
           title: 'O próximo passo sempre claro',
-          text: 'Sem saber por onde começar? O Golmet analisa o projeto inteiro e mostra o que precisa ser feito primeiro, por ordem de prioridade.',
+          text: 'Sem saber por onde começar? O Golmet analisa o projeto inteiro e ordena o que fazer por prioridade.',
         },
         {
           title: 'Banco de dados sem surpresas',
-          text: 'Mudou o banco? Essa mudança fica registrada em arquivos chamados migrations. O Golmet compara com o modelo documentado e aponta diferenças antes de virar incidente em produção.',
+          text: 'Mudou o banco? Essa mudança fica registrada em arquivos chamados migrations. O Golmet compara as migrations com o modelo documentado e aponta diferenças antes de virar incidente em produção.',
         },
         {
           title: 'Sistema legado deixa de ser uma caixa preta',
-          text: 'O Golmet lê o código que já existe e mostra as regras de negócio escondidas nele, cada uma com o arquivo e a linha. Você confirma o que é verdade, e o time segue com uma base que todo mundo entende. (Camada em experimentação e melhorias.)',
+          text: 'O Golmet lê o código que já existe e mostra as regras de negócio escondidas nele, cada uma com o arquivo e a linha. Você confirma o que é verdade, e o time segue com uma base que todo mundo entende. (Camada experimental, em melhoria contínua.)',
         },
       ],
     },
@@ -241,11 +241,11 @@ const ptBR: CopyTree = {
       items: [
         {
           title: 'Markdown no seu git',
-          text: 'Requisitos são arquivos simples que qualquer engine lê. Sem formato proprietário, sem lock-in.',
+          text: 'Requisitos são arquivos simples que qualquer agente de IA lê. Sem formato proprietário, sem prender você a uma ferramenta.',
         },
         {
-          title: 'Evidência parseável',
-          text: 'Cada regra cita `[caminho:linha @hash]` e a conexão docs ↔ código é verificável por máquina.',
+          title: 'Evidência que a máquina confere',
+          text: 'Cada regra cita `[caminho:linha @hash]` e a conexão entre docs e código é verificada por máquina.',
         },
         {
           title: 'O Golmet é o árbitro',
@@ -255,7 +255,7 @@ const ptBR: CopyTree = {
       docsLabel: 'Detalhes na documentação →',
     },
     journey: {
-      heading: 'Sua jornada com o GOLMET',
+      heading: 'Sua jornada com o Golmet',
       note: 'Três trilhas. Todas partem da mesma instalação.',
       badge: `v${CLI_VERSION}`,
       tracks: [
@@ -282,7 +282,7 @@ const ptBR: CopyTree = {
         {
           title: 'Adotar no produto',
           badge: 'Em experimentação',
-          tagline: 'Repo existente? O guardião lê o código e propõe as regras, e você confirma o que é verdade.',
+          tagline: 'Repo existente? O Golmet lê o código e propõe as regras, e você confirma o que é verdade.',
           steps: [
             {
               command: 'golmet doctor',
@@ -290,7 +290,7 @@ const ptBR: CopyTree = {
             },
             {
               command: 'golmet adopt .',
-              desc: 'Lê o código que já existe e mostra as regras de negócio escondidas nele.',
+              desc: 'Mapeia as regras de negócio escondidas no código atual.',
             },
             {
               command: 'golmet validate',
@@ -302,11 +302,11 @@ const ptBR: CopyTree = {
         },
         {
           title: 'Escala para o time',
-          tagline: 'Onboarding do dev #2 sem manual, com clone, doctor e pack.',
+          tagline: 'Onboarding do segundo dev sem manual, com clone, doctor e pack.',
           steps: [
             {
               command: 'git clone <org-repo>',
-              desc: 'Herda o kit do Golmet e os requisitos versionados ao clonar a organização.',
+              desc: 'Herda o kit do Golmet e os requisitos versionados ao clonar o repositório da organização.',
             },
             {
               command: 'golmet doctor',
@@ -314,7 +314,7 @@ const ptBR: CopyTree = {
             },
             {
               command: 'golmet pack add <org-repo>',
-              desc: 'Sincroniza e aplica o pack da org no config do engine.',
+              desc: 'Sincroniza e aplica o pack da organização — o pacote de conhecimento do time — no engine.',
             },
           ],
           docPath: '/docs/pt-br/concepts/organization',
@@ -328,7 +328,7 @@ const ptBR: CopyTree = {
         {
           question: 'Precisa de LLM ou API paga?',
           answer:
-            'Não. O Golmet é um programa determinístico que valida o projeto e confere a documentação contra o código. O julgamento é da máquina, não de um modelo de linguagem. ' +
+            'Não. O Golmet é um programa determinístico que valida o projeto e confere a documentação contra o código. A validação é da máquina, não de um modelo de linguagem. ' +
             'O julgamento agêntico usa o engine que você já tem.',
         },
         {
@@ -350,9 +350,9 @@ const ptBR: CopyTree = {
         {
           question: 'Funciona com projeto legado?',
           answer:
-            'Sim — com transparência: a camada de engenharia reversa ainda está em fase de experimentação e ' +
-            'melhorias. Ela lê o código congelado e documenta o que ele é — modelos, contratos e regras, toda ' +
-            'afirmação com evidência. O que existe entra como candidato a confirmar, nunca como palpite do modelo.',
+            'Sim, com transparência: a camada de engenharia reversa ainda está em experimentação, em melhoria contínua. ' +
+            'Ela lê o código congelado e documenta o que ele é: modelos, contratos e regras, toda afirmação com evidência. ' +
+            'O que existe entra como candidato a confirmar, nunca como palpite do modelo.',
         },
         {
           question: 'Como escala para o time?',
@@ -363,20 +363,20 @@ const ptBR: CopyTree = {
         {
           question: 'O que preciso ter instalado?',
           answer:
-            'Node e npm. `npm i -g golmet-cli` e um comando de instalação configuram engine, skills e catálogo ' +
-            'MCP. O modo testado de ponta a ponta: Opencode + perfil completo.',
+            'Node e npm. O `npm i -g golmet-cli` instala a CLI e o `golmet install` configura o engine, as ' +
+            'habilidades e o catálogo de MCPs. O modo testado de ponta a ponta: OpenCode + perfil completo.',
         },
         {
           question: 'Preciso de algum serviço na nuvem?',
           answer:
-            'Não. Os dados são lidos localmente — o Golmet materializa skills no engine e lê o seu projeto na ' +
+            'Não. Tudo roda localmente — o Golmet instala as habilidades no seu engine e lê o seu projeto na ' +
             'sua máquina. Sem cadastro e sem serviço para manter.',
         },
         {
           question: 'Como atualizo o Golmet?',
           answer:
-            '`golmet upgrade` atualiza a instalação Go/binário; via npm, `npm update -g golmet-cli`. A atualização ' +
-            'é por sua mão — nada de update automático.',
+            '`golmet upgrade` atualiza a instalação nativa do binário; no npm, `npm update -g golmet-cli`. Você ' +
+            'atualiza quando quiser — nada automático.',
         },
         {
           question: 'Como desinstalo?',
@@ -442,14 +442,14 @@ const en: CopyTree = {
       install: { command: 'npm i -g golmet-cli' },
       stats: [
         { value: '18', label: 'commands shipped' },
-        { value: '7', label: 'engines supported' },
+        { value: '7', label: 'AI agents supported' },
         { value: '0', label: 'runtime dependencies' },
-        { value: 'MIT', label: 'zero cost' },
+        { value: 'MIT', label: 'open license, zero cost' },
       ],
     },
     demo: {
       heading: "What you'll see in your terminal",
-      done: 'Between status and validate, someone created the first feature with the wrong code reference. GOLMET caught it instantly. On your machine, the commands behave the same.',
+      done: 'In the terminal above, a dev created the first feature with the wrong code reference. validate caught it instantly. On your machine, the commands behave the same.',
     },
     tech: {
       heading: 'How does GOLMET do all of this?',
@@ -466,26 +466,26 @@ const en: CopyTree = {
         {
           name: 'CLI',
           text:
-            'A deterministic binary that validates the Methodology and checks every rule against the code. Gates H1 through H10 block progress when anything diverges.',
+            'A deterministic binary — the same verdict for the same input — that validates the Methodology and checks every rule against the code. Ten verification gates (H1 through H10) block progress when anything diverges.',
         },
         {
           name: 'Agentic Workflow',
           text:
-            'Your AI agent (Claude Code, Cursor, OpenCode...) writes code under this contract, guided by the gm-* skills.',
+            'Your AI agent (Claude Code, Cursor, OpenCode...) writes code under this contract, guided by the gm-* skills, the instructions it reads before acting.',
         },
       ],
       evidence: {
         tag: 'evidence · CLI',
         line: '[src/pedido.ts:42 @a3f9c1]',
-        drift: '-> code changed → @7e21b0',
+        drift: '→ code changed → @7e21b0',
         verdict: 'x diverges',
         caption: 'Every rule cites the file, line and hash of its code. If the hash diverges,',
         captionCode: 'golmet validate',
-        captionTail: 'warns you before it enters the project.',
+        captionTail: 'blocks it from entering the project.',
       },
     },
     benefits: {
-      heading: 'See everything GOLMET offers',
+      heading: 'What GOLMET solves',
       items: [
         {
           title: 'Requirements organized and versioned',
@@ -505,7 +505,7 @@ const en: CopyTree = {
         },
         {
           title: 'Documents for the AI and documents for people',
-          text: 'GOLMET keeps the two worlds apart. Working documents stay in the format the machine understands, and reading documents are written for people, with a linguistics layer that studies how humans read and comprehend. The result is fluid, easy, clear reading with no information overload.',
+          text: 'GOLMET keeps the two worlds apart. Working documents stay in the format the machine understands. Reading documents are written for people, with a linguistics layer that studies how humans read and comprehend. The result: clear reading, no overload.',
         },
         {
           title: 'Knowledge is not trapped in whoever wrote it',
@@ -517,7 +517,7 @@ const en: CopyTree = {
         },
         {
           title: 'The next action always by priority',
-          text: 'When nobody knows where to start, the command analyzes every project document and shows, in priority order, what needs to be done first.',
+          text: 'When nobody knows where to start, the command analyzes every project document and orders what to do by priority.',
         },
         {
           title: 'Database aligned with the project',
@@ -539,11 +539,11 @@ const en: CopyTree = {
       items: [
         {
           title: 'Markdown in your git',
-          text: 'Requirements are plain files any engine can read. No proprietary format, no lock-in.',
+          text: 'Requirements are plain files any AI agent can read. No proprietary format, nothing locking you to one tool.',
         },
         {
-          title: 'Parseable evidence',
-          text: 'Every rule cites `[path:line @hash]`, so the docs ↔ code connection is machine-verifiable.',
+          title: 'Evidence the machine verifies',
+          text: 'Every rule cites `[path:line @hash]`, and the machine verifies the connection between docs and code.',
         },
         {
           title: 'GOLMET is the arbiter',
@@ -580,7 +580,7 @@ const en: CopyTree = {
         {
           title: 'Adopt it on your product',
           badge: 'Experimental',
-          tagline: 'Existing repo? The guardian reads the code and proposes the rules, and you confirm what is true.',
+          tagline: 'Existing repo? GOLMET reads the code and proposes the rules, and you confirm what is true.',
           steps: [
             {
               command: 'golmet doctor',
@@ -588,7 +588,7 @@ const en: CopyTree = {
             },
             {
               command: 'golmet adopt .',
-              desc: 'Reads your existing code and surfaces the business rules hidden in it.',
+              desc: 'Maps the business rules hidden in your current code.',
             },
             {
               command: 'golmet validate',
@@ -600,11 +600,11 @@ const en: CopyTree = {
         },
         {
           title: 'Scale to the team',
-          tagline: 'Dev #2 onboarding without a manual, with clone, doctor and pack.',
+          tagline: 'Second developer onboarding without a manual, with clone, doctor and pack.',
           steps: [
             {
               command: 'git clone <org-repo>',
-              desc: 'Inherits the GOLMET kit and the versioned requirements when you clone the organization.',
+              desc: 'Inherits the GOLMET kit and the versioned requirements when you clone the organization repository.',
             },
             {
               command: 'golmet doctor',
@@ -612,7 +612,7 @@ const en: CopyTree = {
             },
             {
               command: 'golmet pack add <org-repo>',
-              desc: 'Syncs and applies the org pack to your engine config.',
+              desc: "Syncs and applies the org pack — the team's knowledge package — to your engine.",
             },
           ],
           docPath: '/docs/concepts/organization',
@@ -626,7 +626,7 @@ const en: CopyTree = {
         {
           question: 'Does it need an LLM or a paid API?',
           answer:
-            'No. GOLMET is a deterministic program that validates the project and checks documentation against the code. The judgment is made by the machine, not by a language model. ' +
+            'No. GOLMET is a deterministic program that validates the project and checks documentation against the code. The validation is made by the machine, not by a language model. ' +
             'The agentic judgment uses the engine you already have.',
         },
         {
@@ -648,8 +648,8 @@ const en: CopyTree = {
         {
           question: 'Does it work with a legacy project?',
           answer:
-            'Yes — with transparency: the reverse engineering layer is still experimental and under active ' +
-            'improvement. It reads the frozen code and documents what it IS — models, contracts and rules, ' +
+            'Yes, with transparency: the reverse engineering layer is still experimental, under continuous ' +
+            'improvement. It reads the frozen code and documents what it IS: models, contracts and rules, ' +
             'every claim with evidence. What exists enters as a candidate to confirm, never as a model guess.',
         },
         {
@@ -661,20 +661,20 @@ const en: CopyTree = {
         {
           question: 'What do I need installed?',
           answer:
-            'Node and npm. `npm i -g golmet-cli` plus one install command sets up engine, skills and the MCP ' +
-            'catalog. The end-to-end tested mode: Opencode + full profile.',
+            'Node and npm. `npm i -g golmet-cli` installs the CLI and `golmet install` sets up the engine, ' +
+            'skills and the MCP catalog. The end-to-end tested mode: OpenCode + full profile.',
         },
         {
           question: 'Do I need any cloud service?',
           answer:
-            'No. Data is read locally — GOLMET materializes skills into the engine and reads your project from ' +
-            'your machine. No signup and no service to maintain.',
+            'No. Everything runs locally — GOLMET installs the skills into your engine and reads your project ' +
+            'on your machine. No signup and no service to maintain.',
         },
         {
           question: 'How do I update GOLMET?',
           answer:
-            '`golmet upgrade` updates the Go/binary installation; on npm, `npm update -g golmet-cli`. Updates are ' +
-            'on your hand — nothing automatic.',
+            '`golmet upgrade` updates the native binary installation; on npm, `npm update -g golmet-cli`. You ' +
+            'update when you want — nothing automatic.',
         },
         {
           question: 'How do I uninstall?',

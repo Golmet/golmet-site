@@ -34,7 +34,7 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     const stats = compiled.querySelectorAll('.gm-stat');
     expect(stats.length).toBe(4);
     expect(compiled.textContent).toContain('18');
-    expect(compiled.textContent).toContain('engines supported');
+    expect(compiled.textContent).toContain('AI agents supported');
     // CTAs do hero: comando copiável primário + GitHub secundário; sem npm
     const install = compiled.querySelector('.gm-install-block .gm-install-command');
     expect(install?.textContent).toContain('npm i -g golmet-cli');
@@ -182,7 +182,7 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
 
     // setas com semântica do árbitro + bloco de evidência com divergência
     const section = compiled.querySelector('.gm-tech')!.textContent ?? '';
-    expect(section).toContain('Gates H1 through H10');
+    expect(section).toContain('Ten verification gates (H1 through H10)');
     expect(section).toContain('the agent runs under them');
     expect(section).toContain('[src/pedido.ts:42 @a3f9c1]');
     expect(section).toContain('x diverges');
@@ -203,7 +203,7 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     // 10 motivos, cada um com título e uma linha de explicação
     expect(compiled.querySelectorAll('.gm-benefit').length).toBe(10);
     expect(compiled.querySelectorAll('.gm-benefit-title').length).toBe(10);
-    expect(compiled.textContent).toContain('See everything GOLMET offers');
+    expect(compiled.textContent).toContain('What GOLMET solves');
     expect(compiled.textContent).toContain('Requirements organized and versioned');
     expect(compiled.textContent).toContain('Legacy systems stop being a black box');
     // a transformação vem ANTES da jornada — o visitante sabe o que ganha antes de agir
