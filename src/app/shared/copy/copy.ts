@@ -237,7 +237,7 @@ const ptBR: CopyTree = {
       engines: ['OpenCode', 'Claude Code', 'Cursor', 'Codex', 'Gemini CLI', 'Copilot CLI', 'VS Code Copilot'],
     },
     differentiation: {
-      heading: 'Por que a doc não apodrece',
+      heading: 'Por que a documentação continua viva',
       items: [
         {
           title: 'Markdown no seu git',
@@ -535,7 +535,7 @@ const en: CopyTree = {
       engines: ['OpenCode', 'Claude Code', 'Cursor', 'Codex', 'Gemini CLI', 'Copilot CLI', 'VS Code Copilot'],
     },
     differentiation: {
-      heading: "Why the docs don't rot",
+      heading: 'Why the documentation stays alive',
       items: [
         {
           title: 'Markdown in your git',
