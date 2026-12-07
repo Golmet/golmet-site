@@ -205,6 +205,28 @@
   }
 }
 
+// Versões SÓ-OPACIDADE para o modo reduced motion (decisão do operador
+// 07/12/2026, investigação do Brave: transform desliga, fade permanece).
+@keyframes gm-glow-fade {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 0.8;
+  }
+}
+
+@keyframes gm-fade-only {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 // A2 — pulso da joia da testa. Posição medida por scan de pixels do asset:
 // centro ~(46%, 19%) da imagem — em % do contêiner para acompanhar
 // qualquer tamanho.
@@ -1054,7 +1076,8 @@
 // Seções nascem visíveis (SSR/sem-JS nunca escondem conteúdo); o JS do
 // componente aplica gm-reveal-init APÓS hidratar e troca por gm-reveal-in
 // quando a seção entra na viewport — uma vez só, fade+rise, sem CLS.
-// Reduced motion: o JS nem aplica as classes (guard no matchMedia).
+// Reduced motion: o CSS troca o reveal para fade sem transform (bloco
+// @media no fim do arquivo).
 .gm-reveal-init {
   opacity: 0;
   transform: translateY(10px);
@@ -1077,39 +1100,48 @@
 }
 
 // Reduced motion por último: vence a cascata contra os overrides acima.
-// Sem camadas nem coreografia — o hero fica IDÊNTICO ao estado estático
-// anterior (o drop-shadow da pedra permanece; glow/brasas/joia saem).
+// Política desde 07/12/2026 (decisão do operador, investigação do Brave):
+// MOVIMENTO (transform/scroll) desliga — brasas, pop do Copiar, rotate do
+// chevron, expansão do FAQ, coreografia do botão de topo — mas FADES DE
+// OPACIDADE permanecem: glow respirando (versão sem scale), joia (keyframe
+// já é pura opacidade), entradas do hero e reveal das seções surgem sem
+// deslocar. Brasas ficam ocultas: o drift É o efeito (sem subir, vira um
+// ponto piscando parado).
 @media (prefers-reduced-motion: reduce) {
-  .gm-arki-glow,
-  .gm-ember,
-  .gm-gem-pulse {
+  .gm-ember {
     display: none;
   }
 
-  .gm-title-follow {
-    animation: none;
+  // Glow e entradas do hero: troca SÓ o keyframe — duration/delay/fill do
+  // shorthand original preservados; as versões novas não têm transform.
+  .gm-arki-glow {
+    animation-name: gm-glow-fade;
   }
 
-  // Entrada do hero (J): subtítulo/ações instantâneos
+  .gm-title-follow,
   .gm-sub,
   .gm-hero-actions {
-    animation: none;
+    animation-name: gm-fade-only;
   }
 
+  // Pop do Copiar é scale (transform): instantâneo.
   .gm-install-copy.gm-copied {
     animation: none;
   }
 
+  // Hovers de cor/fundo/borda continuam (não são movimento); rotate do
+  // chevron e expansão do FAQ ficam instantâneos.
   .gm-faq-item summary::after,
-  .gm-faq-item summary,
-  .gm-cta,
-  .gm-install-copy,
-  .gm-diff-docs,
-  .gm-track-link {
+  .gm-faq-item::details-content {
     transition: none;
   }
 
-  .gm-faq-item::details-content {
-    transition: none;
+  // Reveal das seções: só fade, sem subir.
+  .gm-reveal-init {
+    transform: none;
+  }
+
+  .gm-reveal-init.gm-reveal-in {
+    transition-property: opacity;
   }
 }

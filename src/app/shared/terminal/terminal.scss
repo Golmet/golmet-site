@@ -186,7 +186,8 @@
 
 // ── Estado dormente: cursor bloco piscando ──────────────────────
 // O terminal "respira" mesmo sem interação — estética de terminal não
-// precisa de biblioteca. aria-hidden no markup; reduced motion: parado.
+// precisa de biblioteca. aria-hidden no markup; reduced motion: o blink
+// (opacidade) continua, só o pop do ✓ fica instantâneo.
 .gm-t-cursor {
   animation: gm-cursor-blink 1.2s ease-in-out alternate infinite;
   background: var(--gm-ouro);
@@ -208,18 +209,11 @@
   }
 }
 
+// Reduced motion (decisão do operador 07/12/2026): fades de opacidade
+// permanecem — cursor pisca, reset entra com fade, hovers de cor/borda
+// continuam. Só o pop do ✓ (scale = transform) fica instantâneo.
 @media (prefers-reduced-motion: reduce) {
-  .gm-t-cursor {
-    animation: none;
-  }
-
-  .gm-term-step,
-  .gm-term-reset {
-    transition: none;
-  }
-
-  .gm-term-step-done .gm-term-step-cmd::before,
-  .gm-term-reset {
+  .gm-term-step-done .gm-term-step-cmd::before {
     animation: none;
   }
 }

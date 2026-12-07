@@ -53,14 +53,13 @@ export class Landing implements AfterViewInit, OnDestroy {
 
   /**
    * Reveal: aplica o estado escondido SÓ no cliente após hidratar e revela
-   * cada seção uma vez ao entrar na viewport. Guardas: reduced motion (o
-   * conteúdo nunca é escondido), IntersectionObserver ausente (ambientes de
-   * teste/legado) e SSR (ngAfterViewInit não roda no servidor).
+   * cada seção uma vez ao entrar na viewport. Guardas: IntersectionObserver
+   * ausente (ambientes de teste/legado) e SSR (ngAfterViewInit não roda no
+   * servidor). Reduced motion NÃO é guard: o CSS troca o reveal para fade
+   * sem transform (decisão do operador 07/12/2026).
    */
   ngAfterViewInit(): void {
-    const reduceMotion =
-      typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || typeof IntersectionObserver === 'undefined') return;
+    if (typeof IntersectionObserver === 'undefined') return;
 
     const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
     if (targets.length === 0) return;
