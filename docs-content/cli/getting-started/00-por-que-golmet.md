@@ -1,64 +1,71 @@
 
 # 00 — Why Golmet exists
 
-Every software project starts with good intentions: someone writes the
-requirements, someone draws the architecture, the team aligns the scope.
-Then the deadline tightens. The requirement changes in a hallway
-conversation and nobody updates the document. The spec drawn in Figma ends
-up two sprints behind what the code does. Three months later, the
-documentation is a museum of things that are no longer true — and the team
-stops looking at it.
+You are at the first stop of the getting-started journey. This page asks
+and answers one question, why Golmet exists. By the end you will know the
+failure it attacks and the two moves it makes against that failure. The
+next pages put hands on the keyboard.
 
-The operator, owner of **MinhaOrganizacao**, lived this in every project. The
-company's scheduling product, **MeuApp**, had requirements in a Word file,
-decisions scattered across chat messages, and a codebase that grew without
-anyone knowing exactly which business rules were implemented. When a client
-asked "why does slot confirmation work like this?", the answer lived in one
-person's head — and people go on vacation, change companies, forget.
+Start from a scene every dev knows. A project begins with requirements,
+an architecture and an aligned scope. Then the deadline tightens. Someone
+changes a requirement in a hallway conversation and nobody updates the
+document. Two sprints later, the spec drawn in Figma describes a system
+the code has outgrown. Three months in, the documentation is a museum of
+things that are no longer true, and the team stops looking at it.
 
-The problem is not a lack of will to document. It's that **documenting
-never wins**: while the doc is an effort separate from the code, it always
-loses priority, and while it is never verified, it always rots. Beautiful
-documentation tools don't fix that — they just change where the museum
-lives.
+The operator, owner of **MinhaOrganizacao**, lived this in every project.
+The company's scheduling product, **MeuApp**, kept requirements in a Word
+file and decisions scattered across chat messages. The codebase grew
+without anyone knowing exactly which business rules were implemented.
+When a client asked "why does slot confirmation work like this?", the
+answer lived in one person's head. People go on vacation, change
+companies and forget.
 
 ## What changes with Golmet
 
-Golmet attacks both sides at once:
+The failure has a structural cause, and Golmet attacks the cause. While
+the doc is an effort separate from the code, it always loses priority.
+While it is never verified, it always rots. **Documenting never wins**
+that race. Better-looking documentation tools do not fix it either. They
+just change where the museum lives.
 
-**Documentation becomes machine-verified.** The kit defines a contract (the
-FORMAT v1): each business rule is a document section with state and owner,
-and each rule carries **evidence** — the file, the line and the hash of the
-code that implements it. `golmet validate` checks all of it on every run.
-Stale documentation isn't "annoying", it's a **finding that blocks the
-merge**.
+Golmet changes the race with two moves.
 
-**The AI does the work nobody had time for.** Golmet is not just the
-validator: it ships with a workflow of skills (`gm-*`) your AI executes
-inside the editor. The AI runs the elicitation with the product owner, the
-AI writes the technical spec from the rules, the AI reviews the code
-against the spec before the merge. Writing documentation stops being a
-heroic end-of-sprint effort and becomes a byproduct of development
-itself.
+**Documentation becomes machine-verified.** The kit defines a contract
+called FORMAT v1. Each business rule becomes a document section with a
+state and an owner. Each rule carries **evidence**, which is the file,
+the line and the hash of the code that implements it. The `golmet
+validate` command checks all of it on every run. Stale documentation
+stops being "annoying" and becomes a **finding that blocks the merge**.
 
-In practice, with Golmet installed and Opencode open in the workspace:
+**The AI does the work nobody had time for.** Golmet is not only the
+validator. It ships with a workflow of skills (the `gm-*` family) that
+your AI executes inside the editor. The AI elicits the requirements with
+the product owner. The AI writes the technical spec from the rules. The
+AI reviews the code against the spec before the merge. Writing
+documentation stops being a heroic end-of-sprint effort and becomes a
+byproduct of development itself.
 
-- you describe the requirement in plain language and the
+In practice, with Golmet installed and Opencode open in the workspace,
+your day looks like this.
+
+- you describe the requirement in plain language, and the
   `gm-clarify`/`gm-req` skill turns it into a requirement section with
   score, state and owner;
 - from the requirement, `gm-taskspec` generates the functional and
   technical analysis, and the delivery is born with its tasks;
-- when the code ships, `gm-dev-qa` runs the suite and `golmet validate`
-  checks the congruence — whatever diverged shows up with remediation.
+- when the code ships, `gm-dev-qa` runs the suite, and `golmet validate`
+  checks the congruence between docs and code. Whatever diverged shows up
+  with remediation.
 
-The result the operator saw on MeuApp: when the client asks why slot confirmation
-works like that, the answer is a requirement section with evidence pointing
-at the code — and it is correct because the machine confirms it on every
-validation.
+That is the result the operator saw on MeuApp. When the client asks why
+slot confirmation works the way it does, the answer is a requirement
+section with evidence pointing at the code. The answer is correct because
+the machine confirms it on every validation.
 
 ## Where to start
 
-The journey continues in the next tutorials:
+The journey continues in the next tutorials.
 [01 — create the Organization](/docs/getting-started/01-organizacao) ·
 [02 — create the project](/docs/getting-started/02-projeto) ·
 [03 — working with AI](/docs/getting-started/03-trabalhando-com-ia) ·

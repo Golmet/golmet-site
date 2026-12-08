@@ -17,5 +17,6 @@ golmet doctor     # a saúde do ambiente (S1–S5, checks de máquina)
 golmet status     # o dashboard dos estados das entidades
 ```
 
-> Atualização por canal: `golmet upgrade` (self-update) atualiza
-> instalações Go/binário; via npm, atualize com `npm update -g golmet-cli`.
+> A atualização depende do canal de instalação. Instalações **Go/binário**
+> usam `golmet upgrade` para o self-update. Instalações npm usam
+> `npm update -g golmet-cli`.

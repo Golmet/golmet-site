@@ -208,7 +208,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Guide",
-    "title": "FORMAT v1 — Normative Specification of the GOLMET Workspace",
+    "title": "FORMAT v1, the normative spec of the GOLMET workspace",
     "translated": true,
     "sourcePath": "docs/format.md"
   },
@@ -268,7 +268,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Concepts",
-    "title": "The init wizard — what happens on screen",
+    "title": "The init wizard, what happens on screen",
     "translated": true,
     "sourcePath": "docs/concepts/init.md"
   },
@@ -278,7 +278,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Concepts",
-    "title": "O wizard do init — o que acontece na tela",
+    "title": "O wizard do init, o que acontece na tela",
     "translated": true,
     "sourcePath": "docs/concepts/init.pt-br.md"
   },
@@ -388,7 +388,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Concepts",
-    "title": "Reverse engineering — the documented truth of what already exists",
+    "title": "Reverse engineering, the documented truth of what already exists",
     "translated": true,
     "sourcePath": "docs/concepts/reverse.md"
   },
@@ -398,7 +398,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Concepts",
-    "title": "Engenharia reversa — a verdade documentada do que já existe",
+    "title": "Engenharia reversa, a verdade documentada do que já existe",
     "translated": true,
     "sourcePath": "docs/concepts/reverse.pt-br.md"
   },
@@ -408,7 +408,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Concepts",
-    "title": "Self-governing: the lint carries the state",
+    "title": "Self-governing, the lint carries the state",
     "translated": true,
     "sourcePath": "docs/concepts/self-governing.md"
   },
@@ -418,7 +418,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Concepts",
-    "title": "Self-governing: o lint carrega o estado",
+    "title": "Self-governing, o lint carrega o estado",
     "translated": true,
     "sourcePath": "docs/concepts/self-governing.pt-br.md"
   },
@@ -438,7 +438,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Design",
-    "title": "DECISIONS — ADRs do Workflow Golmet",
+    "title": "DECISIONS, os ADRs do Workflow Golmet",
     "translated": true,
     "sourcePath": "docs/design/decisions.pt-br.md"
   },
@@ -478,7 +478,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Getting started",
-    "title": "00 — Por que o Golmet existe",
+    "title": "00. Por que o Golmet existe",
     "translated": true,
     "sourcePath": "docs/getting-started/00-por-que-golmet.pt-br.md"
   },
@@ -498,7 +498,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Getting started",
-    "title": "01 — Criar a Organização",
+    "title": "01. Criar a Organização",
     "translated": true,
     "sourcePath": "docs/getting-started/01-organizacao.pt-br.md"
   },
@@ -518,7 +518,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Getting started",
-    "title": "02 — Criar o projeto dentro da Organização",
+    "title": "02. Criar o projeto dentro da Organização",
     "translated": true,
     "sourcePath": "docs/getting-started/02-projeto.pt-br.md"
   },
@@ -538,7 +538,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Getting started",
-    "title": "03 — Trabalhando com a IA",
+    "title": "03. Trabalhando com a IA",
     "translated": true,
     "sourcePath": "docs/getting-started/03-trabalhando-com-ia.pt-br.md"
   },
@@ -558,7 +558,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Getting started",
-    "title": "04 — O ciclo de uma feature",
+    "title": "04. O ciclo de uma feature",
     "translated": true,
     "sourcePath": "docs/getting-started/04-o-ciclo-de-uma-feature.pt-br.md"
   },
@@ -578,7 +578,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "pt-BR",
     "group": "Getting started",
-    "title": "05 — O que sobra quando o projeto termina: o ciclo do pack",
+    "title": "05. O que sobra quando o projeto termina (o ciclo do pack)",
     "translated": true,
     "sourcePath": "docs/getting-started/05-maturity-and-knowledge.pt-br.md"
   },
@@ -588,7 +588,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Guide",
-    "title": "MIGRATION — Migrating from the old model",
+    "title": "MIGRATION, from the old model to the open core",
     "translated": true,
     "sourcePath": "docs/migration.md"
   },
@@ -608,7 +608,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Patterns",
-    "title": "Índice do Hub de Patterns",
+    "title": "Patterns Hub Index",
     "translated": true,
     "sourcePath": "docs/patterns/index.md"
   },
@@ -618,7 +618,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "pt-BR",
     "lang": "en",
     "group": "Patterns",
-    "title": "Índice do Hub de Patterns",
+    "title": "Patterns Hub Index",
     "translated": false,
     "sourcePath": "docs/patterns/index.md"
   },
@@ -628,7 +628,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Guide",
-    "title": "The recommended mode: Organization + FULL + Opencode",
+    "title": "The recommended mode, Organization + FULL + Opencode",
     "translated": true,
     "sourcePath": "docs/recommended.md"
   },
@@ -668,7 +668,7 @@ export const GENERATED_DOCS: readonly GeneratedDocPage[] = [
     "locale": "en",
     "lang": "en",
     "group": "Reference",
-    "title": "INSTALL_COMPATIBILITY - Matriz MCP × Engine (v0.1)",
+    "title": "INSTALL_COMPATIBILITY - MCP × Engine matrix (v0.1)",
     "translated": true,
     "sourcePath": "docs/reference/compatibility.md"
   },
@@ -959,15 +959,15 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
         "items": [
           {
             "slug": "format",
-            "title": "FORMAT v1 — Normative Specification of the GOLMET Workspace"
+            "title": "FORMAT v1, the normative spec of the GOLMET workspace"
           },
           {
             "slug": "migration",
-            "title": "MIGRATION — Migrating from the old model"
+            "title": "MIGRATION, from the old model to the open core"
           },
           {
             "slug": "recommended",
-            "title": "The recommended mode: Organization + FULL + Opencode"
+            "title": "The recommended mode, Organization + FULL + Opencode"
           }
         ]
       },
@@ -984,7 +984,7 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
           },
           {
             "slug": "concepts/init",
-            "title": "The init wizard — what happens on screen"
+            "title": "The init wizard, what happens on screen"
           },
           {
             "slug": "concepts/knowledge",
@@ -1008,11 +1008,11 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
           },
           {
             "slug": "concepts/reverse",
-            "title": "Reverse engineering — the documented truth of what already exists"
+            "title": "Reverse engineering, the documented truth of what already exists"
           },
           {
             "slug": "concepts/self-governing",
-            "title": "Self-governing: the lint carries the state"
+            "title": "Self-governing, the lint carries the state"
           }
         ]
       },
@@ -1063,7 +1063,7 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
         "items": [
           {
             "slug": "patterns/index",
-            "title": "Índice do Hub de Patterns"
+            "title": "Patterns Hub Index"
           }
         ]
       },
@@ -1076,7 +1076,7 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
           },
           {
             "slug": "reference/compatibility",
-            "title": "INSTALL_COMPATIBILITY - Matriz MCP × Engine (v0.1)"
+            "title": "INSTALL_COMPATIBILITY - MCP × Engine matrix (v0.1)"
           },
           {
             "slug": "reference/evals",
@@ -1184,7 +1184,7 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
           },
           {
             "slug": "pt-br/concepts/init",
-            "title": "O wizard do init — o que acontece na tela"
+            "title": "O wizard do init, o que acontece na tela"
           },
           {
             "slug": "pt-br/concepts/knowledge",
@@ -1208,11 +1208,11 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
           },
           {
             "slug": "pt-br/concepts/reverse",
-            "title": "Engenharia reversa — a verdade documentada do que já existe"
+            "title": "Engenharia reversa, a verdade documentada do que já existe"
           },
           {
             "slug": "pt-br/concepts/self-governing",
-            "title": "Self-governing: o lint carrega o estado"
+            "title": "Self-governing, o lint carrega o estado"
           }
         ]
       },
@@ -1221,7 +1221,7 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
         "items": [
           {
             "slug": "pt-br/design/decisions",
-            "title": "DECISIONS — ADRs do Workflow Golmet"
+            "title": "DECISIONS, os ADRs do Workflow Golmet"
           },
           {
             "slug": "pt-br/design/workflow-improvements",
@@ -1234,27 +1234,27 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
         "items": [
           {
             "slug": "pt-br/getting-started/00-por-que-golmet",
-            "title": "00 — Por que o Golmet existe"
+            "title": "00. Por que o Golmet existe"
           },
           {
             "slug": "pt-br/getting-started/01-organizacao",
-            "title": "01 — Criar a Organização"
+            "title": "01. Criar a Organização"
           },
           {
             "slug": "pt-br/getting-started/02-projeto",
-            "title": "02 — Criar o projeto dentro da Organização"
+            "title": "02. Criar o projeto dentro da Organização"
           },
           {
             "slug": "pt-br/getting-started/03-trabalhando-com-ia",
-            "title": "03 — Trabalhando com a IA"
+            "title": "03. Trabalhando com a IA"
           },
           {
             "slug": "pt-br/getting-started/04-o-ciclo-de-uma-feature",
-            "title": "04 — O ciclo de uma feature"
+            "title": "04. O ciclo de uma feature"
           },
           {
             "slug": "pt-br/getting-started/05-maturity-and-knowledge",
-            "title": "05 — O que sobra quando o projeto termina: o ciclo do pack"
+            "title": "05. O que sobra quando o projeto termina (o ciclo do pack)"
           }
         ]
       },
@@ -1263,7 +1263,7 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
         "items": [
           {
             "slug": "pt-br/patterns/index",
-            "title": "Índice do Hub de Patterns"
+            "title": "Patterns Hub Index"
           }
         ]
       },
@@ -1311,4 +1311,4 @@ export const GENERATED_TOC: readonly GeneratedTocLocale[] = [
     ]
   }
 ];
-export const CAPTURED_AT = "2026-11-25";
+export const CAPTURED_AT = "2026-12-04";

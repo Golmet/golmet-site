@@ -1,9 +1,9 @@
 # Development
 
-O CLI é escrito em **Go 1.22+** (módulo `github.com/Golmet/golmet-cli`), com
-[spf13/cobra](https://github.com/spf13/cobra) como única dependência
-externa. **639 testes Go** (unitários + integração + e2e do binário)
-sustentam o estado atual.
+O CLI é escrito em **Go 1.22+**, no módulo `github.com/Golmet/golmet-cli`.
+A única dependência externa é a
+[spf13/cobra](https://github.com/spf13/cobra). **639 testes Go**
+(unitários + integração + e2e do binário) sustentam o estado atual.
 
 ```bash
 go build ./...            # build

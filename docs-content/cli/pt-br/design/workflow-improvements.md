@@ -1,12 +1,16 @@
 
 # WORKFLOW_IMPROVEMENTS.md
 
-> Registro de melhorias aplicadas no workflow Golmet.
-> Última atualização: 05/11/2026
+> Registro das melhorias aplicadas no workflow Golmet. Última atualização em 05/11/2026.
+
+Este é o log histórico de melhorias do workflow. Cada entrada documenta o que mudou,
+por que mudou e quando mudou. Por política (ADR-009), o log é imutável, e nenhuma
+entrada é reescrita ou apagada.
 
 ## Formato da entrada (IMP-XXX)
 
-Campos canônicos do cabeçalho `## IMP-NNN — <título>`:
+Cada melhoria vive numa entrada `## IMP-NNN — <título>`. O cabeçalho canônico usa
+estes campos.
 
 - **Data:** DD/MM/AAAA
 - **Autor:** <nome do operador — fonte: campo Nome de `rules/operator-profile.md` (IMP-136); perfil ausente → quem registrou>
@@ -14,7 +18,8 @@ Campos canônicos do cabeçalho `## IMP-NNN — <título>`:
 - **Arquivos:** arquivos criados/editados
 - **Status:** aplicada | proposta
 
-(O corpo é livre — Problema/Correção, Entrega, Validação, Notas, Lições.)
+(O corpo é livre, com seções como Problema e Correção, Entrega, Validação, Notas e
+Lições.)
 
 ---
 
@@ -2521,7 +2526,6 @@ Pendências de adoção que o Getting Started revela e a Fase 5 trata: modo core
 - **Validação:** `evals/run-evals.sh --all` verde (+2 fixtures manuais SKIPPED); `evals/run-evals.sh --registry` 6/6; `evals/neutrality/scan.sh` OK; smoke test real em 28/10/2026 na sessão do builder: `jev_classify` respondeu JSON tipado (`jev-1.14.0`, choice `baixa`, probabilities {alta: 0.36, baixa: 0.64}) — runtime funcional
 - **Atualização 28/10/2026 (revisão do ground truth com o operador):** a 1ª investigação era **incompleta** — não varreu o diretório `plugins/`. Encontrado `plugins/jev-tool.js`: **plugin OpenCode** (API V2, auto-carregado — por isso ausente do bloco `mcp` do jsonc, causa do falso negativo) que registra a tool `jev_classify` e faz **chamada HTTPS direta** a `POST https://api.typesafe.ai/v1/systemone` (`Bearer $TYPESAFE_API_KEY`, env User-scope; `model: "jev-latest"` → `jev-1.14.0`). **Não é MCP** — NUNCA inventar entry no jsonc. Decisões do operador: (1) **distribuir** — `/plugins/` removido do `.gitignore` e adicionado ao SUBSET/PUBLISH.md (adotador recebe o plugin; a key é individual, nunca versionada); (2) **remediação real** no SKILL.md — diagnóstico de 2 causas (plugin ausente no runtime → copiar do core + reiniciar; key ausente → criar em console.typesafe.ai/keys e gravar env User-scope). Nota técnica: payload `noul` exige type minúsculo + `criteria` dict `{"false","true"}` (payload `nouL` sem criteria → 400; skills existentes já corretas, validadas contra jev-1.13.0, runtime 1.14.0 compatível)
 - **Status:** aplicada — requer reiniciar o OpenCode.
-- **Incidente 28/10/2026 (KE-002):** a 1ª snapshot com distribuição usou entry de DIRETÓRIO (\plugins\) no SUBSET e publicou 3 plugins pessoais do runtime (\alcode.js\, \
 - **Incidente 28/10/2026 (KE-002):** a 1ª snapshot com distribuição usou entry de DIRETÓRIO (`plugins`) no SUBSET e publicou 3 plugins pessoais do runtime (`falcode.js`, `rtk.ts`, `anti-idle-detector.ts`) no repo público. Avaliação: severidade BAIXA — zero segredos, zero dado de cliente (varredura de padrões de credencial + neutrality OK); plugins genéricos de utilitários (Zellij status, rewriter de comandos, anti-idle). Correção: SUBSET passou a listar o ARQUIVO explícito (`plugins/jev-tool.js`), snapshot subsequente (`v2026-10-28.4`) repõe o estado limpo — o mirror do publish-core.sh remove o que sai do subset. **Lição:** SUBSET é lista explícita de ARQUIVOS — nunca entry de diretório sem remoções explícitas (o `evals` é a exceção consagrada porque já tem remoções codificadas).
 
 ## IMP-139 - Pré-scan determinístico de módulos (gm-scan.mjs) integrado ao gm-validate (R4)

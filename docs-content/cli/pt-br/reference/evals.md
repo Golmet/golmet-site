@@ -1,10 +1,11 @@
 
 # O sistema de evals (golden set)
 
-O `evals/` é o corpus de regressão do kit: toda skill carrega fixtures que
-cravam seu comportamento contra cenários reais. O checador é
-**determinístico em Go** (`internal/core/eval`) — o mesmo código valida
-toda execução, sem juiz LLM.
+Toda skill pode quebrar sem ninguém perceber, e o diretório `evals/` existe
+para impedir isso. Ele é o corpus de regressão do kit. Cada skill carrega
+fixtures que fixam o comportamento esperado dela em cenários reais. A
+avaliação é **determinística em Go** (`internal/core/eval`). O mesmo código
+valida toda execução, sem juiz LLM.
 
 ## Anatomia da fixture
 
@@ -15,17 +16,19 @@ evals/gm-<skill>/fixture-N/
   output-expected/  # o estado final golden (opcional — veja fixtures negativas)
 ```
 
-A skill é invocada contra o `input/`; o checador valida o workspace
-resultante contra o `criteria.yaml`. O contrato reforçado pela suíte Go
-(`corpus_selfscore_test.go`): **toda fixture deve fechar self-score PASS** —
-os checks valem contra o `input/` sobreposto pelo `output-expected/`.
+O fluxo é simples. A skill é invocada contra o `input/`. O checador valida
+o workspace resultante contra o `criteria.yaml`. A suíte Go
+(`corpus_selfscore_test.go`) reforça o contrato. **Toda fixture deve fechar
+self-score PASS**, e os checks valem contra o `input/` sobreposto pelo
+`output-expected/`.
 
-**Fixtures negativas** (cenários de aborto/erro) omitem o `output-expected/`
-de propósito e declaram `mode: manual`: os checks afirmam o que **não** pode
-existir (`not_file_exists`, `not_contains`) contra o estado puro do input.
+As **fixtures negativas** cobrem cenários de aborto/erro. Elas omitem o
+`output-expected/` de propósito e declaram `mode: manual`. Os checks afirmam
+o que **não** pode existir (`not_file_exists`, `not_contains`) contra o
+estado puro do input.
 
-Fixture que ainda não fecha self-score carrega `.self-score-skip` **com o
-motivo em uma linha** — marcador vazio falha a suíte.
+Uma fixture que ainda não fecha self-score carrega `.self-score-skip`,
+sempre **com o motivo em uma linha**. Marcador vazio falha a suíte.
 
 ## Os tipos de check
 
@@ -45,22 +48,23 @@ motivo em uma linha** — marcador vazio falha a suíte.
 | `mermaid_valid` | bloco Mermaid não quebrado |
 | `reference_match` | conteúdo casa com a referência declarada |
 
-Severidade é `error` (bloqueia) ou `warning` (registra).
+A severidade é `error` (bloqueia) ou `warning` (registra).
 
 ## Como rodar
 
-- **Check determinístico**: `golmet eval <fixture-dir> --workspace <workspace>`
-  (`--json` para saída de máquina) — roda o `criteria.yaml` contra o workspace.
-- **Regressão dirigida por agent**: a skill `gm-skill-eval` / a tool `gm_eval`
-  MCP invoca a skill alvo contra o `input/` e pontua o output com o mesmo
-  checador, gravando um `EVAL_REPORT_*.md`.
-- **CI**: a suíte Go (`go test ./...`) roda o selftest do checador mais o
-  **corpus self-score** sobre a árvore `evals/` inteira — erro de autoria de
+- **Check determinístico.** Rode `golmet eval <fixture-dir> --workspace <workspace>`
+  e o `criteria.yaml` é aplicado contra o workspace. A flag `--json` devolve
+  saída de máquina.
+- **Regressão dirigida por agent.** A skill `gm-skill-eval` (ou a tool
+  `gm_eval` MCP) invoca a skill alvo contra o `input/` e pontua o output com
+  o mesmo checador, gravando um `EVAL_REPORT_*.md`.
+- **CI.** A suíte Go (`go test ./...`) roda o selftest do checador mais o
+  **corpus self-score** sobre a árvore `evals/` inteira. Erro de autoria de
   fixture quebra o build, sem agent nenhum.
 
 ## golden-human
 
 O `evals/golden-human/` guarda casos **mantidos por humanos**, coletados de
-incidentes reais — a proteção contra circularidade (agent dando nota para o
-próprio dever de casa). Agents nunca escrevem lá; veja o
+incidentes reais. Ele é a proteção contra circularidade, o agent dando nota
+para o próprio dever de casa. Agents nunca escrevem lá. Veja o
 [README](https://github.com/Golmet/golmet-cli/blob/main/evals/golden-human/README.md).

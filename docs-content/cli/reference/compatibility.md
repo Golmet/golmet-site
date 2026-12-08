@@ -1,84 +1,93 @@
 
-# INSTALL_COMPATIBILITY - Matriz MCP × Engine (v0.1)
+# INSTALL_COMPATIBILITY - MCP × Engine matrix (v0.1)
 
-> Matriz REAL de compatibilidade do `golmet install`, verificada célula a
-> célula contra a implementação (`internal/core/install/`) e TRAVADA por
-> testes (`internal/core/install/*_test.go` — o teste é citado na célula).
-> Célula sem teste que a exercita está marcada **não verificado** — não
-> presumida.
+> This page holds the REAL compatibility matrix of `golmet install`. Every
+> cell was verified against the implementation (`internal/core/install/`)
+> and is LOCKED by a test (`internal/core/install/*_test.go`, cited in the
+> cell). A cell with no test exercising it is marked **not verified**, never
+> presumed.
 
-**Legenda:** ✅ suportado (teste trava) · ⚠️ parcial (o que falta citado) ·
-❌ não suportado (motivo + teste que trava a degradação) · ◻ não verificado.
+Two words of vocabulary before the matrices. An engine is the coding agent
+CLI that hosts the kit, such as opencode or claude-code. An MCP is a tool
+server those agents consume, either as a local stdio process or as a remote
+service.
 
-**Escala de suporte do engine:**
-- **Primeira classe** — skills gm-* instaladas no engine + MCPs stdio e remote.
-- **MCP-only** — MCPs via config, sem sistema de skills (skills ficam na zona
-  `.golmet/` do workspace).
-- **Remote degrada** — só stdio; remotes caem em ❌ com instrução manual.
+**Legend:** ✅ supported (locked by test) · ⚠️ partial (what is missing is cited) ·
+❌ not supported (reason + test that locks the degradation) · ◻ not verified.
 
-## Capacidades por engine
+**Engine support scale:**
+- **First class** — `gm-*` skills installed in the engine + stdio and remote MCPs.
+- **MCP-only** — MCPs via config, no skill system (skills stay in the workspace's
+  `.golmet/` zone).
+- **Remote degrades** — stdio only; remotes fall to ❌ with a manual instruction.
 
-| Engine | Skills gm-* | MCP stdio | MCP remote | env escrita no config | Wire |
+## Capabilities per engine
+
+| Engine | Skills gm-* | MCP stdio | MCP remote | env written to config | Wire |
 |---|---|---|---|---|---|
-| opencode | ✅ | ✅ | ✅ | ❌ (CLI v0.1 — engine lê ambiente herdado) | CLI `opencode mcp add --global` + pós-verify `mcp list` |
-| claude-code | ✅ | ✅ | ✅ | ✅ literal no patch | CLI `claude mcp add -s user` → fallback patch `~/.claude.json` |
-| copilot-cli | ❌ | ✅ | ✅ | ✅ literal (patch) / `--env` (CLI) | CLI `copilot mcp add` + pós-verify `mcp get` → fallback patch `$COPILOT_HOME/mcp-config.json` |
-| vscode-copilot | ❌ | ✅ | ❌ | ✅ literal no patch | patch `.vscode/mcp.json` (workspace) — `servers.{type:stdio,...}` |
-| cursor | ❌ | ✅ | ✅ | ✅ literal no patch | patch `~/.cursor/mcp.json` — `mcpServers` (remote por `url`) |
-| gemini-cli | ❌ | ✅ | ❌ | ✅ literal no patch | patch `~/.gemini/settings.json` — `mcpServers` |
-| codex | ❌ | ✅ | ❌ | ❌ (TOML v0.1 — engine lê ambiente herdado) | append `~/.codex/config.toml` — `[mcp_servers.<nome>]` |
+| opencode | ✅ | ✅ | ✅ | ❌ (CLI v0.1 — engine reads the inherited environment) | CLI `opencode mcp add --global` + post-verify `mcp list` |
+| claude-code | ✅ | ✅ | ✅ | ✅ literal in the patch | CLI `claude mcp add -s user` → fallback patch `~/.claude.json` |
+| copilot-cli | ❌ | ✅ | ✅ | ✅ literal (patch) / `--env` (CLI) | CLI `copilot mcp add` + post-verify `mcp get` → fallback patch `$COPILOT_HOME/mcp-config.json` |
+| vscode-copilot | ❌ | ✅ | ❌ | ✅ literal in the patch | patch `.vscode/mcp.json` (workspace) — `servers.{type:stdio,...}` |
+| cursor | ❌ | ✅ | ✅ | ✅ literal in the patch | patch `~/.cursor/mcp.json` — `mcpServers` (remote via `url`) |
+| gemini-cli | ❌ | ✅ | ❌ | ✅ literal in the patch | patch `~/.gemini/settings.json` — `mcpServers` |
+| codex | ❌ | ✅ | ❌ | ❌ (TOML v0.1 — engine reads the inherited environment) | append `~/.codex/config.toml` — `[mcp_servers.<name>]` |
 
-**Contagem:** MCP stdio 7/7 engines ✅ · MCP remote 4/7 ✅ (opencode,
+**Count:** MCP stdio 7/7 engines ✅ · MCP remote 4/7 ✅ (opencode,
 claude-code, copilot-cli, cursor) · skills 2/7 ✅ (opencode, claude-code) ·
-env no config 5/7 ✅ literal (❌ opencode e codex: ambiente herdado).
+env in config 5/7 ✅ literal (❌ opencode and codex: inherited environment).
 
-## Matriz completo × Engine (`install --full` / `update --full`)
+## The `completo` profile × Engine matrix (`install --full` / `update --full`)
 
-Regra de produto: o perfil **completo** (89 componentes; alias interno
-`full`) exige engine com skills nativas — **só opencode e claude-code** (o
-critério é `adapter.SkillsDir(home) != ""`, derive — nunca lista hardcoded).
-Nos demais engines, os pontos de entrada falham fail-closed citando os
-compatíveis. O perfil **essencial** aceita TODOS os engines. Travado por
-`TestEngineMatrixProfilesAllSeven` (completo nativo + erro fail-closed) e
-`TestWizardProfileConfirmFiltersEngines` (o wizard VT filtra a lista ao
-confirmar completo):
+The install profiles decide how much of the kit lands on the machine. The
+**essencial** profile accepts ALL engines. The **completo** profile (89
+components, internal alias `full`) requires an engine with native skills,
+which means **only opencode and claude-code**. The criterion is derived,
+never a hardcoded list (`adapter.SkillsDir(home) != ""`). On the other
+engines, the entry points fail closed and cite the compatible ones in the
+error. Two tests lock this behavior. `TestEngineMatrixProfilesAllSeven`
+covers completo native plus the fail-closed error, and
+`TestWizardProfileConfirmFiltersEngines` covers the wizard filtering the
+list when completo is confirmed.
 
 | Engine | essencial | completo |
 |---|---|---|
-| opencode | ✅ (skills na zona `.golmet/`) | ✅ nativo — `~/.config/opencode/{agents,skills}/` · manifest `.golmet/manifest.json` |
-| claude-code | ✅ (skills na zona `.golmet/`) | ✅ nativo — `~/.claude/{agents,skills}/` · manifest `.golmet/manifest.json` |
-| copilot-cli | ✅ | ❌ erro fail-closed (`install`/`update --full`/`gm_update`) |
-| vscode-copilot | ✅ | ❌ erro fail-closed |
-| cursor | ✅ | ❌ erro fail-closed |
-| gemini-cli | ✅ | ❌ erro fail-closed |
-| codex | ✅ | ❌ erro fail-closed |
+| opencode | ✅ (skills in the `.golmet/` zone) | ✅ native — `~/.config/opencode/{agents,skills}/` · manifest `.golmet/manifest.json` |
+| claude-code | ✅ (skills in the `.golmet/` zone) | ✅ native — `~/.claude/{agents,skills}/` · manifest `.golmet/manifest.json` |
+| copilot-cli | ✅ | ❌ fail-closed error (`install`/`update --full`/`gm_update`) |
+| vscode-copilot | ✅ | ❌ fail-closed error |
+| cursor | ✅ | ❌ fail-closed error |
+| gemini-cli | ✅ | ❌ fail-closed error |
+| codex | ✅ | ❌ fail-closed error |
 
-Notas:
-- **Zona do workspace = comportamento interno do pipeline**, não exposição
-  de UX: a infra de materialização em `<ws>/.golmet/` (com o manifest de
-  conteúdo separado `manifest-content.json`, que não colide com o manifest
-  essencial do `update.Install` — 3-way e proveniência preservados) permanece
-  no pacote e coberta em nível de lib (`TestFullWorkspaceZoneCoexistsWithBaseManifest`,
-  `TestFullFallbackDryRunWritesNothing`), mas nenhum ponto de entrada a
-  escolhe mais.
-- Mensagem de erro padrão: `o perfil completo exige engine com skills
+Notes:
+- **The workspace zone = internal pipeline behavior**, not a UX exposure.
+  The materialization infrastructure into `<ws>/.golmet/` (with the separate
+  content manifest `manifest-content.json`, which does not collide with the
+  essencial manifest of `update.Install`, 3-way and provenance preserved)
+  stays in the package and covered at lib level
+  (`TestFullWorkspaceZoneCoexistsWithBaseManifest`,
+  `TestFullFallbackDryRunWritesNothing`), but no entry point chooses it
+  anymore.
+- Standard error message: `o perfil completo exige engine com skills
   nativas — compatíveis: opencode, claude-code; para <engine>, use o perfil
   essencial`.
-- Wizards (VT e numerado) filtram a lista de engines ao confirmar completo —
-  engines fracos não aparecem no fluxo.
-- dry-run da materialização em zona não escreve nada
+- The wizards (VT and numbered) filter the engine list when completo is
+  confirmed. Weak engines never appear in the flow.
+- The dry-run of the zone materialization writes nothing
   (`TestFullFallbackDryRunWritesNothing`).
-- Nomes dos PERFIS do CLI: `essencial` | `completo` (semântica de contrato —
-  veja a NOTA em FORMAT §2.1); `base`/`full` são aliases aceitos pelas
-  flags. Os nomes de CAMADA L0–L3 (DR-021) não mudam.
+- The CLI PROFILE names are `essencial` | `completo` (contract semantics,
+  see the NOTE in FORMAT §2.1); `base`/`full` are aliases accepted by the
+  flags. The L0–L3 LAYER names (DR-021) do not change.
 
-## Matriz MCP × Engine
+## MCP × Engine matrix
 
-O comportamento é **uniforme por tipo** dentro de cada engine: as 8 linhas
-stdio (golmet, codegraph, azure-devops, aws, sqlite, figma, playwright,
-postgres) seguem a célula "stdio" do engine; os 4 remotes (github, supabase,
-cloudflare, hostinger) seguem a célula "remote". A matriz completa, célula a
-célula:
+Behavior is **uniform per MCP type** inside each engine. A stdio MCP is a
+local process the agent launches and talks to. A remote MCP is a hosted
+service the agent reaches over the network. The 8 stdio rows (golmet,
+codegraph, azure-devops, aws, sqlite, figma, playwright, postgres) follow
+the engine's "stdio" cell. The 4 remotes (github, supabase, cloudflare,
+hostinger) follow the "remote" cell. The full matrix follows, cell by cell.
 
 | MCP | opencode | claude-code | copilot-cli | vscode | cursor | gemini | codex |
 |---|---|---|---|---|---|---|---|
@@ -95,76 +104,79 @@ célula:
 | postgres | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | hostinger (remote) | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ |
 
-Notas por linha:
-- **golmet** — command resolvido para o exe corrente no momento do install.
-- **codegraph** — binário do bloco 3; ausente → download verificado
-  (SHA-256 + attestation) durante o install.
-- **azure-devops** — único com parâmetro obrigatório (`ORG`):
-  `--mcp azure-devops=MinhaOrg`; PAT via env `ADO_PAT_B64` (ausente → pendente).
-- **aws** — env `AWS_PROFILE` obrigatória (ausente → pendente).
-- **sqlite** — binário LOCAL do usuário (`%LOCALAPPDATA%\Programs\mcp-sqlite\`);
-  ausente → pendente com fix citando github.com/rusq/mcp-sqlite (o kit não
-  instala no v0.1).
+Notes per row:
+- **golmet** — command resolved to the current exe at install time.
+- **codegraph** — binary from block 3; missing → verified download
+  (SHA-256 + attestation) during the install.
+- **azure-devops** — the only one with a required parameter (`ORG`):
+  `--mcp azure-devops=MinhaOrg`; PAT via the `ADO_PAT_B64` env (missing → pending).
+- **aws** — the `AWS_PROFILE` env is required (missing → pending).
+- **sqlite** — the user's LOCAL binary (`%LOCALAPPDATA%\Programs\mcp-sqlite\`);
+  missing → pending, with a fix citing github.com/rusq/mcp-sqlite (the kit does
+  not install it in v0.1).
 
-## Verificação célula a célula
+## Cell-by-cell verification
 
-- **stdio (todas as células ✅)** — comportamento travado POR ENGINE:
-  - opencode: `TestOpenCodePlaceholdersResolvedAndPostVerify` (wire stdio +
-    pós-verify `mcp list`), `TestOpenCodePostVerifyCatchSilentFailure`
-    (falso-positivo proibido), `TestOpenCodeListUnavailableDegradesDeclared`.
-  - claude-code: `TestClaudePatchIdempotentAndDiverge` (patch idempotente +
-    divergência sem --force), `TestRunEnvLiteralWrittenNotLogged` (env
-    literal, não logada).
+- **stdio (all cells ✅)** — behavior locked PER ENGINE:
+  - opencode: `TestOpenCodePlaceholdersResolvedAndPostVerify` (stdio wire +
+    post-verify `mcp list`), `TestOpenCodePostVerifyCatchSilentFailure`
+    (false positive forbidden), `TestOpenCodeListUnavailableDegradesDeclared`.
+  - claude-code: `TestClaudePatchIdempotentAndDiverge` (idempotent patch +
+    divergence without --force), `TestRunEnvLiteralWrittenNotLogged` (env
+    written literally, never logged).
   - copilot-cli: `TestCopilotPatchIdempotentCOPILOTHomeAndRemote`,
     `TestCopilotCLIFirstWithEnvAndPostVerify` (CLI `--env` + `mcp get`),
     `TestCopilotDefaultHome`, `TestCopilotDetectViaLookPathAndNoSkills`.
   - vscode: `TestVSCodeWorkspaceConfigAndCursorRemoteGemini` (servers.{stdio}).
-  - cursor: idem (mcpServers stdio).
-  - gemini: idem (mcpServers stdio).
-  - codex: `TestCodexTOMLAppendSectionGuard` (guarda de seção + wire
-    command/args separados), `TestClaudePatchIdempotentAndDiverge` não se
-    aplica; wire regressão no mesmo teste.
-- **remote (células ✅/❌)**:
-  - opencode ✅: `TestOpenCodeRemoteURLWire` (`--url` + pós-verify).
+  - cursor: same (mcpServers stdio).
+  - gemini: same (mcpServers stdio).
+  - codex: `TestCodexTOMLAppendSectionGuard` (section guard + wire with
+    command/args separated); `TestClaudePatchIdempotentAndDiverge` does not
+    apply; wire regression in the same test.
+- **remote (✅/❌ cells)**:
+  - opencode ✅: `TestOpenCodeRemoteURLWire` (`--url` + post-verify).
   - claude-code ✅: `TestClaudeRemoteFallbackPatch` ({type:http,url}).
   - copilot-cli ✅: `TestCopilotPatchIdempotentCOPILOTHomeAndRemote`
-    ({type:http,url} no patch) + CLI `--transport http` (sintaxe verificada
-    em máquina real — `copilot mcp add --help` — célula CLI **não
-    verificado** contra engine real no v0.1).
-  - vscode ❌: `TestNewRemotesEngineMatrix` (unsupported + instrução).
+    ({type:http,url} in the patch) + CLI `--transport http` (syntax verified
+    on a real machine via `copilot mcp add --help`; the CLI cell is **not
+    verified** against a real engine in v0.1).
+  - vscode ❌: `TestNewRemotesEngineMatrix` (unsupported + instruction).
   - cursor ✅: `TestNewRemotesEngineMatrix` + `TestVSCode...` (url).
   - gemini ❌ / codex ❌: `TestNewRemotesEngineMatrix` (unsupported +
-    instrução).
-- **env escrita no config**: `TestRunEnvLiteralWrittenNotLogged` (claude),
+    instruction).
+- **env written to config**: `TestRunEnvLiteralWrittenNotLogged` (claude),
   `TestCopilotEnvLiteralInPatch` (copilot patch),
   `TestEnvLiteralOnJSONEngines` (vscode/cursor/gemini), `TestAWSEnvMissingPending`
-  (ausente → pendente, config limpo). opencode/codex ❌ por wire (CLI/TOML).
-- **skills**: `TestRunSkillsAndMCPPatch` (16 escritas no claude),
-  `TestOpenCodeSkillsWithoutCLI` (16 no opencode sem CLI),
+  (missing → pending, clean config). opencode/codex ❌ by wire (CLI/TOML).
+- **skills**: `TestRunSkillsAndMCPPatch` (16 writes in claude),
+  `TestOpenCodeSkillsWithoutCLI` (16 in opencode without CLI),
   `TestRunSkillsPreserveModifiedWithoutForce` (DR-008 preserve/force),
-  `TestInstallCmdFlagsEndToEnd` (nota do codex sem skills).
-- **pendências (config quebrada nunca)**: `TestRunEnvMissingPendingNotRegistered`,
+  `TestInstallCmdFlagsEndToEnd` (the note about codex without skills).
+- **pendings (broken config never)**: `TestRunEnvMissingPendingNotRegistered`,
   `TestAWSEnvMissingPending`, `TestAzureDevopsWithoutParamPending`,
   `TestSQLiteBinaryPresentAndMissing`.
 
-## Não verificado (honesto)
+## Not verified (honest)
 
-- **opencode remote contra engine real** — o wire `--url` é travado por
-  teste unitário (args da CLI); a execução contra um opencode real não foi
-  feita no v0.1 (o `opencode mcp add` real saiu 0 SEM escrever em máquina
-  do operador — ver `TestOpenCodePostVerifyCatchSilentFailure`, que trava
-  exatamente essa classe de falso-positivo via pós-verify).
-- **copilot-cli CLI-first contra engine real** — sintaxe `copilot mcp add
-  --help` verificada em máquina real (2026-11); execução de registro real
-  não feita (pós-verify via `mcp get` trava o falso-positivo).
-- **vscode/gemini/codex remote** — sem forma verificada nos fontes; ficam
-  ❌ até levantamento dedicado.
-- **wire de env no TOML do codex** — v0.1 não escreve env (o engine lê o
-  ambiente herdado no boot do processo filho); se um engine exigir env no
-  config, revisit.
+- **opencode remote against a real engine.** The `--url` wire is locked by
+  a unit test on the CLI args. Execution against a real opencode was not
+  done in v0.1. On the operator's machine, the real `opencode mcp add`
+  exited 0 WITHOUT writing, and `TestOpenCodePostVerifyCatchSilentFailure`
+  locks exactly this class of false positive via post-verify.
+- **copilot-cli CLI-first against a real engine.** The `copilot mcp add
+  --help` syntax was verified on a real machine (2026-11). A real
+  registration run was not done, and post-verify via `mcp get` locks the
+  false positive.
+- **vscode/gemini/codex remote.** No verified form exists in the sources.
+  They stay ❌ until a dedicated survey.
+- **env wire in the codex TOML.** v0.1 does not write env, because the
+  engine reads the inherited environment at child-process boot. If an
+  engine requires env in the config, revisit.
 
-## Regra de ouro
+## Golden rule
 
-`golmet install` **nunca apaga nem desativa** nada que já exista
-(coexistência é estado normal da janela de migração) e **nunca escreve
-config quebrada** (env/param ausente = pendência com `fix:`, não registro).
+One rule governs every install run. `golmet install` **never deletes or
+disables** anything that already exists, because coexistence is the normal
+state in the migration window. It also **never writes broken config**. A
+missing env var or parameter becomes a pending item with `fix:`, never a
+registration.

@@ -2,46 +2,30 @@
 
 # O ecossistema de conhecimento
 
-O tutorial [05](/docs/pt-br/getting-started/05-maturity-and-knowledge)
-contou o que sobra quando o projeto termina. Esta página abre o ecossistema:
-onde o conhecimento mora, quem escreve nele e como um artefato acha o seu
-lugar.
+O tutorial [05](/docs/pt-br/getting-started/05-maturity-and-knowledge) contou o que sobra quando o projeto termina. Esta página abre o ecossistema inteiro. Você vai ver onde o conhecimento mora, quem escreve nele e como um artefato novo acha o seu lugar.
 
 ## Os três prateleiras do state pack
 
-O conhecimento da MinhaOrganizacao vive num **state pack** — um repositório Git
-clonado em `packs/<id>/` no config do engine, herdado pela equipe via
-`golmet pack update`. Dentro dele, três prateleiras com donos e formatos
-definidos: **`domains/`** (a fundação — conhecimento de domínio pesquisado
-em fontes primárias, com URL e data de acesso, escrito pelo
-`gm-domain-research` ANTES de qualquer componente consumir o domínio),
-**`accumulation/`** (o aprendizado — patterns extraídos pelo
-`gm-pattern-extractor`, métricas pelo `gm-metrics-collector`, nuances pelo
-`gm-nuance-collector`) e **`rules/`** (as normas com gatilho, escritas pelo
-`gm-rule-keeper` — ver [profile.md](/docs/pt-br/concepts/profile)).
+O conhecimento da MinhaOrganizacao vive num **state pack**, um repositório Git clonado em `packs/<id>/` no config do engine, a pasta de configuração do engine no seu usuário. A equipe herda o pack via `golmet pack update`. Dentro dele, três prateleiras com donos e formatos definidos.
 
-A separação não é burocrática — cada prateleira tem um ciclo de vida
-diferente: a fundação muda devagar (o domínio não muda toda semana), o
-aprendizado cresce a cada projeto, as normas consolidam quando o time decide.
+**`domains/`** é a fundação. Guarda o conhecimento de domínio pesquisado em fontes primárias, com URL e data de acesso. Escreve nele o `gm-domain-research`, ANTES de qualquer componente consumir o domínio.
 
-## O roteador: para onde vai o que
+**`accumulation/`** é o aprendizado. Reúne patterns extraídos pelo `gm-pattern-extractor`, métricas pelo `gm-metrics-collector` e nuances pelo `gm-nuance-collector`.
 
-No meio do trabalho, surge o artefato sem destino óbvio — a descoberta
-"fazemos deploy assim" pode ser nuance, pattern ou norma. A pergunta não é
-do operador: o roteador (a skill `gm-knowledge-route`, guiado pela tabela
-T1–T5 do AGENTS.md) classifica o encaixe **delega ao escritor canônico** —
-cada prateleira tem UM escritor, nunca dois. A regra central: **rota, nunca
-replicue** — cada prateleira tem o seu índice, e copiar conteúdo entre
-elas é o caminho para o conhecimento apodrecer em duas versões diferentes.
+**`rules/`** guarda as normas com gatilho, escritas pelo `gm-rule-keeper`, no formato detalhado em [profile.md](/docs/pt-br/concepts/profile).
 
-**A válvula de escape** cobre o que não encaixa em nada: o artefato nasce
-na zona de trabalho (`.golmet/`) — nunca solto — e é promovido quando
-ganha função, com o escritor canônico responsável pela promoção.
+A separação não é burocrática. Cada prateleira tem um ciclo de vida diferente. A fundação muda devagar, porque o domínio não muda toda semana. O aprendizado cresce a cada projeto. As normas consolidam quando o time decide.
+
+## O roteador, para onde vai o que
+
+No meio do trabalho surge o artefato sem destino óbvio. A descoberta de que fazemos deploy de um jeito próprio pode virar nuance, pattern ou norma. Classificar não é tarefa do operador. O roteador, a skill `gm-knowledge-route` guiada pela tabela T1 a T5 do AGENTS.md, classifica o encaixe e **delega ao escritor canônico**, pois cada prateleira tem UM escritor, nunca dois.
+
+A regra central é **rota, nunca replique**. Cada prateleira tem o seu índice. Copiar conteúdo entre elas leva o conhecimento a apodrecer em duas versões diferentes.
+
+**A válvula de escape** cobre o que não encaixa em nada. O artefato nasce na zona de trabalho (`.golmet/`), nunca solto. Quando ganha função, o escritor canônico o promove.
 
 ## Por que pack e não pasta solta
 
-Um state pack é um repo Git próprio: o `pack publish` empurra para o
-remoto, o `pack update` puxa para a equipe — com auto-commit da acumulação
-local e rebase, e o kit **nunca descarta** o que a equipe acumulou. É a
-diferença entre o conhecimento morar num arquivo que ninguém versiona e
-morar num ativo versionado da organização.
+Um state pack é um repo Git próprio. O `pack publish` empurra para o remoto. O `pack update` puxa para a equipe, com auto-commit da acumulação local e rebase. E o kit **nunca descarta** o que a equipe acumulou.
+
+É a diferença entre o conhecimento morar num arquivo que ninguém versiona e morar num ativo versionado da organização.

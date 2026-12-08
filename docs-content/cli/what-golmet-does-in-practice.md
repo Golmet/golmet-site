@@ -1,36 +1,42 @@
 # What Golmet does, in practice
 
-A real journey, from zero to delivery. The analyst opens the company folder and
-runs `golmet init`: the **Organization** is born — the `golmet.yaml` that
-declares the products, the constitution, the index. Inside it he creates
-the product's project, and the project is born with the right documents
-already in place: the `PROJECT_CHARTER.md` (what the product is), the
-`REQUIREMENTS.md` (the business rules, one per section, with state and
-owner).
+Golmet organizes everything in two levels, the **Organization** and the
+project. The analyst opens the company folder and runs `golmet init`. The
+**Organization** is born, the `golmet.yaml` that declares the products,
+the constitution and the index. Inside it he creates the project of one
+product, which is born with the right documents already in place. The
+`PROJECT_CHARTER.md` states what the product is, and the `REQUIREMENTS.md`
+holds the business rules, one per section, each with a state and an owner.
 
-Not every project starts from zero. When the system already exists - in
-production, with history - the journey starts with **reverse engineering**:
-GOLMET freezes the source and turns it into documented truth (models,
-contracts, business rules - every claim with its file, line and hash),
-seeds the candidate queue and hands the human the guided reading of the
-legacy. The new workflow is planned on documented truth, not on the model's
-memory. See [reverse engineering](/docs/concepts/reverse).
+Not every project starts from zero. When the system already exists in
+production, with history, the journey starts with **reverse
+engineering**. GOLMET freezes the source and turns it into documented
+truth, meaning models, contracts and business rules. Every claim carries
+its file, its line and its hash. The kit then seeds a queue of candidates
+and hands you a guided reading of the legacy, so you plan the new
+workflow on documented truth instead of the model's memory. See [reverse
+engineering](/docs/concepts/reverse).
 
-When the client asks for the feature "booking with slot confirmation", the
-requirement enters REQUIREMENTS as a `## RN-001 — ...` section — and each
-rule carries **evidence**: the file, the line and the hash of the code that
-implements it. The technical spec descends into `specs/`, the task into
-`delivery/`, the code ships. When anyone runs `golmet validate`, the kit
-checks: does rule RN-001 point at code that exists? Does the hash match the
-HEAD? Is the spec stale? What diverged shows up — and doesn't merge.
+Then the daily cycle begins. The client asks for the feature "booking
+with slot confirmation", and the requirement enters REQUIREMENTS as a
+`## RN-001 — ...` section. Each rule carries **evidence**, which means
+the file, the line and the hash of the code that implements it. From
+there the technical spec descends into `specs/`, the task into
+`delivery/`, and the code ships.
 
-When the project ends, what remains is not a forgotten Word file: it's a
-**knowledge package** — the norms of how that organization works, the
-patterns its projects revealed, the researched domain foundation. The next
-project starts with all of it already loaded.
+Before anything merges, someone runs `golmet validate`, and the kit runs
+three checks. Does rule RN-001 point at code that exists? Does the hash
+match the HEAD? Is the spec stale? Whatever diverged shows up and does
+not merge.
 
-**AI through the whole cycle.** Golmet is not a lonely validator: it ships
-with a workflow of `gm-*` skills your AI executes - the AI elicits the
-requirements (with you), the AI writes the spec, the AI writes the code
-with green tests against the approved spec, the AI reviews the code
-against the spec. Documentation stops being the thing nobody has time for.
+When the project ends, what remains is not a forgotten Word file. It is
+a **knowledge package** holding what the work produced. It keeps the
+norms of how that organization works, the patterns its projects revealed
+and the researched domain foundation. The next project starts with all
+of it already loaded.
+
+**AI runs through the whole cycle.** Golmet is not a lonely validator. It
+ships with a workflow of `gm-*` skills your AI executes. The AI elicits
+the requirements with you, writes the spec, writes the code with green
+tests against the approved spec, and reviews the code against that same
+spec. Documentation stops being the thing nobody has time for.

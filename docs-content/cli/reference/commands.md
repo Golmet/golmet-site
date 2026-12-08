@@ -1,11 +1,24 @@
 
 # Commands reference (`golmet`)
 
-> **How this reference is maintained:** MANUAL, synced with the cobra help
-> (the source is `golmet <command> --help`). Generating it from the registry
+> **How this reference is maintained.** This page is maintained by hand and
+> kept in sync with the CLI's own help, which is the real source (`golmet
+> <command> --help`). Generating the page from the command registry would
+> require an extra command outside the 19-command contract, so the kit
+> chooses the simpler path. Two guards keep the page honest. The lint L6
+> checks every `gm-*` component cited here against the registry, and the
+> repo's sync-guard test (`internal/cli/docs_sync_test.go`) breaks the build
+> whenever a binary command appears or disappears without this page moving
+> with it. For the detailed living contract of any command, run `golmet
+> <command> --help`.
+
 ## Two interfaces, one kit
 
-The same kit runs through two surfaces, by audience:
+The same kit reaches two audiences through two surfaces. You drive the CLI
+in your terminal. The AI agents in the session call the `gm_*` tools over
+MCP, the protocol that lets coding agents use external tools. A few
+commands have no MCP equivalent, so the agent runs the CLI through the
+shell when it needs them.
 
 | Surface | Who uses it | What it runs |
 | --- | --- | --- |
@@ -13,17 +26,15 @@ The same kit runs through two surfaces, by audience:
 | **the 15 MCP tools** (`golmet mcp` inside Opencode) | the AI agents in the session | the `gm_*` tools - the native interface of the AI (mutation tools require `confirm=true`) |
 | The CLI via shell inside the session | the AI, when no tool covers it | commands without an MCP equivalent (`init`, `adopt`, `uninstall`, `upgrade`, `tools`) |
 
-Never mix audiences: when the operator runs a command, the CLI is the surface; when the AI acts, the MCP tools are - the mutation guards (confirm, dry-run) are enforced on the AI path.
+Keep the audiences separate. When the operator runs a command, the surface
+is the CLI. When the AI acts on the kit, the surface is the MCP tools. The
+mutation guards (confirm, dry-run) live on the AI path, where the agent
+gets the extra gate.
 
-> would require an extra command outside the 19-command contract — KISS: the
-> doc is manual, the **lint L6 watches the cited `gm-*` components** and the
-> repo's sync-guard test breaks if a binary command appears/disappears
-> without this page (`internal/cli/docs_sync_test.go`). For the detailed
-> living contract, run `golmet <command> --help`.
-
-19 commands, one binary. The short table lives in the
-[README](https://github.com/Golmet/golmet-cli/blob/main/README.md#commands); below, the per-command contract
-(flags, inputs/outputs, exit codes):
+One binary ships 19 commands. The
+[README](https://github.com/Golmet/golmet-cli/blob/main/README.md#commands)
+holds the short table. The table below is the per-command contract, with
+flags, inputs and outputs, and exit codes.
 
 | Command | Contract |
 | --- | --- |
@@ -51,8 +62,8 @@ Never mix audiences: when the operator runs a command, the CLI is the surface; w
 
 - **Exit codes**: 0 = ok/cleanly cancelled · 1 = blocking findings
   (validate/lint) · 2 = usage/config error.
-- **`--json`** on the query commands — the MCP tools contract uses the same
+- **`--json`** on the query commands. The MCP tools contract uses the same
   payloads.
-- **Interactive wizards** share the cancellation pattern: ESC/CTRL+C = clean
+- **Interactive wizards** share the cancellation pattern. ESC/CTRL+C = clean
   cancel (exit 0, nothing modified); the script/CI message only outside a
   TTY (FORMAT §2).
