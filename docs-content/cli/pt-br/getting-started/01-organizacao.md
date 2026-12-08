@@ -1,24 +1,27 @@
+# 01. Criar a Organização
 
-# 01 — Criar a Organização
+Você já entendeu por que o Golmet existe. Agora vem o primeiro passo de mão na massa.
+Ao fim deste tutorial, você terá uma Organização criada, versionada em Git e
+registrada no catálogo do kit.
 
-A Organização é o primeiro passo da jornada — e é ela que faz o Golmet ser
-mais do que um validador solto: os produtos da empresa nascem dentro dela, o
-conhecimento compartilhado mora nela, e as normas de como o time trabalha se
-acumulam nela. O conceito completo está em
-[docs/concepts/organization.md](/docs/pt-br/concepts/organization); aqui é o
+A Organização é a raiz que agrupa os produtos da empresa. É dentro dela que os
+workspaces de produto nascem, o conhecimento compartilhado se acumula e as normas de
+como o time trabalha ganham um lar. É ela que faz o Golmet ser mais do que um
+validador solto. O conceito completo está em
+[docs/concepts/organization](/docs/pt-br/concepts/organization). Aqui você segue o
 passo a passo na tela.
 
 ## O wizard, tela a tela
 
-o operador cria a pasta da empresa e roda:
+Crie a pasta da empresa e rode o comando de inicialização.
 
 ```bash
 mkdir MinhaOrganizacao && cd MinhaOrganizacao
 golmet init
 ```
 
-Como o `golmet init` sem flags é sempre interativo (o kit nunca cria nada
-sem perguntar), o wizard abre:
+O `golmet init` sem flags é sempre interativo. O kit nunca cria nada sem perguntar.
+O wizard abre com a tela abaixo.
 
 ```
 ◆ O que inicializar? (↑/↓ move · enter confirma · esc cancela)
@@ -31,12 +34,12 @@ Organização é a raiz da empresa que agrupa os workspaces. Crie-a se você est
 estruturando a empresa — os produtos nascem dentro dela.
 ```
 
-Repare: cada opção tem uma descrição curta ao lado, e **a linha embaixo
-muda conforme o cursor navega** — é a descrição do item ativo, no momento
-em que você precisa dela.
+Cada opção vem com uma descrição curta ao lado. A linha debaixo muda conforme o
+cursor navega. É a descrição do item ativo, entregue no momento em que você precisa
+dela.
 
-O operador navega até **Organização** e dá enter. O wizard pergunta o nome
-(vazio = usar a pasta atual). Depois vem o Resumo:
+Navegue até **Organização** e dê enter. O wizard pergunta o nome, e deixar vazio usa
+o nome da pasta atual. Depois vem o Resumo.
 
 ```
 Resumo:
@@ -48,31 +51,31 @@ Resumo:
 ◆ Confirmar e criar? (ENTER confirma · n volta a editar · esc cancela)
 ```
 
-ENTER cria. (`n` volta a editar o passo anterior — o valor digitado fica
-pré-preenchido; `esc` cancela tudo sem criar nada, em qualquer passo.)
+ENTER cria. A tecla `n` volta ao passo anterior, com o valor digitado pré-preenchido.
+`esc` cancela tudo sem criar nada, em qualquer passo.
 
 ## O que cada arquivo criado guarda
 
-O kit criou três arquivos — e cada um tem um papel na jornada:
+O kit criou três arquivos, cada um com um papel na jornada.
 
-- **`golmet.yaml`** — o manifesto da Organização. É aqui que o kit sabe que
-  aquilo é uma org (`container: true`), qual o modelo de versionamento
-  (`versioning: org-repo` — a org é o repositório e os produtos são pastas
-  dela) e quais produtos existem (`products: []`, por enquanto).
-- **`CONSTITUTION.md`** — os princípios da organização: o que é inegociável
-  no jeito de trabalhar. Stub para editar — vira documento vivo.
-- **`INDEX.md`** — a navegação da org: índice dos produtos e documentos.
+- **`golmet.yaml`** é o manifesto da Organização. É aqui que o kit sabe que aquilo é
+  uma org, pelo `container: true`. O mesmo arquivo declara o modelo de versionamento,
+  o `versioning: org-repo`, em que a org é o repositório e os produtos são pastas
+  dela. E lista os produtos existentes, hoje vazios no `products: []`.
+- **`CONSTITUTION.md`** guarda os princípios da organização. É o registro do que é
+  inegociável no jeito de trabalhar. Nasce como rascunho para editar e vira documento
+  vivo.
+- **`INDEX.md`** é a navegação da org, o índice dos produtos e documentos.
 
-E mais um que o kit criou sem anúncio: o **`.gitignore`** — porque na org
-`org-repo` a zona de trabalho do kit (`.golmet/`, onde ficam checkpoints e
-históricos) nunca é versionada.
+Existe um quarto arquivo, criado sem anúncio. O **`.gitignore`** protege a zona de
+trabalho do kit, a pasta `.golmet/` onde ficam checkpoints e históricos. No modelo
+`org-repo`, essa zona nunca é versionada.
 
-## O passo que é seu: o versionamento
+## O versionamento é o passo que é seu
 
-A Organização foi feita para ser o seu **repositório de versionamento** — os
-produtos nascem como pastas dentro dela e versionam no repo dela (o modelo
-`org-repo`). O kit cria a estrutura e o `.gitignore`; o Git em si é operação
-sua:
+A Organização nasceu pronta para ser o seu repositório de versionamento. Os produtos
+futuros nascem como pastas dentro dela e versionam no repo dela, no modelo
+`org-repo`. O kit criou a estrutura e o `.gitignore`. O Git em si é operação sua.
 
 ```bash
 git init
@@ -80,21 +83,20 @@ git add -A
 git commit -m "organização criada — produtos a seguir"
 ```
 
-O `.gitignore` já criado protege a zona de trabalho `.golmet/` do
-versionamento (checkpoints e histórico nunca sobem). A partir daqui, a org
-é um repo como qualquer outro — com a diferença de que cada pasta de
-produto que você versionar nela carrega o workflow inteiro dentro.
+O `.gitignore` já criado protege a zona `.golmet/` do versionamento. A partir daqui,
+a org é um repo como qualquer outro. A diferença é que cada pasta de produto
+versionada nela carrega o workflow inteiro dentro.
 
-## O catálogo
+## O catálogo global
 
-O que o wizard não mostrou: a Organização acabou de ser registrada no
-**catálogo global** do kit, em `~/.golmet/organizations.json`. Na próxima
-vez que alguém criar um produto e escolher "dentro de uma Organização
-existente", as organizações do catálogo aparecem na lista, com o caminho ao
-lado — sem digitar caminho nenhum. O `golmet.yaml` da org é a fonte da
-verdade; o catálogo é só a conveniência do wizard.
+O wizard não mostrou, mas a Organização acabou de ser registrada no catálogo global
+do kit, no arquivo `~/.golmet/organizations.json`. Na próxima vez que alguém criar um
+produto e escolher dentro de uma Organização existente, a lista mostra as
+organizações do catálogo com o caminho ao lado. Ninguém digita caminho. O
+`golmet.yaml` da org é a fonte da verdade. O catálogo é só a conveniência do wizard.
 
 ## O que vem depois
 
-A Organização vazia não faz nada sozinha. O próximo passo é nascer dentro
-dela: [02 — criar o projeto]((02-projeto).pt-br.md).
+A Organização vazia não faz nada sozinha. O próximo passo é o primeiro produto nascer
+dentro dela, no tutorial
+[02. Criar o projeto](/docs/pt-br/getting-started/02-projeto).

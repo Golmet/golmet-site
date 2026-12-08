@@ -1,16 +1,19 @@
+# FORMAT v1, the normative spec of the GOLMET workspace
 
+FORMAT v1 is the written contract behind every GOLMET workspace. A
+workspace is the directory tree where a project under the kit lives,
+and the spec defines what that tree must contain. The full spec runs
+825 lines and is published in Portuguese at
+[FORMAT.pt-br.md](/docs/pt-br/format), the single source of truth.
 
-# FORMAT v1 — Normative Specification of the GOLMET Workspace
+This page is the English pointer. It maps the sections of the spec and
+states what each one governs, so you can find the rule you need before
+you open the original. Why a pointer instead of a full translation? The
+spec is long enough that a faithful English translation is its own wave
+of work. Until that translation lands, this page is the index.
 
-> **Status:** the normative spec v1 lives in
-> [FORMAT.pt-br.md](/docs/pt-br/format) (Portuguese — 825 lines, the single
-> source of truth). This page is the **English pointer**: the map of
-> sections and what each one governs. The full English translation is its
-> own wave (the scale of the spec); until it lands, this page is the index.
-
-**Requirement convention** (RFC 2119 adapted): **MUST / MUST NOT** —
-violation = hard error (`golmet validate` blocks CI). **WARNING** — reported
-by `golmet doctor`, does not block. **MAY** — optional, unchecked.
+**Requirement convention** (adapted from RFC 2119). **MUST / MUST NOT**
+is the hard level. A violation there is a hard error, and `golmet validate` blocks CI on it. **WARNING** is the soft level. `golmet doctor` reports it, and nothing blocks. **MAY** is optional and unchecked.
 
 ## Section map (of FORMAT.pt-br.md)
 
@@ -40,10 +43,12 @@ by `golmet doctor`, does not block. **MAY** — optional, unchecked.
 | §13 Scope guard | what does NOT enter the format |
 | §14 Minimal example | a conforming workspace, complete |
 
-> Declared skip: the migration doc (`docs/migration*.md`) **describes the
-> legacy model by nature** — dead paths and extinct components cited as
-> past — so L1/L6 do not apply to it (enforced in the L1/L6 walkers).
+> Declared skip. The migration guide (`docs/migration*.md`) exists to
+> describe the legacy model, so it cites dead paths and extinct
+> components as things of the past. For that reason L1/L6 do not apply
+> to it, and the L1/L6 walkers enforce this exemption.
 
-**The normative contract is enforced by** `golmet validate` (H1-H10),
-`golmet doctor` (S1-S5) and `golmet lint` (L1-L14) — see
+**Three commands enforce the normative contract.** `golmet validate`
+checks the H1-H10 gates, `golmet doctor` checks S1-S5 and `golmet lint`
+checks L1-L14. For what each command covers, see
 [overview.md](/docs/concepts/overview) §6.

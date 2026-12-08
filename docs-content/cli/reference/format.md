@@ -1,10 +1,12 @@
 
 # The FORMAT — the normative spec
 
-The kit's complete contract is [FORMAT.md](/docs/format) (v1) — the
-single source of truth: every rule the checks enforce, the entity grammar,
-the two enforcement levels (hard/soft) and the canonical structures. **This
-page does not duplicate** — it points.
+The kit's complete contract is [FORMAT.md](/docs/format) (v1), the single
+source of truth. It covers every rule the checks enforce, the entity
+grammar, the two enforcement levels and the canonical structures. The
+levels split by consequence. Hard rules block through `validate` (H1–H10),
+and soft ones warn through `doctor` (S1–S5). **This page does not duplicate
+the FORMAT. It points to it.**
 
 | What you are looking for | Where it is in the FORMAT |
 | --- | --- |
@@ -19,7 +21,7 @@ page does not duplicate** — it points.
 | Structured errors (`--json`) | §11 |
 | FORMAT versioning and the scope guard | §12 · §13 |
 
-> Language note: the FORMAT.md normative spec is written in **Portuguese**
-> (the working language of the org) — a full English translation is its own
-> wave (declared in the FORMAT §2 roadmap; the section table above is the
-> EN map while it doesn't exist).
+> Language note. The FORMAT.md normative spec is written in **Portuguese**,
+> the working language of the org. A full English translation is its own
+> wave, declared in the FORMAT §2 roadmap. The section table above is the
+> EN map until that translation exists.

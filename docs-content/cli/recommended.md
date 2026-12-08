@@ -1,43 +1,47 @@
+# The recommended mode, Organization + FULL + Opencode
 
-# The recommended mode: Organization + FULL + Opencode
-
-Golmet works in many combinations — and that is exactly why it is worth
-carving out which one is **tested end to end**: **Organization + FULL
-profile + Opencode**. The journey of the tutorials
-([00](/docs/getting-started/00-por-que-golmet) through
+Golmet works in many combinations of organization, profile and engine.
+Flexibility alone doesn't tell you which one to pick for a first
+install. One combination is tested end to end, and the tutorials follow
+it. This page recommends it as your starting point. It is
+**Organization + FULL profile + Opencode**. The journey of the
+tutorials ([00](/docs/getting-started/00-por-que-golmet) through
 [05](/docs/getting-started/05-maturity-and-knowledge)) follows exactly
-this mode, and it is the mode where nothing is missing.
+this mode, the one where nothing is missing.
 
 ## What each choice gives you
 
-**Organization** — the product is born inside a structure: the products
-register in `products:`, the shared knowledge (norms, patterns, domains)
-lives in the org and is inherited by every new project, and the kit zone
-belongs to the root (in the `org-repo` model, the product doesn't even
-carry its own zone). Without the Organization, each workspace is an island:
-the validator works, but nothing accumulates across projects.
+**Organization** gives the product a structure to be born inside. Your
+products register in `products:`. Shared knowledge such as norms,
+patterns and domains lives at the org level, and every new project
+inherits it from day one. The kit zone belongs to the root. In the
+`org-repo` model, the product doesn't even carry its own zone. Skip the
+Organization and each workspace becomes an island. The validator still
+works, but nothing accumulates across projects.
 
-**FULL profile** — the 93 workflow components materialized into the engine.
-With the essential, the 16 BASE skills versioned in the workspace zone give
-you the basic cycle; with FULL, the AI enters with the primaries by domain,
-the execution/QA subagents, the knowledge routing and the maintenance
-skills — the whole workflow, not a cut. It is the difference between "the
-AI helps me validate" and "the AI conducts the process".
+**FULL profile** materializes the 93 workflow components into your
+engine. The essential profile gives you the basic cycle, with the 16
+BASE skills versioned in the workspace zone. FULL goes further. The AI
+enters with the primary agents by domain, the execution/QA subagents,
+the knowledge routing and the maintenance skills. You get the whole
+workflow, not a cut. In practice it is the difference between "the AI
+helps me validate" and "the AI conducts the process".
 
-**Opencode** — the engine where the kit's capabilities run without
-reduction: MCP client, subagent spawn, parallelism, worktrees. Engines with
-native skills (opencode, claude-code) accept the FULL; the others receive
-the essential in the workspace zone — and they work, with the declared
-cut.
+**Opencode** is the engine where the kit's capabilities run without
+reduction. The MCP (Model Context Protocol) client, subagent spawn,
+parallelism and worktrees all work there. Engines with native skills,
+such as opencode and claude-code, accept the FULL profile. The others
+receive the essential in the workspace zone. They work, with the
+declared cut.
 
 ## What you lose without each piece
 
-Without the Organization: no catalog, no inherited norms, no knowledge
-accumulating across projects. Without FULL: the workflow runs on the BASE
-subset — the cycle exists, the primaries and the delegation don't. Without
-an engine with native skills: FULL doesn't apply (fail-closed — the install
-filters the list); the essential in the workspace zone is the path, with
-the BASE workflow.
+Without the Organization you get no catalog, no inherited norms and no
+knowledge accumulating across projects. Without FULL, the workflow runs
+on the BASE subset. The cycle exists, and the primary agents and the
+delegation don't. Without an engine with native skills, FULL doesn't
+apply. The install is fail-closed and filters the list. The essential
+in the workspace zone is the path, with the BASE workflow.
 
 ## How to set it up (the sequence)
 

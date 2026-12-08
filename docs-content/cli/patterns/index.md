@@ -1,38 +1,45 @@
+# Patterns Hub Index
 
-# Índice do Hub de Patterns
+This hub collects cross-company patlets from the Golmet open core and
+publishes them publicly. A patlet is a short write-up of a reusable
+pattern. Every pattern here was generalized and anonymized first. At
+least one company validated each one in a real project.
 
-Hub público de patlets cross-empresa do Golmet open core — padrões
-generalizados e anonimizados, validados por pelo menos uma empresa em
-projeto real.
+## Accepted patterns
 
-## Patterns aceites
+| ID | Title | Category | Status | Origin | Shepherd | Warranty until |
+|----|-------|----------|--------|--------|----------|----------------|
 
-| ID | Título | Categoria | Status | Origem | Shepherd | Warranty até |
-|----|--------|-----------|--------|--------|----------|--------------|
+> The table starts empty in the MVP. A pattern enters it with status
+> `accepted`.
 
-> Vazio no MVP — patterns entram aqui com status `accepted`.
+## How to read the table
 
-## Como ler
+- **`accepted`** means a shepherd from a company other than the origin
+  validated the pattern, the gates came out green and the 30-day
+  warranty (`warranty_ate`) is active.
+- `proposed` and `validated` live in PR. They only enter this table on
+  acceptance.
+- `superseded` remains as history, with `superseded_by` recorded in the
+  front matter.
 
-- **`accepted`** = validado por shepherd de empresa ≠ origem, gates verdes e
-  warranty de 30 dias ativa (`warranty_ate`).
-- `proposed`/`validated` vivem em PR — só entram nesta tabela no aceite.
-- `superseded` permanece como histórico (`superseded_by` no front matter).
+## How to promote a pattern
 
-## Como promover um pattern
+A pattern is born inside your company pack, at `accumulation/patterns/`.
+Promotion moves it from there to this hub, in four steps.
 
-Do pack da empresa (`accumulation/patterns/`) para este hub:
+1. Generalize and anonymize the pattern, following the **anonymization
+   checklist** in `CONTRIBUTING.md`.
+2. Run the local gate. `bash evals/neutrality/scan.sh` must return
+   `neutrality: OK`.
+3. Create the patlet from `patterns/TEMPLATE.md` and open the PR. CI
+   validates the front matter with `bash patterns/validate.sh`.
+4. A shepherd from a company other than the origin reviews the patlet.
+   On acceptance, the pattern enters this table with
+   `warranty_ate = aceite + 30 dias`.
 
-1. Generalize e anonimize seguindo o **checklist de anonimização** do
-   `CONTRIBUTING.md`.
-2. Rode o gate local: `bash evals/neutrality/scan.sh` → `neutrality: OK`.
-3. Crie o patlet a partir de `patterns/TEMPLATE.md` e abra o PR — o CI
-   valida o front matter com `bash patterns/validate.sh`.
-4. Shepherd de empresa diferente da origem revisa; o aceite entra nesta
-   tabela com `warranty_ate = aceite + 30 dias`.
+The full flow and the current decisions live in the **"Promovendo
+patterns"** section of `CONTRIBUTING.md`.
 
-Fluxo completo e decisões vigentes: seção **"Promovendo patterns"** do
-`CONTRIBUTING.md`.
-
-> Mantenedor único no MVP: o mantenedor do core (federação de TCs por domínio
-> quando uma 2ª organização contribuir).
+> The single maintainer in the MVP is the core maintainer. A federation
+> of TCs by domain takes over when a 2nd organization contributes.

@@ -2,10 +2,12 @@
 
 # O FORMAT — a spec normativa
 
-O contrato completo do kit é o [FORMAT.md](/docs/format) (v1) — a
-fonte única da verdade: toda regra que os checks enforçam, o grammar das
+Quando um check do kit reclama, a regra aplicada está escrita em algum
+lugar, e esse lugar é o [FORMAT.md](/docs/format) (v1), a fonte única da
+verdade. O FORMAT define toda regra que os checks aplicam, a gramática das
 entidades, os dois níveis de enforcement (hard/soft) e as estruturas
-canônicas. **Esta página não duplica** — ela aponta.
+canônicas. **Esta página não duplica o FORMAT.** Ela existe para levar você
+à seção certa.
 
 | O que você procura | Onde está no FORMAT |
 | --- | --- |

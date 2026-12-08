@@ -1,9 +1,12 @@
 
 # The eval system (golden set)
 
-`evals/` is the kit's regression corpus: every skill carries fixtures that
-pin its behavior against real scenarios. The checker is **deterministic Go**
-(`internal/core/eval`) — the same code validates every run, no LLM judge.
+`evals/` is the kit's regression corpus, the body of cases that proves a
+change broke nothing. Each skill carries fixtures. A fixture is a small
+snapshot of a workspace plus a checklist that pins the skill's behavior
+against one real scenario. The checker is **deterministic Go**
+(`internal/core/eval`), so the same code validates every run with no LLM
+judge in the middle.
 
 ## Fixture anatomy
 
@@ -14,17 +17,19 @@ evals/gm-<skill>/fixture-N/
   output-expected/  # the golden final state (optional — see negative fixtures)
 ```
 
-The skill is invoked against `input/`; the checker validates the resulting
-workspace against `criteria.yaml`. The contract enforced by the Go suite
-(`corpus_selfscore_test.go`): **every fixture must self-score PASS** — the
-checks must hold against `input/` overlaid with `output-expected/`.
+The skill is invoked against `input/`, and the checker validates the
+resulting workspace against `criteria.yaml`. The Go suite
+(`corpus_selfscore_test.go`) enforces one contract over the whole corpus.
+**Every fixture must self-score PASS**, meaning the checks hold against
+`input/` overlaid with `output-expected/`.
 
-**Negative fixtures** (abort/error scenarios) omit `output-expected/` on
-purpose and declare `mode: manual`: the checks assert what must **not**
-exist (`not_file_exists`, `not_contains`) against the bare input state.
+**Negative fixtures** cover abort and error scenarios. They omit
+`output-expected/` on purpose and declare `mode: manual`. Their checks
+assert what must **not** exist (`not_file_exists`, `not_contains`) against
+the bare input state.
 
 A fixture that cannot self-score yet carries `.self-score-skip` **with a
-one-line reason** — an empty marker fails the suite.
+one-line reason**. An empty marker fails the suite.
 
 ## The check types
 
@@ -49,17 +54,17 @@ Severity is `error` (blocks) or `warning` (records).
 ## How to run
 
 - **Deterministic check**: `golmet eval <fixture-dir> --workspace <workspace>`
-  (`--json` for machine output) — runs `criteria.yaml` against the workspace.
+  (`--json` for machine output), which runs `criteria.yaml` against the workspace.
 - **Agent-driven regression**: the `gm-skill-eval` skill / `gm_eval` MCP tool
   invokes the target skill against `input/` and scores the output with the
   same checker, writing an `EVAL_REPORT_*.md`.
 - **CI**: the Go suite (`go test ./...`) runs the checker's selftest plus the
-  **corpus self-score** over the whole `evals/` tree — fixture authoring
-  mistakes fail the build, no agent needed.
+  **corpus self-score** over the whole `evals/` tree. Fixture authoring
+  mistakes fail the build; no agent is needed.
 
 ## golden-human
 
 `evals/golden-human/` holds **human-maintained** cases collected from real
-incidents — the protection against circularity (agents grading their own
-homework). Agents never write there; see its
+incidents. They are the protection against circularity, the failure mode
+where agents grade their own homework. Agents never write there. See its
 [README](https://github.com/Golmet/golmet-cli/blob/main/docs/golden-human/README.md).

@@ -2,61 +2,29 @@
 
 # A arquitetura de artefatos do Golmet
 
-Toda a estrutura do Golmet — os diretórios, os formatos, as validações —
-existe para sustentar uma cadeia de documentos onde **cada um nasce de um
-outro e alimenta os seguintes**. Esta página conta essa cadeia como
-história (a mesma jornada dos
-[tutoriais](/docs/pt-br/getting-started/00-por-que-golmet), vista de cima)
-e fecha com a tabela de referência completa.
+Todo documento de um workspace Golmet, a pasta do seu produto governada pelo kit, nasce de outro documento e alimenta os seguintes. Os diretórios, os formatos e as validações existem para sustentar exatamente essa cadeia. Esta página conta a cadeia como história, a mesma jornada dos [tutoriais](/docs/pt-br/getting-started/00-por-que-golmet) vista de cima, e fecha com a tabela de referência completa.
 
-## A história: a semente e a descendência
+## A história, a semente e a descendência
 
-**O charter é a semente.** O `PROJECT_CHARTER.md` declara o que o produto é
-— e de onde vem o código (a tabela de Repos do §1). Tudo que existe no
-workspace do MeuApp descende do charter: ele é o primeiro documento, e é por
-isso que o `golmet validate` reclama quando ele está ausente ou ilegível —
-sem semente, não há árvore.
+Tudo começa com o `PROJECT_CHARTER.md`, o charter. Ele declara o que o produto é e de onde vem o código (a tabela de Repos do §1). O charter é o primeiro documento, e tudo que existe no workspace do MeuApp descende dele. Por isso o `golmet validate` reclama quando o charter está ausente ou ilegível. Sem semente, não há árvore.
 
-**O REQUIREMENTS herda e expande.** As regras de negócio do produto (as
-seções `## RN-NNN`) são refinamento do charter: o charter diz "é um produto
-de agendamento", as RNs dizem "agendamento com confirmação de vaga, janela
-de 15 minutos". As RNs confirmadas são o **único** fundamento de
-implementação — uma Feature só pode nascer ancorada numa RN (`anchor:
-RN-001`); ancorar em PEND é erro bloqueante (H1). É a regra que impede o
-time de implementar o que ninguém confirmou.
+O segundo elo é o `REQUIREMENTS.md`, com as regras de negócio do produto. Essas regras, as seções `## RN-NNN` conhecidas como RNs, refinam o charter. O charter diz que o produto é de agendamento. As RNs dizem que o agendamento exige confirmação de vaga numa janela de 15 minutos.
 
-**Os specs derivam das RNs.** Cada RN com implementação à frente ganha a
-pasta `analysis/RN-NNN — título/` com a análise funcional e a técnica — o
-COMO. A spec é escrita a partir da regra (nunca ao contrário): quando a
-spec diverge da RN, ou a spec está `stale` (e precisa declarar por qual
-CR), ou houve erro de derivação. É por isso que o FORMATO tem a seção §7.7:
-o agregado `specs/DATA_MODEL.md` cresce por maturidade, e a quebra por
-micro-contexto existe para quem implementa uma RN não precisar carregar o
-banco inteiro.
+As RNs confirmadas são o **único** fundamento de implementação. Uma Feature só pode nascer ancorada numa RN (`anchor: RN-001`). Ancorar num PEND, a pendência que ainda ninguém confirmou, é erro bloqueante (H1). É essa regra que impede o time de implementar o que ninguém confirmou.
 
-**O delivery entrega.** A Feature em
-`delivery/<grupo>/RN-NNN — título — Feature.md` é o andamento: as tasks
-com estado e dono, a execução coordenada pelas skills de dev. A feature
-andando é o que faz a RN subir para `active` — com evidência
-(`[path:line @hash]`), o vínculo file+linha+commit com o código.
+O terceiro elo são os specs, a resposta ao COMO. Cada RN com implementação à frente ganha a pasta `analysis/RN-NNN — título/`, com a análise funcional e a técnica. A spec é escrita a partir da regra, nunca ao contrário.
 
-**A evidência é o fecho.** E aqui está a diferença do Golmet para qualquer
-doc tradicional: a RN-001 não diz "foi implementado" — ela **aponta** para
-o código, e o `golmet validate` confirma que o apontamento é real (o arquivo
-existe, a linha existe, o hash é o HEAD — H7, S2). A documentação que a
-máquina confere é a única que o time continua confiando.
+Quando a spec diverge da RN, uma de duas coisas aconteceu. Ou a spec está `stale` e precisa declarar por qual CR (o Change Request, registro de mudança pós-confirmação), ou houve erro de derivação. É por isso que o FORMATO tem a seção §7.7.
 
-**O índice é a memória de estados.** O `golmet.index.json` guarda o estado
-de cada entidade na última validação boa. Quando uma regra é alterada
-depois de confirmada, o caminho é o CR (o `CHANGE_REQUESTS.md` registra a
-mudança, a RN atualiza, o spec desce para stale com a razão); quando uma
-decisão técnica é tomada, ela vira ADR no `DECISIONS.md` — imutável, porque
-a história de "por quê" é o que o time vai reler.
+O agregado `specs/DATA_MODEL.md` cresce por maturidade. A quebra por micro-contexto existe para que quem implementa uma RN não precise carregar o banco inteiro.
 
-**E o que fecha o círculo do conhecimento**: o TRACEABILITY (no `quality/`)
-mapeia RN → documentos gerados; o pacote de conhecimento (patterns,
-domains, rules) herda o que o projeto revelou — a cadeia não termina na
-entrega, termina virando ativo da organização.
+A entrega acontece no delivery. A Feature em `delivery/<grupo>/RN-NNN — título — Feature.md` é o andamento do trabalho, com tasks que têm estado e dono, e as skills de dev coordenam a execução. Quando a feature anda, a RN sobe para `active`. A subida exige evidência no formato `[path:line @hash]`, o vínculo de arquivo, linha e commit com o código.
+
+A evidência é o fecho, e aqui está a diferença do Golmet para qualquer doc tradicional. A RN-001 não diz que foi implementada. Ela **aponta** para o código, e o `golmet validate` confirma que o apontamento é real. O arquivo existe, a linha existe e o hash é o HEAD, conforme H7 e S2. A documentação que a máquina confere é a única em que o time continua confiando.
+
+O índice guarda a memória dos estados. O `golmet.index.json` registra o estado de cada entidade na última validação boa. Quando uma regra muda depois de confirmada, o caminho é o CR. O `CHANGE_REQUESTS.md` registra a mudança, a RN atualiza e o spec desce para stale com a razão. Quando uma decisão técnica é tomada, ela vira um ADR (Architecture Decision Record) no `DECISIONS.md`.
+
+O ADR fica imutável, porque a história do porquê é o que o time vai reler. E o que fecha o círculo do conhecimento vem por último. O TRACEABILITY (no `quality/`) mapeia RN → documentos gerados. O pacote de conhecimento (patterns, domains, rules) herda o que o projeto revelou. A cadeia não termina na entrega, termina virando ativo da organização.
 
 ## A tabela de referência
 
@@ -75,10 +43,4 @@ entrega, termina virando ativo da organização.
 
 ## As regras que sustentam a cadeia
 
-A cadeia só vale se for verificada. O [FORMAT v1](/docs/pt-br/format) define os
-checks que a impedem de apodrecer: H1 (PEND nunca ancora Feature), H3
-(Feature pronta exige RN ativa), H4 (RN ativa exige evidência), H7 (a
-evidência resolve no código), H10 (as referências cruzadas resolvem), H8 (o
-estado no índice é a história — ADR aceito não muda). O soft (S1–S5) e o
-lint (L1–L10) vigiam o resto — a disciplina completa em
-[FORMAT §9](/docs/pt-br/format#9-enforcement-d3-dois-níveis).
+A cadeia só vale se for verificada. O [FORMAT v1](/docs/pt-br/format) define os checks que a impedem de apodrecer. Entre eles estão o H1 (PEND nunca ancora Feature), o H3 (Feature pronta exige RN ativa), o H4 (RN ativa exige evidência), o H7 (a evidência resolve no código), o H10 (as referências cruzadas resolvem) e o H8 (o estado no índice é a história, pois um ADR aceito não muda). O soft (S1 a S5) e o lint (L1 a L10) vigiam o resto, com a disciplina completa em [FORMAT §9](/docs/pt-br/format#9-enforcement-d3-dois-níveis).

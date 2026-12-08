@@ -1,21 +1,23 @@
+# 02. Criar o projeto dentro da Organização
 
+Você já tem a Organização criada e versionada. Neste tutorial, o primeiro produto
+ganha vida dentro dela. Ao fim, você terá o workspace do **MeuApp**, com os documentos
+e as pastas que sustentam o workflow inteiro.
 
-# 02 — Criar o projeto dentro da Organização
+Um workspace-produto é a unidade onde o trabalho acontece. Os requisitos vivem nele,
+as specs, as especificações técnicas, descem nele e o delivery anda nele. O conceito
+completo está em
+[docs/concepts/organization](/docs/pt-br/concepts/organization).
 
-Com a Organização criada, o operador cria o workspace do **MeuApp** — o produto
-de agendamento. Um workspace-produto é a unidade onde o workflow acontece:
-é nele que os requisitos vivem, as specs descem e o delivery anda. O
-conceito completo: [docs/concepts/organization.md](/docs/pt-br/concepts/organization).
-
-## O wizard de novo — agora dentro da org
+## O wizard de novo, agora dentro da org
 
 ```bash
 cd MinhaOrganizacao
 golmet init
 ```
 
-O wizard abre de novo, mas com uma diferença: como o diretório atual é uma
-Organização, a segunda opção ganha vida:
+O wizard abre de novo com uma diferença. O diretório atual é uma Organização, então a
+segunda opção ganha vida.
 
 ```
 ◆ O que inicializar? (↑/↓ move · enter confirma · esc cancela)
@@ -25,8 +27,8 @@ Organização, a segunda opção ganha vida:
     Workspace-produto raiz livre projeto novo independente
 ```
 
-O cursor está agora na opção 2 (a última usada), e o wizard sabe que a
-raiz é uma Organização — o operador confirma com enter.
+O cursor já está na opção de workspace dentro da org, que foi a última usada. O
+wizard também já sabe que a raiz é uma Organização. Confirme com enter.
 
 ```
 ◆ Escolha a Organização (↑/↓ move · enter confirma · esc cancela)
@@ -35,9 +37,9 @@ raiz é uma Organização — o operador confirma com enter.
   2. Outra — caminho manual — a Organização não está no catálogo
 ```
 
-A lista vem do **catálogo global** — a org que ele criou no tutorial 01 já
-está lá. Enter na MinhaOrganizacao. O wizard pergunta o nome do produto: **MeuApp**.
-Resumo, ENTER, criado:
+A lista vem do catálogo global, e a org criada no tutorial 01 já está lá. Dê enter na
+MinhaOrganizacao. O wizard pergunta o nome do produto. Digite **MeuApp**. Depois vem o
+Resumo, o ENTER e a criação.
 
 ```
 produto MeuApp inicializado em C:\empresa\MinhaOrganizacao\MeuApp — 9 criado(s), 0 pulado(s)
@@ -46,42 +48,41 @@ modelo de versionamento da organização: org-repo
 produto SEM .golmet/ própria — a zona do kit é a da organização (org-repo)
 ```
 
-Três linhas que valem a leitura. O `products: [MeuApp]` é a org reconhecendo
-o filho. O "modelo de versionamento: org-repo" diz que a ORG é o
-repositório — o MeuApp é uma pasta versionada nela, sem `.gitignore`
-próprio. E o produto nasceu **sem zona de kit própria**: a zona `.golmet/`
-é a da organização, compartilhada — o conceito completo em
-[docs/concepts/layers.md](/docs/pt-br/concepts/layers).
+As linhas de saída valem a leitura. O `products: [MeuApp]` é a org reconhecendo o
+filho. O modelo de versionamento `org-repo` diz que a org é o repositório e o MeuApp
+é uma pasta versionada nela, sem `.gitignore` próprio. E o produto nasce sem zona de
+kit própria, porque a zona `.golmet/` é a da organização, compartilhada. O conceito
+completo está em [docs/concepts/layers](/docs/pt-br/concepts/layers).
 
-## O que nasceu no MeuApp — e o papel de cada documento
+## O que nasceu no MeuApp, e o papel de cada documento
 
-Cinco documentos e três pastas. Cada um é um personagem da história que vem
-pela frente (o mapa completo dos artefatos está em
-[docs/concepts/artefatos.md](/docs/pt-br/concepts/artefatos)):
+Foram cinco documentos e três pastas. Cada um é um personagem da história que vem
+pela frente. O mapa completo dos artefatos está em
+[docs/concepts/artefatos](/docs/pt-br/concepts/artefatos).
 
-- **`golmet.yaml`** — o manifesto do workspace. O kit lê daqui que aquilo é
-  um workspace (não uma org) e o formato é 1.
-- **`PROJECT_CHARTER.md`** — o charter: **o que o produto É**. Nome, dono,
-  purpose, os repositórios de código. É a semente de tudo que vem depois —
-  o charter é o primeiro documento da DAG, e todos os outros descendem dele
-  de um jeito ou de outro.
-- **`REQUIREMENTS.md`** — o documento das **regras de negócio**. Nasce
-  vazio e é o que mais cresce: cada requisito vira uma seção `## RN-001 —
-  título` com estado (`draft` → `confirmed` → `active`) e evidência. O
-  cliente valida aqui.
-- **`CHANGE_REQUESTS.md`** e **`DECISIONS.md`** — onde mudanças de escopo e
-  decisões técnicas são registradas. Elas existem como documentos próprios
-  porque são os registros que o time vai reler quando perguntarem "por
-  quê?".
-- **`reverse/CANDIDATES.md`** — a fila de conhecimento candidato (em
-  projetos brownfield, o que foi descoberto do código legado entra aqui).
-- **`specs/`** e **`delivery/`** (pastas criadas) — para onde a análise
-  técnica desce e onde as features andam, respectivamente.
-- **`golmet.index.json`** — o baseline do índice de estados: a máquina de
-  validação compara o estado declarado nos documentos contra este cache
-  gerido pelo kit.
+- **`golmet.yaml`** é o manifesto do workspace. O kit lê daqui que aquilo é um
+  workspace, e não uma org, e que o formato em vigor é o FORMAT v1.
+- **`PROJECT_CHARTER.md`** é o charter, o documento que declara o que o produto É.
+  Nome, dono, propósito e os repositórios de código. Ele é a semente de tudo que vem
+  depois, porque é o primeiro documento da DAG, o grafo de dependência entre
+  documentos. Todos os outros descendem dele de um jeito ou de outro.
+- **`REQUIREMENTS.md`** guarda as regras de negócio. Nasce vazio e é o documento que
+  mais cresce. Cada requisito vira uma seção `## RN-001 — título` com estado, que
+  evolui de `draft` para `confirmed` e depois `active`, e com evidência. É aqui que o
+  cliente valida.
+- **`CHANGE_REQUESTS.md`** e **`DECISIONS.md`** registram mudanças de escopo e
+  decisões técnicas. Esses dois registros têm documentos próprios porque são o que o
+  time vai reler quando perguntar por quê.
+- **`reverse/CANDIDATES.md`** é a fila de conhecimento candidato. Em projetos
+  brownfield, aqueles que nascem sobre código legado que já existe, cada descoberta
+  entra aqui.
+- **`specs/`** e **`delivery/`** são as pastas criadas. A análise técnica desce na
+  primeira. As features andam na segunda.
+- **`golmet.index.json`** é o baseline do índice de estados. A máquina de validação
+  compara o estado declarado nos documentos contra esse cache gerido pelo kit.
 
 ## O que vem depois
 
-O workspace está pronto e vazio — vazio de propósito. A vida começa quando
-a IA entra: [03 — trabalhando com IA]((03-trabalhando-com-ia).pt-br.md).
+O workspace está pronto, e vazio de propósito. A vida começa quando a IA entra, no
+tutorial
+[03. Trabalhando com a IA](/docs/pt-br/getting-started/03-trabalhando-com-ia).

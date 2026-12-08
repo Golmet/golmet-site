@@ -1,18 +1,18 @@
 
 # Referência de comandos (`golmet`)
 
-> **Como esta referência é mantida:** MANUAL, sincronizada com o help do
-> cobra (a fonte é `golmet <command> --help`). A geração automática da
-> registry viria por cima de um comando extra que não existe no contrato
-> de 19 commands - KISS: o doc é manual, o **lint L6 vigia os comandos
-> `gm-*` citados** e o teste de sincronismo do repo quebra se um comando
-> do binário sumir ou nascer sem estar nesta página
-> (`internal/cli/docs_sync_test.go`). Para o contrato detalhado e vivo,
-> rode `golmet <command> --help`.
+> **Como esta referência é mantida.** A página é escrita à mão e
+> sincronizada com o help do cobra, cuja fonte é `golmet <command> --help`.
+> A geração automática pela registry traria um comando extra que não
+> existe no contrato de 19 comandos, então o doc é manual, por KISS.
+> O **lint L6 vigia os comandos `gm-*` citados**, e o teste de
+> sincronismo do repo (`internal/cli/docs_sync_test.go`) quebra se um
+> comando do binário sumir ou nascer sem estar nesta página. Para o
+> contrato detalhado e vivo, rode `golmet <command> --help`.
 
 ## Duas interfaces, um kit
 
-O mesmo kit roda por duas superfícies, por audiência:
+O mesmo kit roda em duas superfícies, e cada superfície atende uma audiência.
 
 | Superfície | Quem usa | O que roda |
 | --- | --- | --- |
@@ -20,13 +20,13 @@ O mesmo kit roda por duas superfícies, por audiência:
 | **As 15 tools MCP** (`golmet mcp` dentro do Opencode) | os agentes de IA na sessão | as `gm_*` - a interface nativa da IA (as tools de mutação exigem `confirm=true`) |
 | O CLI via shell dentro da sessão | a IA, quando nenhuma tool cobre | os comandos sem equivalente MCP (`init`, `adopt`, `uninstall`, `upgrade`, `tools`) |
 
-Nunca misture as audiências: quando o operador roda um comando, o CLI é a
-superfície; quando a IA atua, as tools MCP são - os guardas de mutação
-(confirm, dry-run) são aplicados no caminho da IA.
+Não misture as audiências. Quando você, operador, roda um comando, a
+superfície é o CLI. Quando a IA da sessão atua, a superfície são as tools
+MCP. Os guardas de mutação (confirm, dry-run) são aplicados no caminho da IA.
 
-19 commands, um binário. A tabela curta vive no
-[README](https://github.com/Golmet/golmet-cli/blob/main/README.md#comandos); abaixo o contrato por comando
-(flags, entradas/saídas, exit codes):
+São 19 comandos em um binário. A tabela curta vive no
+[README](https://github.com/Golmet/golmet-cli/blob/main/README.md#comandos).
+Abaixo está o contrato de cada comando, com flags, entradas, saídas e exit codes.
 
 | Command | Contrato |
 | --- | --- |
@@ -47,15 +47,15 @@ superfície; quando a IA atua, as tools MCP são - os guardas de mutação
 | `golmet template <alvo>` | Emite o template do kit direto do embed (`agents` → `client-profile` → `operator-profile`). `--out <path>` grava em arquivo. Templates são artefatos de construção: vivem no kit, NUNCA se instalam no config |
 | `golmet uninstall` | Remove a estrutura global do Golmet por camadas, com descoberta dinâmica do estado real (manifest + personal.json + engine). Interativo; `--only <csv> --yes` para não-interativo · `--dry-run` · `--json`. O pack é DESELECIONADO por default (o repo remoto nunca é tocado) |
 | `golmet upgrade` | Self-update do binário da última release GitHub (SHA-256 verificado). `--check` read-only · rollback via `<bin>.old` · o binário sob gestão npm → orienta `npm update -g golmet-cli` |
-| `golmet graph` | O motor deterministico do grafo de conhecimento (T1-T5, ADR-019): grava `graph.json` + HTML self-contained + resumo MD; seletor `--what workflow|pack|docs|all` (combinavel com `+`); `--scope` (delta docs), `--max-nodes`, `--from-json` (grafo congelado), `--json`. Strict SO no registry (exit 1); T1-T4 ausente = aviso + grafo parcial; saida integral ou nada. Exit 0 ok - 1 strict de registry - 2 uso |
+| `golmet graph` | O motor determinístico do grafo de conhecimento (T1-T5, ADR-019): grava `graph.json` + HTML self-contained + resumo MD; seletor `--what workflow|pack|docs|all` (combinável com `+`); `--scope` (delta docs), `--max-nodes`, `--from-json` (grafo congelado), `--json`. Strict SO no registry (exit 1); T1-T4 ausente = aviso + grafo parcial; saída integral ou nada. Exit 0 ok - 1 strict de registry - 2 uso |
 | `golmet lint` | Varredura estrutural determinística L1-L14 (+L7-size) sobre o kit/config/packs/workspace - findings com severidade + remediação PT-BR. Exit 0 limpo · 2 com findings · `--json`. A remediação cita o escritor canônico responsável |
 
 ## Convenções transversais
 
 - **Exit codes**: 0 = ok/cancelado limpo · 1 = findings bloqueantes
   (validate/lint) · 2 = erro de uso/config.
-- **`--json`** nos comandos de consulta - o contrato das tools MCP usa os
+- **`--json`** nos comandos de consulta. O contrato das tools MCP usa os
   mesmos payloads.
-- **Wizards interativos** compartilham o padrão de cancelamento:
-  ESC/CTRL+C = cancelado limpo (exit 0, nada modificado); a mensagem de
+- **Wizards interativos** compartilham o padrão de cancelamento,
+  em que ESC/CTRL+C = cancelado limpo (exit 0, nada modificado); a mensagem de
   script/CI só fora de TTY (FORMAT §2).

@@ -1,33 +1,34 @@
 
 # MCP tools reference (`gm_*`)
 
-> **Como esta referência é mantida:** sincronizada com o registro das tools
-> (`internal/mcpserve/mcpserve.go`) — o guard de sincronismo do repo quebra
-> sem atualizar esta página (um tool nasce/sumo sem estar aqui = falha de
-> build). Os payload contracts são os mesmos shapes que os handlers
-> devolvem (o param schema é declarado no registro da tool).
+> **Como esta referência é mantida.** A página é sincronizada com o registro
+> das tools (`internal/mcpserve/mcpserve.go`). O guard de sincronismo do
+> repo quebra sem atualizar esta página, pois uma tool que nasce ou some sem
+> estar aqui vira falha de build. Os contratos de payload são os mesmos
+> shapes que os handlers devolvem (o param schema é declarado no registro
+> da tool).
 
 ## Duas interfaces, um kit
 
-Estas 15 tools são o **caminho da IA**: dentro do Opencode (com `golmet mcp`
-registrado), os agentes atuam sobre o kit **por meio dessas tools** - os
-guardas (confirm, dry-run) são aplicados nesse caminho. O **caminho humano**
-é o CLI no terminal
-([commands.pt-br.md](/docs/pt-br/reference/commands)) - as mesmas operações, desenhadas
-para gestão direta.
+Estas 15 tools são o **caminho da IA**. Dentro do Opencode (com `golmet mcp`
+registrado), os agentes atuam sobre o kit **por meio dessas tools**, e é
+nesse caminho que os guardas (confirm, dry-run) são aplicados. O **caminho
+humano** é o CLI no terminal
+([commands.pt-br.md](/docs/pt-br/reference/commands)). As operações são as
+mesmas, mas desenhadas para gestão direta por você.
 
-O servidor MCP (`golmet mcp`) expõe **15 tools** `gm_*` - o mesmo kit que as
-skills agentic usam, direto pelo protocolo. Regra transversal de mutação: as
-tools de MUTAÇÃO (`gm_update`, `gm_pack_update`, `gm_pack_publish`,
-`gm_upgrade`) exigem `confirm=true` - sem o confirm elas falham com a
-mensagem explícita ("exige confirm=true; nenhuma alteração foi aplicada") e
-o preview lista sem aplicar.
+O servidor MCP (`golmet mcp`) expõe **15 tools** `gm_*`, o mesmo kit que as
+skills agentic usam, agora direto pelo protocolo. A regra transversal de
+mutação é simples. As tools de MUTAÇÃO (`gm_update`, `gm_pack_update`,
+`gm_pack_publish`, `gm_upgrade`) exigem `confirm=true`. Sem o confirm, elas
+falham com a mensagem explícita ("exige confirm=true; nenhuma alteração foi
+aplicada") e o preview lista sem aplicar.
 
 | Tool | Escopo | Contrato |
 | --- | --- | --- |
 | `gm_validate` | workspace | O payload do `golmet validate` (erros/avisos §11 + contadores + o contexto: container/workspace-produto). Parâmetros: `workspace`, `home`. Read-only |
 | `gm_doctor` | workspace + engine | O checklist de saúde + a seção `engine_config` (o estado classificado do config). Parâmetros: `workspace`, `engine` (default opencode), `home`. Read-only |
-| `gm_graph` | base de conhecimento (T1-T5) | O payload do `golmet graph` - grafo de conhecimento deterministico (workflow/pack/docs via `what`, combinavel com `+`). Parametros: `workspace`, `projects_root`, `scope`, `out`, `max_nodes`, `from_json`, `what`. Read-only nas fontes; grava os 3 artefatos no destino |
+| `gm_graph` | base de conhecimento (T1-T5) | O payload do `golmet graph` - grafo de conhecimento determinístico (workflow/pack/docs via `what`, combinável com `+`). Parâmetros: `workspace`, `projects_root`, `scope`, `out`, `max_nodes`, `from_json`, `what`. Read-only nas fontes; grava os 3 artefatos no destino |
 | `gm_lint` | kit/config/packs/workspace | A varredura L1-L14 - findings com severidade + remediação. Parâmetros: `workspace`, `engine`, `home`. Read-only (nunca confirm) |
 | `gm_status` | workspace | O dashboard de estados das entidades. Parâmetro: `workspace`. Read-only |
 | `gm_next` | workspace | A próxima ação recomendada (p1..p9). Parâmetro: `workspace`. Read-only |
@@ -35,11 +36,11 @@ o preview lista sem aplicar.
 | `gm_eval` | skill/fixture | O eval determinístico de uma fixture (`criteria.yaml`). Parâmetros: `skill`, `fixture`, `workspace`. Read-only |
 | `gm_eval_reports` | evals | Lista os relatórios de eval mais recentes (`~/.golmet/eval-reports`). Read-only |
 | `gm_jev_classify` | texto | O classificador Jev (TypeSafe System One) - respostas tipadas com probabilidades calibradas. Parâmetros: `text`, `questions` (JSON). Degradável: sem key/endpoint, erro claro |
-| `gm_update` | engine/config | Materializa o conteúdo do kit (essencial/completo + packs). Parâmetros: `engine`, `confirm`, `dry_run`, `full`, `force`. **Mutaçâo - exige `confirm=true`** |
-| `gm_pack_update` | pack | Sync + overlay do pack (nunca descarta acumulação). Parâmetros: `repo`, `engine`, `confirm`. **Mutaçâo - exige `confirm=true`** |
+| `gm_update` | engine/config | Materializa o conteúdo do kit (essencial/completo + packs). Parâmetros: `engine`, `confirm`, `dry_run`, `full`, `force`. **Mutação - exige `confirm=true`** |
+| `gm_pack_update` | pack | Sync + overlay do pack (nunca descarta acumulação). Parâmetros: `repo`, `engine`, `confirm`. **Mutação - exige `confirm=true`** |
 | `gm_pack_list` | packs | O inventário dos packs instalados (id, kind overlay/state). Read-only |
-| `gm_pack_publish` | pack | Sobe a maturidade acumulada do state pack para o repo da organização (o commit do WIP + o push — manual por design, o SEU confirm aplica). Parâmetros: `message`, `confirm`, `pack`, `home`. **Mutaçâo - exige `confirm=true`** (sem confirm: o PREVIEW da subida proposta) |
-| `gm_upgrade` | binário | O self-update do binário do kit: `check=true` read-only → `confirm=true` aplica. **Mutaçâo - exige `confirm=true`** (o binário sob gestão npm → orienta `npm update -g golmet-cli`) |
+| `gm_pack_publish` | pack | Sobe a maturidade acumulada do state pack para o repo da organização (o commit do WIP + o push — manual por design, o SEU confirm aplica). Parâmetros: `message`, `confirm`, `pack`, `home`. **Mutação - exige `confirm=true`** (sem confirm: o PREVIEW da subida proposta) |
+| `gm_upgrade` | binário | O self-update do binário do kit: `check=true` read-only → `confirm=true` aplica. **Mutação - exige `confirm=true`** (o binário sob gestão npm → orienta `npm update -g golmet-cli`) |
 
 ## Convenções transversais
 

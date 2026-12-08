@@ -2,20 +2,22 @@
 # As camadas do lint (L1-L14)
 
 O `golmet lint` é a varredura estrutural determinística do kit, do config do
-engine e dos packs. É read-only, nunca adivinha e carrega o estado todo —
-porque o agent não consegue: **o lint carrega tudo, o agent corrige o que
-ele aponta**. O ciclo que ele habilita: o lint detecta → explica com
-arquivo, linha e remediação PT-BR → o agent corrige → o lint confirma.
+engine e dos packs. Ele é read-only, nunca adivinha e carrega o estado todo.
+O agent não consegue carregar esse estado sozinho, e daí sai a divisão de
+trabalho. **O lint carrega tudo, e o agent corrige o que o lint aponta.**
+O ciclo fica assim. O lint detecta e explica com arquivo, linha e remediação
+PT-BR. O agent corrige. O lint confirma.
 
-Onde roda: **CI** (o kit roda o lint contra si mesmo antes de qualquer
-release), **CLI** (`golmet lint`) e **MCP** (`gm_lint` — a sessão do agent
-varre e corrige). As skills de manutenção também o chamam:
-`gm-agent-health-monitor` (verificação estrutural de saúde), `gm-setup`
-(validação pós-install), `gm-workflow-improver` (gate pós-correção) e
-`gm-pack-orchestrator` (estrutura do pack após publish/update).
+O lint roda em três lugares. No **CI**, o kit roda o lint contra si mesmo
+antes de qualquer release. No **CLI**, você chama `golmet lint`. No **MCP**,
+a tool `gm_lint` deixa a sessão do agent varrer e corrigir. As skills de
+manutenção também o chamam. `gm-agent-health-monitor` o usa como verificação
+estrutural de saúde, `gm-setup` como validação pós-install,
+`gm-workflow-improver` como gate pós-correção e `gm-pack-orchestrator` para
+a estrutura do pack após publish/update.
 
-Convenção de severidade: **error** = quebra o contrato ou o render;
-**warning** = drift de qualidade/UX que não bloqueia o fluxo.
+A convenção de severidade separa dois níveis. **Error** quebra o contrato ou
+o render. **Warning** é drift de qualidade/UX que não bloqueia o fluxo.
 
 ## As camadas
 
@@ -37,174 +39,192 @@ Convenção de severidade: **error** = quebra o contrato ou o render;
 
 ## L1 — referências mortas (error)
 
-Todo path citado em `` `backticks` `` ou links markdown dos `*.md` varridos
-(sources/docs do kit; `AGENTS.md` + `profile/` do config) deve resolver em
-raiz conhecida (o dir do arquivo, a raiz do kit, a raiz do config). Os
-`*.md` de packs NÃO são varridos v0.1 — docs de negócio do pack citam
-paths de PRODUTO por design (deploy.yml do repo de produto, por exemplo),
-falso-positivo estrutural; refs internas do pack são domínio do L5/L7.
-Falsos-positivos conhecidos são tratados com raízes declaradas
-(`profile/x` resolve o `coredata/rules/x` canônico do kit; refs de
-module-stores e `skills/<id>` resolvem contra o registry).
+Todo path citado em `` `backticks` `` ou link markdown dos `*.md` varridos
+precisa resolver em uma raiz conhecida. As raízes conhecidas são o dir do
+arquivo, a raiz do kit e a raiz do config. O escopo cobre sources/docs do
+kit e o `AGENTS.md` + `profile/` do config. Os `*.md` de packs NÃO são
+varridos no v0.1. Docs de negócio do pack citam paths de PRODUTO por design
+(o `deploy.yml` do repo de produto, por exemplo). Varrê-los geraria
+falso-positivo estrutural, e refs internas do pack são domínio do L5/L7.
+Falsos-positivos conhecidos são tratados com raízes declaradas. `profile/x`
+resolve o `coredata/rules/x` canônico do kit. Refs de module-stores e
+`skills/<id>` resolvem contra o registry.
 
-**Exemplo de finding:** `` L1 AGENTS.md:6 — referência morta: `rules/client-profile.template.md` não existe `` →
-fix: aponte a citação para o path certo (o template é emitido por
-`golmet template client-profile` — não fica no config).
+Um finding real sai assim.
 
-Testes: `TestL1DeadRefsAndFalsePositives`, `TestL1RuntimeViewConfig`,
-`TestL1ContainerResolvesEngineConfigRoot`.
+`` L1 AGENTS.md:6 — referência morta: `rules/client-profile.template.md` não existe ``
+
+O fix é apontar a citação para o path certo. O template é emitido por
+`golmet template client-profile` e não fica no config.
+
+O comportamento fica travado pelos testes `TestL1DeadRefsAndFalsePositives`,
+`TestL1RuntimeViewConfig` e `TestL1ContainerResolvesEngineConfigRoot`.
 
 ## L3 — órfãos (warning)
 
-Arquivos do config que nenhum mecanismo reclama: não estão no manifest, não
-são pessoal-por-design, não estão dentro de um state pack, não estão na
-allowlist de órfãos declarada, não são citados. O fix é uma decisão: mover
-para o lugar canônico, designar pessoal-por-design, apagar ou ampliar a
-**allowlist de órfãos declarada** se for órfão-legítimo.
+Um arquivo do config pode ficar sem dono. O L3 marca o que nenhum mecanismo
+reclama. Não está no manifest, não é pessoal-por-design, não está dentro de
+um state pack, não está na allowlist de órfãos declarada e não é citado.
+O fix é uma decisão. Mova para o lugar canônico, designe
+pessoal-por-design, apague ou amplie a **allowlist de órfãos declarada** se
+for órfão-legítimo.
 
-Testes: `TestL3OrphansWithAllowlistAndCited`.
+O comportamento fica travado pelo teste `TestL3OrphansWithAllowlistAndCited`.
 
 ## L4 — entradas stale no manifest (error)
 
-Uma entrada de proveniência no `.golmet/manifest.json` cujo arquivo não
-existe mais no disco. O kit removeu ou moveu o arquivo mas o inventário
-manteve a linha — o sinal clássico depois de um refactor ou de uma onda de
-uninstall.
+Uma entrada de proveniência no `.golmet/manifest.json` pode apontar para um
+arquivo que não existe mais no disco. O kit removeu ou moveu o arquivo, mas
+o inventário manteve a linha. É o sinal clássico depois de um refactor ou de
+uma onda de uninstall.
 
-**Exemplo de finding:** `L4 rules/packs/<pack-id>.md — entrada stale` →
-fix: re-materializar (`golmet pack update`) ou remover a entrada stale.
+Um finding real sai assim.
 
-Testes: `TestL4ManifestStale`.
+`L4 rules/packs/<pack-id>.md — entrada stale`
+
+O fix tem dois caminhos. Re-materialize com `golmet pack update` ou remova
+a entrada stale.
+
+O comportamento fica travado pelo teste `TestL4ManifestStale`.
 
 ## L5 — nomes fora do padrão (warning)
 
-Nomes estruturais (primeiro nível do config, pastas do pack, dirs de
-skills) fora de kebab-case ASCII. Arquivos com extensão são isentos;
-conteúdo de negócio não é descido.
+O L5 olha nomes estruturais fora de kebab-case ASCII. Entram nessa conta o
+primeiro nível do config, as pastas do pack e os dirs de skills. Arquivos
+com extensão são isentos. Conteúdo de negócio não é descido.
 
-Testes: `TestL5NamesPTAndNonKebab`.
+O comportamento fica travado pelo teste `TestL5NamesPTAndNonKebab`.
 
 ## L6 — componentes fantasmas (error em sources / warning em docs)
 
-Uma menção `gm-*` que não está no registry. **Error** em
-`coredata/sources` (o contrato vivo), **warning** em docs (prosa
-histórica). A primeira execução real pegou dez nomes de componentes
-mal-escritos nas sources do kit (ex.: `gm-task-spec` → `gm-taskspec`) mais
-`invokes` quebrados do registry.
+O L6 pega uma menção `gm-*` que não está no registry. A severidade depende
+de onde a menção vive. Em `coredata/sources` (o contrato vivo) ela é
+**error**. Em docs (prosa histórica) ela é **warning**. A primeira execução
+real pegou dez nomes de componentes mal-escritos nas sources do kit
+(por exemplo, `gm-task-spec` → `gm-taskspec`) mais `invokes` quebrados do
+registry.
 
-Testes: `TestL6GhostsByContext`.
+O comportamento fica travado pelo teste `TestL6GhostsByContext`.
 
 ## L7 — estrutura canônica (error) + L7-size (warning)
 
-As árvores canônicas declaradas: a raiz do config (`agents/`, `skills/`,
-`profile/`, `packs/`, `plugins/`, `.golmet/`, settings da raiz), o state
-pack (`pack.yaml` + `skills/ agents/ rules/ domains/ accumulation/` com o
-`accumulation/` restrito a `patterns metrics nuances`), o repo do kit
-(`coredata/` incl. `templates/`). Dir desconhecido = finding; o fix é mover
-ou declarar exceção.
+O L7 compara o disco com as árvores canônicas declaradas. São três. A raiz
+do config declara `agents/`, `skills/`, `profile/`, `packs/`, `plugins/`,
+`.golmet/` e os settings da raiz. O state pack declara `pack.yaml` mais
+`skills/ agents/ rules/ domains/ accumulation/`, com o `accumulation/`
+restrito a `patterns metrics nuances`. O repo do kit declara `coredata/`
+incl. `templates/`. Dir desconhecido = finding. O fix é mover ou declarar
+exceção.
 
-`L7-size` avisa quando um agregado do workspace (DATA_MODEL, DECISIONS,
-ERROR_CATALOG, GLOSSARY) cresce além dos limiares de quebra declarados — o
-lint detecta sem gramática; o plano de split é do `gm-doc`.
+O `L7-size` avisa quando um agregado do workspace (DATA_MODEL, DECISIONS,
+ERROR_CATALOG, GLOSSARY) cresce além dos limiares de quebra declarados.
+O lint detecta sem gramática. O plano de split é do `gm-doc`.
 
-Testes: `TestL7CanonicalStructure`, `TestL7TemplateDepositFlag`,
-`TestL7SpecAggregatesUnitaryAndBroken`, `TestL7SizeWarningsEarlyCandidates`,
-`TestL7L1Container`.
+O comportamento fica travado pelos testes `TestL7CanonicalStructure`,
+`TestL7TemplateDepositFlag`, `TestL7SpecAggregatesUnitaryAndBroken`,
+`TestL7SizeWarningsEarlyCandidates` e `TestL7L1Container`.
 
 ## L8 — definitivos vs. templates (warning)
 
-Os definitivos do config (AGENTS.md, os perfis) devem manter o **esqueleto
-estrutural mínimo** que seus templates do kit declaram: os blocos marcadores,
-as seções canônicas. Conteúdo extra é evolução legítima (nunca é finding);
-só a **perda estrutural** flaga. Definitivo ausente (máquina nova antes do
-setup) = skip silencioso; template depositado no config = warning do L7
-(templates vivem no kit — M12).
+Os definitivos do config (AGENTS.md e os perfis) devem manter o **esqueleto
+estrutural mínimo** declarado pelos templates do kit, com os blocos
+marcadores e as seções canônicas. Conteúdo extra é evolução legítima e
+nunca vira finding. Só a **perda estrutural** flaga. Definitivo ausente
+(máquina nova antes do setup) = skip silencioso. Template depositado no
+config = warning do L7, porque templates vivem no kit (M12).
 
-Testes: `TestL8StructuralConformance`, `TestL7TemplateDepositFlag`.
+O comportamento fica travado pelos testes `TestL8StructuralConformance` e
+`TestL7TemplateDepositFlag`.
 
 ## L9 — schema do registry de stack-templates (error)
 
-Os dois registries que o leitor consome (o materializado do kit
-`profile/stack-templates.yaml` e os da org in-place
-`packs/*/rules/stack-templates.yaml` — pack-first, M15) devem parsear como
-YAML com o schema mínimo: `boilerplate_org` presente, cada template com
-`detect`, `description` presente quando `boilerplate` é setado.
+Dois registries de stack-templates são lidos em runtime. O materializado do
+kit fica em `profile/stack-templates.yaml`. Os da org ficam in-place em
+`packs/*/rules/stack-templates.yaml` (pack-first, M15). Ambos devem parsear
+como YAML com o schema mínimo. `boilerplate_org` precisa estar presente.
+Cada template precisa de `detect`. `description` precisa existir quando
+`boilerplate` é setado.
 
-Testes: `TestL9StackTemplatesSchema`, `TestL9PackRegistrySchema`.
+O comportamento fica travado pelos testes `TestL9StackTemplatesSchema` e
+`TestL9PackRegistrySchema`.
 
 ## L10 — internos dos state packs (error/warning)
 
-Dentro dos state packs em `packs/<id>/`: `rules/*.md` sem gatilho explícito
-no topo (o formato do `gm-rule-keeper`: H1 + "> Gatilho: AO ...", uma norma
-por arquivo), pastas de patterns fora da taxonomia EN
-(`process|architecture|code|ui|test|data`), `domains/` sem INDEX ou
-`domains/<domínio>/` sem KNOWLEDGE, e working copy com `.git` sem
-`pack.yaml` (**error** — a fonte da verdade do pack sumiu). O lint aponta;
-o escritor canônico corrige (`gm-rule-keeper`, `gm-pattern-extractor`,
-`gm-domain-research`).
+Dentro dos state packs em `packs/<id>/`, o L10 confere quatro coisas. As
+`rules/*.md` precisam de gatilho explícito no topo, no formato do
+`gm-rule-keeper` (H1 + "> Gatilho: AO ...", uma norma por arquivo). As
+pastas de patterns precisam seguir a taxonomia EN
+(`process|architecture|code|ui|test|data`). O `domains/` precisa de INDEX,
+e cada `domains/<domínio>/` precisa de KNOWLEDGE. Working copy com `.git`
+sem `pack.yaml` é **error**, porque a fonte da verdade do pack sumiu.
+O lint aponta. O escritor canônico corrige (`gm-rule-keeper`,
+`gm-pattern-extractor`, `gm-domain-research`).
 
-Testes: `TestL10PackState` e irmãos.
+O comportamento fica travado pelo teste `TestL10PackState` e irmãos.
 
 ## L11 — diagramas Mermaid (warning)
 
-Heurística determinística sem Node: tipo de diagrama válido na primeira
-linha significativa (lista declarada), delimitadores balanceados **por
-bloco** (o padrão ER de attribute-blocks abre `{` numa linha e fecha em
-outra — julgar por linha quebra sintaxe válida), aspas em pares, setas com
-origem e destino, `subgraph`/`end` pareados, fence fechado. Mermaid quebrado
-falha o render silenciosamente (o mostrador exibe o código cru) — o lint
-torna isso audível.
+O L11 roda uma heurística determinística sem Node. Ele confere o tipo de
+diagrama válido na primeira linha significativa (lista declarada),
+delimitadores balanceados **por bloco** (o padrão ER de attribute-blocks
+abre `{` numa linha e fecha em outra, e julgar por linha quebra sintaxe
+válida), aspas em pares, setas com origem e destino, `subgraph`/`end`
+pareados e fence fechado. Mermaid quebrado falha o render silenciosamente,
+e o mostrador exibe o código cru. O lint torna isso audível.
 
-Testes: `TestL11Mermaid`.
+O comportamento fica travado pelo teste `TestL11Mermaid`.
 
 ## L12 — encoding e texto quebrado (error; BOM = warning)
 
-Texto quebrado por encoding é invisível na estrutura e só quebra no render:
-bytes não-UTF-8 (Latin-1/Windows-1252 salvos crus), replacement character
-U+FFFD (o conteúdo JÁ está corrompido no arquivo), acentos com dupla
-codificação (os pares clássicos "Ã©/Ã£/Ã§" — UTF-8 lido como Latin-1 e
-regravado), BOM UTF-16 (**error**), BOM UTF-8 (**warning** — IMP-096: sem
-BOM). Evals ficam fora (fixtures podem conter conteúdo proposital).
+Texto quebrado por encoding é invisível na estrutura e só quebra no render.
+Por isso o L12 procura bytes não-UTF-8 (Latin-1/Windows-1252 salvos crus),
+replacement character U+FFFD (o conteúdo JÁ está corrompido no arquivo),
+acentos com dupla codificação (os pares clássicos "Ã©/Ã£/Ã§", UTF-8 lido
+como Latin-1 e regravado), BOM UTF-16 (**error**) e BOM UTF-8 (**warning**,
+pois a regra do IMP-096 é sem BOM). Evals ficam fora, porque fixtures podem
+conter conteúdo proposital.
 
-Testes: `TestL12Encoding`.
+O comportamento fica travado pelo teste `TestL12Encoding`.
 
 ## L13 — âncoras de idioma (warning)
 
-Um link de um `*.pt-br.md` apontando um destino EN **quando o par PT existe
-no disco**. O achado real: o README PT navegando para os docs EN — o link
-resolvia no L1 mas ensinava o idioma errado. Só docs PT são validados (um
-base EN linkando o par PT é legítimo: badge, cross-links). A remediação
-troca para o par PT e avisa para conferir a âncora `#...` no idioma.
+O L13 sinaliza um link de um `*.pt-br.md` que aponta um destino EN
+**quando o par PT existe no disco**. O achado real foi o README PT
+navegando para os docs EN. O link resolvia no L1, mas ensinava o idioma
+errado. Só docs PT são validados. Um base EN linkando o par PT é legítimo
+(badge, cross-links). A remediação troca para o par PT e avisa para conferir
+a âncora `#...` no idioma.
 
-Testes: `TestL13Anchors`.
+O comportamento fica travado pelo teste `TestL13Anchors`.
 
 ## L14 — front matter YAML parseável (error)
 
 Um bloco de front matter (`---` na primeira linha até o fechamento `---`)
-deve parsear como YAML genérico — sem schema de componente (skills/agents
-têm suas regras próprias). O achado real (IMP-013): `titulo: X: Y` sem
-aspas passou por todos os checks e só quebrou no consumidor (editor) —
-"Nested mappings are not allowed in compact mappings". Arquivo sem front
-matter = skip silencioso (não é erro); bloco vazio entre delimitadores =
-parse válido; abertura `---` sem fechamento não é front matter. Alvos: os
-mesmos `*.md` do L12 (kit/config/packs; evals e testdata fora — fixtures
-podem conter conteúdo proposital).
+deve parsear como YAML genérico, sem schema de componente (skills/agents
+têm suas regras próprias). O achado real (IMP-013) foi um `titulo: X: Y`
+sem aspas. Ele passou por todos os checks e só quebrou no consumidor
+(editor), com o erro "Nested mappings are not allowed in compact mappings".
+Arquivo sem front matter = skip silencioso (não é erro). Bloco vazio entre
+delimitadores = parse válido. Abertura `---` sem fechamento não é front
+matter. Os alvos são os mesmos `*.md` do L12 (kit/config/packs; evals e
+testdata fora, pois fixtures podem conter conteúdo proposital).
 
-Testes: `TestL14FrontMatter`.
+O comportamento fica travado pelo teste `TestL14FrontMatter`.
 
 ## A política anti-falso-positivo
 
 Um finding que aponta conteúdo válido treina as pessoas a ignorar o lint.
-Toda heurística segue: **falso-positivo é pior que falso-negativo**. A prova
-rodou no primeiro dia do L11: três falsos-positivos reais (delimitadores por
-linha vs. o padrão ER de attribute-blocks, os tokens de cardinalidade do
-erDiagram, os blocos `alt...end` do sequenceDiagram) foram pegos na primeira
-varredura e viraram correção de heurística **mais testes de regressão**.
-Allowlists declaradas e heurísticas por check vivem no FORMAT §9.1 e no
-código.
+Toda heurística segue o mesmo princípio. **Falso-positivo é pior que
+falso-negativo.** A prova rodou no primeiro dia do L11. Três
+falsos-positivos reais (delimitadores por linha vs. o padrão ER de
+attribute-blocks, os tokens de cardinalidade do erDiagram e os blocos
+`alt...end` do sequenceDiagram) foram pegos na primeira varredura e viraram
+correção de heurística **e mais testes de regressão**. Allowlists declaradas
+e heurísticas por check vivem no FORMAT §9.1 e no código.
 
 ## O contrato normativo
 
-Os checks enforcementam o [FORMAT §9.1](/docs/pt-br/format#91-golmet-lint-varredura-estrutural-determinística-read-only) — o lint é o
-executor, o FORMAT é o contrato. Referência: [commands](/docs/pt-br/reference/commands)
-(`golmet lint`) e [tools](/docs/pt-br/reference/tools) (`gm_lint`).
+Os checks aplicam o [FORMAT §9.1](/docs/pt-br/format#91-golmet-lint-varredura-estrutural-determinística-read-only).
+O lint é o executor. O FORMAT é o contrato. As referências cruzadas ficam
+em [commands](/docs/pt-br/reference/commands) (`golmet lint`) e em
+[tools](/docs/pt-br/reference/tools) (`gm_lint`).

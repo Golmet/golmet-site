@@ -1,7 +1,9 @@
 
 # GLOSSARY — Glossário do Workflow Golmet
 
-Glossário dos termos específicos usados no workflow Golmet.
+Este glossário reúne os termos específicos do workflow Golmet. Os verbetes
+estão em ordem alfabética. Quando um termo aparecer em outra página sem
+explicação, a definição canônica está aqui.
 
 ---
 
@@ -24,7 +26,7 @@ Documento gerado pelo pipeline Golmet. Pode ser de negócio (`REQUIREMENTS.md`, 
 ## B
 
 ### Blade
-Tipo de componente no OpenCode para.carregar skills. Não confundir com "skill" — blade é o mecanismo de carregamento, skill é o conteúdo.
+Tipo de componente no OpenCode para carregar skills. Não confundir com "skill". Blade é o mecanismo de carregamento, skill é o conteúdo.
 
 ---
 
@@ -202,4 +204,4 @@ Fluxo de trabalho do Golmet. Composto por phases (Intake → Requisitos → Trad
 
 ---
 
-*Este glossário é mantido pela Quadri Golmet (gm-req, gm-doc, gm-dev, gm-devops). Para termos não listados, consulte o `CONSTITUTION.md` do módulo ou o `AGENTS.md`.*
+*O glossário é mantido pela Quadri Golmet (gm-req, gm-doc, gm-dev, gm-devops). Se um termo não estiver listado aqui, consulte o `CONSTITUTION.md` do módulo ou o `AGENTS.md`.*

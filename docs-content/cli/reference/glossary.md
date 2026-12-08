@@ -1,7 +1,8 @@
 
 # GLOSSARY — The workflow glossary
 
-The vocabulary of the workflow: RN, PEND, CR, ADR, Charter, Spec, evidence,
-stale, drift — what each term means and how the entities relate. The
-normative PT-BR version is the full glossary (the source of truth); the
-English translation is its own wave.
+The workflow runs on a small set of entity names, and every page assumes
+you know them. RN, PEND, CR, ADR, Charter, Spec, evidence, stale and drift
+are the recurring terms. This page defines each one and shows how the
+entities relate. The normative PT-BR version is the full glossary and the
+source of truth. The English translation is its own wave.
