@@ -2,6 +2,7 @@ import { AfterViewInit, Component, inject, NgZone, OnDestroy, signal } from '@an
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Terminal } from '../shared/terminal/terminal';
+import { DagArtefatos } from './dag/dag';
 import { COPY, Locale } from '../shared/copy/copy';
 
 // RN-001 — landing promocional, conceito "mostra, não conta" (CR-004 v2):
@@ -11,7 +12,7 @@ import { COPY, Locale } from '../shared/copy/copy';
 // RN-011 — copy pelo locale da rota (/ raiz EN, /pt-BR PT — ADR-009: fonte
 // PT-BR). Metas/hreflang/lang ficam na GolmetTitleStrategy (RN-011-1).
 @Component({
-  imports: [RouterLink, Terminal],
+  imports: [RouterLink, Terminal, DagArtefatos],
   selector: 'app-landing',
   styleUrl: './landing.scss',
   templateUrl: './landing.html',
@@ -26,6 +27,7 @@ export class Landing implements AfterViewInit, OnDestroy {
   protected readonly demo = COPY[this.locale].landing.demo;
   protected readonly benefits = COPY[this.locale].landing.benefits;
   protected readonly tech = COPY[this.locale].landing.tech;
+  protected readonly dag = COPY[this.locale].landing.dag;
   protected readonly engines = COPY[this.locale].landing.engines;
   protected readonly differentiation = COPY[this.locale].landing.differentiation;
   protected readonly journey = COPY[this.locale].landing.journey;

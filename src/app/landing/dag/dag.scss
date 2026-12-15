@@ -1,0 +1,586 @@
+// CR-007 / RN-001-7..9 — DAG de artefatos. Tokens da marca (obsidiana/ouro/âmbar)
+// + Archivo auto-hospedada (herdada do body). Contraste AA medido (RN-014):
+//   texto  #b3b9c0 s/ #23272c = 7.1:1 · ouro #e8b44a s/ #3a3020 = 7.6:1
+//   brasa  #ff9a6b s/ #3a2520 = 7.2:1 · bordas de controle #6b727c s/ #1a1d21 = 3.6:1
+// Alturas fixas (modos, aspect-ratio do palco, min-height do HUD) casam com o
+// placeholder do @defer em landing.scss — sem layout shift (RN-017).
+
+:host {
+  --dag-gold: var(--gm-ouro, #e8b44a);
+  --dag-ember: var(--gm-amber, #ff6b35);
+  --dag-ember-light: #ff9a6b;
+  --dag-text: var(--gm-text, #e9e6df);
+  --dag-muted: var(--gm-text-muted, #b3b9c0);
+  --dag-surface: var(--gm-surface, #23272c);
+  --dag-control: #6b727c;
+  --dag-silver: #b9bfc7;
+  --dag-silver-sun: #d8dde3;
+  --dag-arrow: #9aa0a8;
+  --dag-pulse: #ffe2a0;
+  --dag-shade: var(--gm-obsidiana, #1a1d21);
+  display: block;
+}
+
+.dag {
+  margin: 0 auto;
+  max-width: 900px;
+  position: relative;
+}
+
+.modos {
+  align-items: center;
+  display: flex;
+  height: 2.5rem;
+  justify-content: center;
+}
+
+.modos-grupo {
+  display: flex;
+  gap: 6px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.modo,
+.chip,
+.pausa,
+.zoom-btn {
+  background: none;
+  border: 1px solid var(--dag-control);
+  color: var(--dag-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-color: var(--dag-gold);
+    color: var(--dag-text);
+  }
+
+  &.at {
+    border-color: var(--dag-gold);
+    color: var(--dag-gold);
+  }
+}
+
+.modo {
+  border-radius: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 14px;
+}
+
+.wrap {
+  aspect-ratio: 900 / 820;
+  position: relative;
+  width: 100%;
+}
+
+.grafo {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  touch-action: pan-y pinch-zoom;
+  width: 100%;
+}
+
+.zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  left: 4px;
+  position: absolute;
+  top: 4px;
+  z-index: 4;
+}
+
+.zoom-btn {
+  background: var(--dag-surface);
+  border-radius: 8px;
+  font-size: 16px;
+  height: 32px;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+}
+
+.halo,
+.sol {
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.t {
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.s {
+  fill: var(--dag-muted);
+  font-size: 12.5px;
+  text-anchor: middle;
+}
+
+.edge {
+  fill: none;
+  opacity: 0.8;
+  stroke: var(--dag-control);
+  stroke-width: 1.6;
+  transition:
+    stroke 0.5s,
+    opacity 0.35s;
+
+  &.on {
+    stroke: rgba(232, 180, 74, 0.7);
+  }
+}
+
+.dot {
+  pointer-events: none;
+}
+
+.n {
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible rect {
+    stroke: var(--dag-gold);
+    stroke-width: 3;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  rect {
+    fill: var(--dag-surface);
+    stroke: var(--dag-control);
+    stroke-width: 1.5;
+    transition:
+      fill 0.5s,
+      stroke 0.5s,
+      filter 0.5s,
+      opacity 0.35s;
+  }
+
+  text {
+    fill: var(--dag-muted);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-anchor: middle;
+    transition: fill 0.5s;
+  }
+
+  &.c rect {
+    stroke-dasharray: 4 3;
+  }
+
+  &.on rect {
+    fill: #3a3020;
+    filter: drop-shadow(0 0 8px var(--dag-gold));
+    stroke: var(--dag-gold);
+  }
+
+  &.on text {
+    fill: var(--dag-gold);
+  }
+
+  // cena do bloqueio: o validate rejeita o pulso sem evidência
+  &.block rect {
+    fill: #3a2520;
+    filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.85));
+    stroke: var(--dag-ember);
+  }
+
+  &.block text {
+    fill: var(--dag-ember-light);
+  }
+
+  // rastreabilidade: ancestrais dourados, descendentes em brasa, resto esmaece
+  &.anc rect {
+    fill: #3a3020;
+    stroke: var(--dag-gold);
+  }
+
+  &.anc text {
+    fill: var(--dag-gold);
+  }
+
+  &.desc rect {
+    fill: #3a2520;
+    stroke: var(--dag-ember);
+  }
+
+  &.desc text {
+    fill: var(--dag-ember-light);
+  }
+
+  &.sel rect {
+    stroke: var(--dag-gold);
+    stroke-width: 3;
+  }
+
+  &.dim {
+    opacity: 0.22;
+  }
+}
+
+.edge.anc {
+  stroke: rgba(232, 180, 74, 0.55);
+}
+
+.edge.desc {
+  stroke: rgba(255, 107, 53, 0.5);
+}
+
+.edge.dim {
+  opacity: 0.15;
+}
+
+.verdict {
+  fill: var(--dag-ember-light);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  text-anchor: middle;
+  transition: opacity 0.3s;
+
+  &.on {
+    opacity: 1;
+  }
+}
+
+.core {
+  fill: var(--dag-gold);
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  opacity: 0.18;
+  pointer-events: none;
+  text-anchor: middle;
+  transition:
+    opacity 0.6s,
+    filter 0.6s;
+
+  &.on {
+    filter: drop-shadow(0 0 18px rgba(232, 180, 74, 0.9));
+    opacity: 1;
+  }
+}
+
+// modo "Siga uma regra": o mapa esmaece; estação ativa e trilha brilham
+.historia {
+  .n,
+  .edge,
+  .halo,
+  .sol,
+  .core {
+    opacity: 0.12;
+  }
+
+  .n.estacao,
+  .n.trilha {
+    opacity: 1;
+  }
+
+  .n.estacao rect {
+    fill: #3a3020;
+    filter: drop-shadow(0 0 10px var(--dag-gold));
+    stroke: var(--dag-gold);
+  }
+
+  .n.estacao text,
+  .n.trilha text {
+    fill: var(--dag-gold);
+  }
+
+  .n.trilha rect {
+    fill: #332b1e;
+    stroke: rgba(232, 180, 74, 0.75);
+  }
+
+  .edge.trilha {
+    opacity: 0.9;
+    stroke: rgba(232, 180, 74, 0.6);
+  }
+}
+
+// clímax: halos recuam e a marca toma o palco
+.fim {
+  .halo {
+    opacity: 0.45 !important;
+  }
+
+  .sol {
+    opacity: 0.75 !important;
+  }
+
+  .t,
+  .s {
+    opacity: 0.55;
+  }
+}
+
+.protagonista,
+.painel {
+  background: var(--dag-surface);
+  border: 1px solid var(--dag-gold);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  color: var(--dag-text);
+  font-size: 13px;
+  line-height: 1.5;
+  position: absolute;
+  z-index: 5;
+}
+
+.protagonista {
+  padding: 12px 14px;
+  transform: translate(14px, -50%);
+  width: 290px;
+
+  &.flip {
+    transform: translate(calc(-100% - 14px), -50%);
+  }
+}
+
+.p-est {
+  color: var(--dag-gold);
+  font-weight: 800;
+}
+
+.p-arq {
+  color: var(--dag-muted);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  margin: 2px 0 8px;
+}
+
+.p-snippet {
+  background: #1e2227;
+  border-left: 3px solid var(--dag-gold);
+  border-radius: 6px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.p-step {
+  color: var(--dag-gold);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  margin-top: 8px;
+  text-align: right;
+}
+
+.painel {
+  padding: 14px 16px;
+  right: 8px;
+  top: 8px;
+  width: 270px;
+}
+
+.fecha {
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--dag-muted);
+  cursor: pointer;
+  float: right;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+
+  &:hover {
+    color: var(--dag-text);
+  }
+}
+
+.p-tipo {
+  color: var(--dag-ember-light);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.p-nome {
+  color: var(--dag-gold);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 2px 0 6px;
+}
+
+.p-desc {
+  margin: 0 0 10px;
+}
+
+.p-rot {
+  color: var(--dag-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.p-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+  max-width: 250px;
+
+  &.vazia {
+    color: var(--dag-muted);
+    font-size: 12px;
+  }
+}
+
+.p-item {
+  background: #2e3339;
+  border: 1px solid var(--dag-control);
+  border-radius: 6px;
+  color: var(--dag-text);
+  cursor: pointer;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  padding: 2px 7px;
+  text-align: left;
+  word-break: break-word;
+
+  &:hover {
+    border-color: var(--dag-gold);
+    color: var(--dag-gold);
+  }
+}
+
+.hud {
+  margin: 4px auto 0;
+  max-width: 660px;
+  min-height: 12.5rem;
+}
+
+.chips {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.chip,
+.pausa {
+  border-radius: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 28px;
+  padding: 3px 10px;
+}
+
+.pausa {
+  letter-spacing: 1px;
+}
+
+// scrubber: <input type="range"> nativo — teclado (setas/Home/End) de graça
+.progresso {
+  accent-color: var(--dag-gold);
+  cursor: pointer;
+  display: block;
+  height: 1.5rem;
+  margin: 8px auto 0;
+  max-width: 520px;
+  width: 100%;
+}
+
+.cap {
+  align-items: baseline;
+  color: var(--dag-text);
+  display: flex;
+  font-size: 14.5px;
+  gap: 10px;
+  justify-content: center;
+  line-height: 1.45;
+  margin: 8px auto 0;
+  max-width: 660px;
+  min-height: 4.5em;
+  text-align: center;
+  transition: opacity 0.35s;
+
+  &.cap-off {
+    opacity: 0;
+  }
+}
+
+.cap-n {
+  color: var(--dag-gold);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+button:focus-visible,
+.progresso:focus-visible {
+  outline: 2px solid var(--dag-gold);
+  outline-offset: 2px;
+}
+
+// mobile: o painel vira uma folha fixa no pé da tela (o grafo continua visível
+// acima); o cartão da regra fica sobre o pé do palco.
+@media (max-width: 700px) {
+  .painel {
+    bottom: 8px;
+    left: 8px;
+    max-height: 55vh;
+    overflow-y: auto;
+    position: fixed;
+    right: 8px;
+    top: auto;
+    width: auto;
+  }
+
+  .protagonista {
+    bottom: 8px !important;
+    left: 8px !important;
+    right: 8px;
+    top: auto !important;
+    transform: none !important;
+    width: auto;
+  }
+}
+
+// RN-001-9 / CR-007 restrição 2: sem transições nem reprodução automática —
+// o estado final já vem pronto (TS) e continua interativo.
+@media (prefers-reduced-motion: reduce) {
+  .halo,
+  .sol,
+  .edge,
+  .n rect,
+  .n text,
+  .verdict,
+  .core,
+  .cap,
+  .modo,
+  .chip,
+  .pausa,
+  .zoom-btn {
+    transition: none;
+  }
+}

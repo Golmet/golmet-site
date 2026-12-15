@@ -1167,3 +1167,32 @@ a.gm-badge:hover {
     transition-property: opacity;
   }
 }
+
+// ── DAG de artefatos (CR-007 / RN-001-10) ───────────────────────
+// Placeholder do @defer: MESMAS alturas do componente (modos 2.5rem + palco
+// 900:820 + HUD min 12.5rem) → o grafo entra sem layout shift (RN-017).
+.gm-dag-placeholder {
+  margin: 0 auto;
+  max-width: 900px;
+  width: 100%;
+}
+
+.gm-dag-ph-modes {
+  height: 2.5rem;
+}
+
+.gm-dag-ph-stage {
+  aspect-ratio: 900 / 820;
+  width: 100%;
+}
+
+.gm-dag-ph-hud {
+  height: 12.5rem;
+}
+
+.gm-dag-note {
+  color: var(--gm-text-muted);
+  font-size: 0.8125rem;
+  margin: var(--gm-space-1) 0 0;
+  text-align: center;
+}
