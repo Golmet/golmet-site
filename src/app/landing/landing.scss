@@ -89,7 +89,11 @@
   text-wrap: balance;
 }
 
-.gm-hl {
+.gm-punch {
+  display: inline-block; // "Foi Golmet." nunca quebra no meio — sobe inteiro
+}
+
+.gm-gold {
   color: var(--gm-ouro);
 }
 
@@ -100,12 +104,6 @@
   line-height: 1.6;
   margin: 16px 0 0;
   max-width: 34rem;
-}
-
-// A marca no fecho do sub: dourado + negrito, o único destaque do parágrafo
-.gm-sub-brand {
-  color: var(--gm-ouro);
-  font-weight: 700;
 }
 
 .gm-hero-actions {
@@ -1070,6 +1068,30 @@
   color: var(--gm-amber);
   font-size: 0.95rem;
   margin: 0;
+}
+
+// Versão vira link direto ao release no repo (pedido do operador 15/12/2026)
+.gm-prelaunch-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--motion-fast) ease-out;
+}
+
+.gm-prelaunch-link:hover {
+  color: var(--gm-ouro);
+  text-decoration: underline;
+}
+
+// Badge de versão como âncora: mesma pílula, pulso no hover
+a.gm-badge {
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  transition: filter var(--motion-fast) ease-out;
+}
+
+a.gm-badge:hover {
+  filter: brightness(1.18);
 }
 
 // ── Reveal discreto (29/11/2026) ────────────────────────────────

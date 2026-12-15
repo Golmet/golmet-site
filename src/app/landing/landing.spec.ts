@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 
 import { Landing } from './landing';
 import { COPY } from '../shared/copy/copy';
-import { CLI_VERSION } from '../shared/cli-version.generated';
+import { CLI_VERSION, CLI_COMMANDS, CLI_ENGINES } from '../shared/cli-version.generated';
 
 // RN-001-1 — conceito "mostra, não conta" (CR-004 v2): hero com stats reais,
 // demo interativa de saída real, cenas dor→comando, jornada em 3 trilhas.
@@ -29,12 +29,12 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(img!.getAttribute('loading')).toBe('eager');
     // headline em ouro, sem badge de release na dobra
     expect(compiled.querySelector('.gm-hero-badge')).toBeNull();
-    expect(compiled.querySelector('.gm-hl')?.textContent).toContain('AI multiplied the code');
+    expect(compiled.querySelector('.gm-gold')?.textContent).toContain('GOLMET');
     // stats reais, nada de ROI inventado
     const stats = compiled.querySelectorAll('.gm-stat');
     expect(stats.length).toBe(4);
-    expect(compiled.textContent).toContain('18');
-    expect(compiled.textContent).toContain('AI agents supported');
+    expect(compiled.textContent).toContain(CLI_COMMANDS);
+    expect(compiled.textContent).toContain('AI engines supported');
     // CTAs do hero: comando copiável primário + GitHub secundário; sem npm
     const install = compiled.querySelector('.gm-install-block .gm-install-command');
     expect(install?.textContent).toContain('npm i -g golmet-cli');
@@ -75,10 +75,11 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     const names = Array.from(embers).map((el) => el.style.getPropertyValue('--kf'));
     expect(new Set(names).size).toBe(4); // 4 shapes de janela visível (dur/20)
 
-    // H1 em dois tempos: 1ª frase no span dourado, 2ª em span próprio —
+    // H1 em três tempos: cena, punch e marca em span próprio —
     // a entrada só da segunda não muda o texto acessível do h1
-    expect(compiled.querySelector('.gm-hl')?.textContent?.length).toBeGreaterThan(0);
-    expect((compiled.querySelector('.gm-title-follow')?.textContent ?? '').length).toBeGreaterThan(0);
+    expect(compiled.querySelector('.gm-title-follow')?.textContent?.length).toBeGreaterThan(0);
+    expect(compiled.querySelector('.gm-punch')?.textContent?.length).toBeGreaterThan(0);
+    expect(compiled.querySelector('.gm-gold')?.textContent?.length).toBeGreaterThan(0);
   });
 
   it('trilha "Testar hoje" absorve o quickstart: 3 passos com descrição e selo de versão', () => {
@@ -220,7 +221,7 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelectorAll('.gm-engine-chip').length).toBe(7);
+    expect(compiled.querySelectorAll('.gm-engine-chip').length).toBe(Number(CLI_ENGINES));
     expect(compiled.querySelector('.gm-engine-chip')?.textContent).toContain('OpenCode');
     expect(compiled.querySelectorAll('.gm-diff-item').length).toBe(3);
     expect(compiled.querySelector('.gm-diff-item')?.textContent).toContain('Markdown in your git');
@@ -310,7 +311,7 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    expect(compiled.querySelector('.gm-hero h1')?.textContent).toContain('A IA multiplicou o código');
+    expect(compiled.querySelector('.gm-hero h1')?.textContent).toContain('Enquanto você lê isso, alguém entregou uma sprint inteira sozinho');
     expect(compiled.textContent).toContain('comandos lançados');
     expect(compiled.querySelector('.gm-track .gm-badge')?.textContent).toContain(`v${CLI_VERSION}`);
     // trilha 1 com docs localizadas

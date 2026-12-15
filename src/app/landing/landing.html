@@ -3,8 +3,8 @@
   <!-- HERO: headline com apelo + Arki + stats reais + ação primária -->
   <section class="gm-hero">
     <div class="gm-hero-copy">
-      <h1><span class="gm-hl">{{ copy.titleLead }}</span> <span class="gm-title-follow">{{ copy.titleFollow }}</span></h1>
-      <p class="gm-sub" data-reveal>{{ copy.subLead }} <span class="gm-sub-brand">{{ copy.subBrand }}</span></p>
+      <h1><span class="gm-title-follow">{{ copy.titleLead }}</span> <span class="gm-punch">{{ copy.punch }}&nbsp;<span class="gm-gold">{{ copy.brand }}</span></span></h1>
+      <p class="gm-sub" data-reveal>{{ copy.sub }}</p>
       <div class="gm-hero-actions">
         <div class="gm-install-block">
           <code class="gm-install-command">{{ copy.install.command }}</code>
@@ -160,7 +160,7 @@
           <div class="gm-track-head">
             <h3>{{ track.title }}</h3>
             @if (i === 0) {
-              <span class="gm-badge">{{ journey.badge }}</span>
+              <a class="gm-badge gm-badge-link" [href]="journey.badgeHref" target="_blank" rel="noopener">{{ journey.badge }}</a>
             }
             @if (track.badge) {
               <span class="gm-badge">{{ track.badge }}</span>
@@ -209,7 +209,7 @@
       </div>
       <a class="gm-cta" href="https://github.com/Golmet/golmet-cli" target="_blank" rel="noopener">{{ ctas.github }}</a>
     </div>
-    <p class="gm-prelaunch">{{ finalCta.release }}</p>
+    <p class="gm-prelaunch"><a class="gm-prelaunch-link" [href]="finalCta.releaseHref" target="_blank" rel="noopener">{{ finalCta.release }}</a></p>
   </section>
 </div>
 </main>

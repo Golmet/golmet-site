@@ -13,7 +13,7 @@
 // Arki NUNCA é retratado criando conteúdo — só diagnostica, cita
 // evidência e bloqueia.
 
-import { CLI_VERSION } from '../cli-version.generated';
+import { CLI_VERSION, CLI_COMMANDS, CLI_ENGINES, CLI_ENGINE_LIST } from '../cli-version.generated';
 
 export type Locale = 'en' | 'pt-BR';
 
@@ -38,9 +38,9 @@ export interface CopyTree {
   readonly landing: {
     readonly hero: {
       readonly titleLead: string;
-      readonly titleFollow: string;
-      readonly subLead: string;
-      readonly subBrand: string;
+      readonly punch: string;
+      readonly brand: string;
+      readonly sub: string;
       readonly install: { readonly command: string };
       readonly stats: readonly { readonly value: string; readonly label: string }[];
     };
@@ -83,6 +83,7 @@ export interface CopyTree {
       readonly heading: string;
       readonly note: string;
       readonly badge: string;
+      readonly badgeHref: string;
       readonly tracks: readonly {
         readonly title: string;
         readonly tagline: string;
@@ -103,6 +104,7 @@ export interface CopyTree {
       readonly text: string;
       readonly command: string;
       readonly release: string;
+      readonly releaseHref: string;
     };
   };
   readonly portal: {
@@ -136,15 +138,15 @@ export interface CopyTree {
 const ptBR: CopyTree = {
   landing: {
     hero: {
-      titleLead: 'A IA multiplicou o código.',
-      titleFollow: 'Falta multiplicar você.',
-      subLead:
-        'Enquanto você lê isso, alguém entregou uma sprint inteira sozinho. Não foi talento. Foi',
-      subBrand: 'Golmet.',
+      titleLead: 'Enquanto você lê isso, alguém entregou uma sprint inteira sozinho. Não foi talento.',
+      punch: 'Foi',
+      brand: 'Golmet.',
+      sub:
+        'Não foi sorte. Foi método: regras versionadas com dono, evidência de arquivo e hash em cada linha, e um validate que bloqueia divergência antes do deploy.',
       install: { command: 'npm i -g golmet-cli' },
       stats: [
-        { value: '18', label: 'comandos lançados' },
-        { value: '7', label: 'agentes de IA suportados' },
+        { value: CLI_COMMANDS, label: 'comandos lançados' },
+        { value: CLI_ENGINES, label: 'Engines de IA suportados' },
         { value: '0', label: 'dependências de runtime' },
         { value: 'MIT', label: 'licença aberta, custo zero' },
       ],
@@ -234,7 +236,7 @@ const ptBR: CopyTree = {
     engines: {
       label: 'Funciona com o seu agente',
       apoio: 'Os requisitos ficam no seu git. Troque de engine sem migrar nada.',
-      engines: ['OpenCode', 'Claude Code', 'Cursor', 'Codex', 'Gemini CLI', 'Copilot CLI', 'VS Code Copilot'],
+      engines: CLI_ENGINE_LIST,
     },
     differentiation: {
       heading: 'Por que a documentação continua viva',
@@ -258,6 +260,7 @@ const ptBR: CopyTree = {
       heading: 'Sua jornada com o Golmet',
       note: 'Três trilhas. Todas partem da mesma instalação.',
       badge: `v${CLI_VERSION}`,
+      badgeHref: `https://github.com/Golmet/golmet-cli/releases/tag/v${CLI_VERSION}`,
       tracks: [
         {
           title: 'Testar hoje',
@@ -396,6 +399,7 @@ const ptBR: CopyTree = {
       text: 'Um comando. Um workspace. A verdade versionada no seu git.',
       command: 'npm i -g golmet-cli',
       release: `v${CLI_VERSION} · Licença MIT`,
+      releaseHref: `https://github.com/Golmet/golmet-cli/releases/tag/v${CLI_VERSION}`,
     },
   },
   portal: {
@@ -434,15 +438,15 @@ const ptBR: CopyTree = {
 const en: CopyTree = {
   landing: {
     hero: {
-      titleLead: 'AI multiplied the code.',
-      titleFollow: 'Multiplying you comes next.',
-      subLead:
-        'While you read this, someone shipped an entire sprint alone. It was not talent. It was',
-      subBrand: 'GOLMET.',
+      titleLead: 'While you read this, someone shipped an entire sprint alone. It was not talent.',
+      punch: 'It was',
+      brand: 'GOLMET.',
+      sub:
+        'Not luck. Method: versioned rules with an owner, file and hash evidence on every line, and a validate that blocks divergence before deploy.',
       install: { command: 'npm i -g golmet-cli' },
       stats: [
-        { value: '18', label: 'commands shipped' },
-        { value: '7', label: 'AI agents supported' },
+        { value: CLI_COMMANDS, label: 'commands shipped' },
+        { value: CLI_ENGINES, label: 'AI engines supported' },
         { value: '0', label: 'runtime dependencies' },
         { value: 'MIT', label: 'open license, zero cost' },
       ],
@@ -532,7 +536,7 @@ const en: CopyTree = {
     engines: {
       label: 'Works with your agent',
       apoio: 'Your requirements live in your git. Switch engines without migrating anything.',
-      engines: ['OpenCode', 'Claude Code', 'Cursor', 'Codex', 'Gemini CLI', 'Copilot CLI', 'VS Code Copilot'],
+      engines: CLI_ENGINE_LIST,
     },
     differentiation: {
       heading: 'Why the documentation stays alive',
@@ -556,6 +560,7 @@ const en: CopyTree = {
       heading: 'Your GOLMET journey',
       note: 'Three tracks. All of them start from the same install.',
       badge: `v${CLI_VERSION}`,
+      badgeHref: `https://github.com/Golmet/golmet-cli/releases/tag/v${CLI_VERSION}`,
       tracks: [
         {
           title: 'Try it today',
@@ -694,6 +699,7 @@ const en: CopyTree = {
       text: 'One command. One workspace. Versioned truth in your git.',
       command: 'npm i -g golmet-cli',
       release: `v${CLI_VERSION} · MIT license`,
+      releaseHref: `https://github.com/Golmet/golmet-cli/releases/tag/v${CLI_VERSION}`,
     },
   },
   portal: {
