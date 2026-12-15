@@ -1,0 +1,343 @@
+<div class="dag" [class.dag-calm]="calm()" [attr.data-mode]="mode()">
+  <div class="modos">
+    @if (!model().injected) {
+      <div class="modos-grupo" role="group" [attr.aria-label]="t().modes.label">
+        <button
+          type="button"
+          class="modo"
+          [class.at]="mode() === 'map'"
+          [attr.aria-pressed]="mode() === 'map'"
+          (click)="setMode('map')"
+        >
+          {{ t().modes.map }}
+        </button>
+        <button
+          type="button"
+          class="modo"
+          [class.at]="mode() === 'follow'"
+          [attr.aria-pressed]="mode() === 'follow'"
+          (click)="setMode('follow')"
+        >
+          {{ t().modes.follow }}
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="wrap">
+    <div class="zoom" role="group" [attr.aria-label]="t().zoom.label">
+      <button type="button" class="zoom-btn" [attr.aria-label]="t().zoom.in" (click)="zoomBy(0.8)">
+        +
+      </button>
+      <button
+        type="button"
+        class="zoom-btn"
+        [attr.aria-label]="t().zoom.out"
+        (click)="zoomBy(1.25)"
+      >
+        &minus;
+      </button>
+      <button
+        type="button"
+        class="zoom-btn"
+        [attr.aria-label]="t().zoom.reset"
+        (click)="resetView()"
+      >
+        &#8634;
+      </button>
+    </div>
+
+    <svg
+      #svg
+      class="grafo"
+      [class.historia]="mode() === 'follow'"
+      [class.fim]="coreOn()"
+      [attr.viewBox]="viewBoxAttr()"
+      role="group"
+      [attr.aria-label]="t().graphLabel"
+      (wheel)="onWheel($event)"
+      (pointerdown)="onBgDown($event)"
+      (pointermove)="onMove($event)"
+      (pointerup)="onUp()"
+      (pointercancel)="onUp()"
+      (dblclick)="onDbl($event)"
+    >
+      <defs>
+        <marker
+          id="dag-ah"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto"
+        >
+          <path d="M0,1 L10,5 L0,9 Z" style="fill: var(--dag-arrow)" />
+        </marker>
+        <marker
+          id="dag-ah-on"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto"
+        >
+          <path d="M0,1 L10,5 L0,9 Z" style="fill: var(--dag-gold)" />
+        </marker>
+        @for (h of halos; track h.id) {
+          <radialGradient
+            [attr.id]="h.id"
+            gradientUnits="userSpaceOnUse"
+            [attr.cx]="h.cx"
+            [attr.cy]="h.cy"
+            r="240"
+          >
+            <stop offset=".12" [style.stop-color]="h.color" [attr.stop-opacity]="h.op" />
+            <stop offset="1" [style.stop-color]="h.color" stop-opacity="0" />
+          </radialGradient>
+        }
+        <radialGradient
+          id="dag-core-shade"
+          gradientUnits="userSpaceOnUse"
+          cx="450"
+          cy="385"
+          r="160"
+        >
+          <stop offset="0" style="stop-color: var(--dag-shade)" stop-opacity=".82" />
+          <stop offset="1" style="stop-color: var(--dag-shade)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <g aria-hidden="true">
+        @for (h of halos; track h.id; let i = $index) {
+          <circle
+            class="halo"
+            [attr.cx]="h.cx"
+            [attr.cy]="h.cy"
+            r="240"
+            [attr.fill]="'url(#' + h.id + ')'"
+            [style.opacity]="sunGlow()[i].halo"
+          />
+        }
+        @for (ring of t().rings; track ring.title; let i = $index) {
+          <text
+            class="t"
+            [attr.x]="rings[i].x"
+            [attr.y]="rings[i].y"
+            [attr.font-size]="rings[i].size"
+            [style.fill]="rings[i].fill"
+          >
+            {{ ring.title }}
+          </text>
+          @for (line of ring.lines; track line; let j = $index) {
+            <text class="s" [attr.x]="rings[i].x" [attr.y]="rings[i].lineY[j]">{{ line }}</text>
+          }
+        }
+      </g>
+
+      <g class="edges">
+        @for (e of edgeViews(); track e.from + '>' + e.to) {
+          <path
+            class="edge"
+            [class.on]="e.lit"
+            [class.anc]="edgeUp(e)"
+            [class.desc]="edgeDown(e)"
+            [class.dim]="edgeDim(e)"
+            [class.trilha]="edgeTrail(e)"
+            [attr.d]="e.d"
+            [attr.marker-end]="e.lit ? 'url(#dag-ah-on)' : 'url(#dag-ah)'"
+          />
+        }
+      </g>
+      <g aria-hidden="true">
+        @for (e of edgeViews(); track e.from + '>' + e.to) {
+          <circle
+            class="dot"
+            r="4"
+            [attr.cx]="e.dot.x"
+            [attr.cy]="e.dot.y"
+            [attr.opacity]="e.dot.opacity"
+            [style.fill]="e.reject ? 'var(--dag-ember-light)' : 'var(--dag-pulse)'"
+          />
+        }
+        @for (s of sols; track $index) {
+          <circle
+            class="sol"
+            [attr.cx]="suns[$index].x"
+            [attr.cy]="suns[$index].y"
+            r="13"
+            [style.fill]="s.fill"
+            [style.opacity]="sunGlow()[$index].sol"
+            [style.filter]="'drop-shadow(0 0 14px ' + s.glow + ')'"
+          />
+        }
+        <ellipse
+          cx="450"
+          cy="385"
+          rx="170"
+          ry="90"
+          fill="url(#dag-core-shade)"
+          pointer-events="none"
+        />
+        @if (!coreOn()) {
+          <text class="core" x="450" y="398">{{ t().core }}</text>
+        }
+        <text
+          class="verdict"
+          [class.on]="verdict().on"
+          [attr.x]="verdict().x"
+          [attr.y]="verdict().y"
+        >
+          {{ t().verdict }}
+        </text>
+      </g>
+
+      <g class="nodes">
+        @for (n of nodeViews(); track n.id) {
+          <g
+            class="n"
+            [attr.data-node]="n.id"
+            [class.c]="n.kind === 'code'"
+            [class.on]="n.lit"
+            [class.block]="n.blocked"
+            [class.anc]="isAnc(n.id)"
+            [class.desc]="isDesc(n.id)"
+            [class.dim]="isDim(n.id)"
+            [class.estacao]="isStation(n.id)"
+            [class.trilha]="isTrail(n.id)"
+            [class.sel]="selected() === n.id"
+            [attr.transform]="'translate(' + (n.x - n.ax) + ',' + (n.y - n.ay) + ')'"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="nodeAria(n)"
+            [attr.aria-pressed]="selected() === n.id"
+            (pointerdown)="onNodeDown($event, n.id)"
+            (pointerenter)="onNodeEnter($event, n.id)"
+            (pointerleave)="onNodeLeave()"
+            (focus)="onNodeFocus(n.id)"
+            (blur)="onNodeLeave()"
+            (keydown.enter)="select(n.id, true)"
+            (keydown.space)="select(n.id, true); $event.preventDefault()"
+          >
+            <title>{{ n.desc }}</title>
+            <rect
+              [attr.x]="n.ax - n.w / 2"
+              [attr.y]="n.ay - 14"
+              [attr.width]="n.w"
+              height="28"
+              [attr.rx]="n.kind === 'file' ? 6 : 14"
+            />
+            <text [attr.x]="n.ax" [attr.y]="n.ay + 4">{{ n.label }}</text>
+          </g>
+        }
+      </g>
+
+      @if (coreOn()) {
+        <text class="core on" x="450" y="398" aria-hidden="true">{{ t().core }}</text>
+      }
+    </svg>
+
+    @if (mode() === 'follow') {
+      <div
+        class="protagonista"
+        [class.flip]="card().flip"
+        [style.left.%]="card().left"
+        [style.top.%]="card().top"
+      >
+        <div class="p-est">{{ station().copy.title }}</div>
+        <div class="p-arq">{{ station().copy.source }}</div>
+        <div class="p-snippet">{{ station().copy.snippet }}</div>
+        <div class="p-step">
+          {{ station().index + 1 }}/{{ station().total }} · {{ station().copy.source }}
+        </div>
+      </div>
+    }
+
+    @if (panelNode(); as sel) {
+      <aside class="painel" role="region" [attr.aria-label]="panelLabel(sel.label)">
+        <button
+          #closeBtn
+          type="button"
+          class="fecha"
+          [attr.aria-label]="t().panel.close"
+          (click)="closePanel()"
+        >
+          &times;
+        </button>
+        <div class="p-tipo">{{ kindLabel(sel.kind) }}</div>
+        <div class="p-nome">{{ sel.label }}</div>
+        <p class="p-desc">{{ sel.desc }}</p>
+        <div class="p-grupo">
+          <div class="p-rot">{{ t().panel.before }}</div>
+          <div class="p-lista" [class.vazia]="panelBefore().length === 0">
+            @for (a of panelBefore(); track a.id) {
+              <button type="button" class="p-item" (click)="select(a.id)">{{ a.label }}</button>
+            } @empty {
+              {{ t().panel.origin }}
+            }
+          </div>
+        </div>
+        <div class="p-grupo">
+          <div class="p-rot">{{ t().panel.after }}</div>
+          <div class="p-lista" [class.vazia]="panelAfter().length === 0">
+            @for (d of panelAfter(); track d.id) {
+              <button type="button" class="p-item" (click)="select(d.id)">{{ d.label }}</button>
+            } @empty {
+              {{ t().panel.end }}
+            }
+          </div>
+        </div>
+      </aside>
+    }
+  </div>
+
+  <div class="hud">
+    @if (showChips() || showPause()) {
+      <div class="chips" role="group" [attr.aria-label]="t().hud.group">
+        @if (showChips()) {
+          @for (i of chips(); track i) {
+            <button
+              type="button"
+              class="chip"
+              [class.at]="chipActive(i)"
+              [attr.aria-pressed]="chipActive(i)"
+              [attr.aria-label]="chipAria(i)"
+              (click)="goChip(i)"
+            >
+              {{ chipLabel(i) }}
+            </button>
+          }
+        }
+        @if (showPause()) {
+          <button
+            type="button"
+            class="pausa"
+            [attr.aria-pressed]="paused()"
+            [attr.aria-label]="paused() ? t().hud.play : t().hud.pause"
+            (click)="togglePause()"
+          >
+            {{ paused() ? '▶' : '❚❚' }}
+          </button>
+        }
+      </div>
+    }
+    @if (showScrubber()) {
+      <input
+        class="progresso"
+        type="range"
+        min="0"
+        [max]="model().timeline.reset"
+        step="0.1"
+        [value]="clock()"
+        [attr.aria-label]="t().hud.scrubber"
+        [attr.aria-valuetext]="caption().n + ' — ' + caption().text"
+        (input)="seek($event)"
+      />
+    }
+    <div class="cap" [class.cap-off]="capHidden()" [attr.aria-live]="capLive()" aria-atomic="true">
+      <span class="cap-n">{{ caption().n }}</span>
+      <span class="cap-t">{{ caption().text }}</span>
+    </div>
+  </div>
+</div>

@@ -106,6 +106,25 @@
     </div>
   </section>
 
+  <!-- DAG: como os artefatos das três camadas se encadeiam (CR-007, ADR-016) —
+       COMPLEMENTA a cena de evidência de gm-tech. O grafo (JS + SVG) só carrega
+       ao se aproximar da viewport; o placeholder reserva a altura final (sem
+       layout shift, RN-017) e o HTML pré-renderizado já traz título e texto. -->
+  <section class="gm-dag" id="gm-dag" aria-labelledby="gm-dag-heading" data-reveal>
+    <h2 id="gm-dag-heading">{{ dag.heading }}</h2>
+    <p class="gm-section-note">{{ dag.intro }}</p>
+    @defer (on viewport) {
+      <app-dag-artefatos [locale]="locale" />
+    } @placeholder {
+      <div class="gm-dag-placeholder" aria-hidden="true">
+        <div class="gm-dag-ph-modes"></div>
+        <div class="gm-dag-ph-stage"></div>
+        <div class="gm-dag-ph-hud"></div>
+      </div>
+    }
+    <p class="gm-dag-note">{{ dag.note }}</p>
+  </section>
+
   <!-- DEMO: o visitante RODA os comandos e vê a saída real -->
   <section class="gm-demo" id="gm-demo" aria-label="O produto em ação" data-reveal>
     <h2>{{ demo.heading }}</h2>

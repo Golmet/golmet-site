@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { provideRouter } from '@angular/router';
 
@@ -250,17 +250,17 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     expect(track2Descs[2]?.textContent).toContain('Validates structure: every rule has an owner');
   });
 
-  it('FAQ responde as objeções antes do CTA final (10 perguntas)', () => {
+  it('FAQ responde as objeções antes do CTA final (13 perguntas)', () => {
     const fixture = TestBed.createComponent(Landing);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
 
     const items = compiled.querySelectorAll('.gm-faq-item');
-    expect(items.length).toBe(10);
+    expect(items.length).toBe(13);
     expect(items[0].querySelector('summary')).not.toBeNull();
     // primeira objeção (LLM/API) e última pergunta prática (uninstall)
     expect(compiled.textContent).toContain(COPY.en.landing.faq.items[0].question);
-    expect(compiled.textContent).toContain(COPY.en.landing.faq.items[9].question);
+    expect(compiled.textContent).toContain(COPY.en.landing.faq.items[12].question);
   });
 
   it('CTA final como pergunta + link externo + comando copiável', async () => {
@@ -317,5 +317,103 @@ describe('Landing — conceito mostra, não conta (RN-001-1)', () => {
     // trilha 1 com docs localizadas
     const links = compiled.querySelectorAll<HTMLAnchorElement>('.gm-track-link');
     expect(links[0].getAttribute('href')).toBe('/docs/pt-br/getting-started-5-minutes');
+  });
+});
+
+// CR-007 / RN-001-10/12 — seção "DAG de artefatos" (ADR-016): entre gm-tech e
+// gm-demo, carregada com @defer (on viewport) e altura reservada, copy i18n,
+// sem prova social. O @defer roda em modo manual: o placeholder é o estado
+// pré-renderizado (SSG); o teste completa o bloco como o viewport faria.
+describe('Landing — seção DAG de artefatos (CR-007)', () => {
+  function create(locale?: 'pt-BR') {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [Landing],
+      providers: [
+        provideRouter([]),
+        ...(locale ? [{ provide: ActivatedRoute, useValue: { snapshot: { data: { locale } } } }] : []),
+      ],
+      deferBlockBehavior: DeferBlockBehavior.Manual,
+    });
+    const fixture = TestBed.createComponent(Landing);
+    fixture.detectChanges();
+    return { fixture, el: fixture.nativeElement as HTMLElement };
+  }
+
+  it('a seção fica ENTRE gm-tech e gm-demo, sem alterar a cena de evidência de gm-tech', () => {
+    const { el } = create();
+    const tech = el.querySelector('.gm-tech')!;
+    const dag = el.querySelector('.gm-dag')!;
+    const demo = el.querySelector('.gm-demo')!;
+    expect(tech.nextElementSibling).toBe(dag);
+    expect(dag.nextElementSibling).toBe(demo);
+    // a cena de evidência de gm-tech segue intacta (ADR-016: o DAG complementa)
+    expect(tech.querySelector('.gm-tech-evidence-line')?.textContent).toContain('[src/pedido.ts:42 @a3f9c1]');
+    expect(tech.querySelector('.gm-tech-evidence-drift-verdict')?.textContent).toContain('x diverges');
+  });
+
+  it('pré-render: título, texto e placeholder com altura reservada (sem layout shift)', () => {
+    const { el } = create();
+    const dag = el.querySelector('.gm-dag')!;
+    expect(dag.querySelector('h2')?.textContent).toContain(COPY.en.landing.dag.heading);
+    expect(dag.querySelector('.gm-section-note')?.textContent).toContain(COPY.en.landing.dag.intro);
+    // grafo ainda NÃO carregado; placeholder reserva modos + palco + HUD
+    expect(dag.querySelector('app-dag-artefatos')).toBeNull();
+    const ph = dag.querySelector('.gm-dag-placeholder');
+    expect(ph?.getAttribute('aria-hidden')).toBe('true');
+    expect(ph?.querySelectorAll('.gm-dag-ph-modes, .gm-dag-ph-stage, .gm-dag-ph-hud').length).toBe(3);
+    expect(dag.hasAttribute('data-reveal')).toBe(true);
+  });
+
+  it('@defer: o componente só entra ao completar o bloco (viewport) e substitui o placeholder', async () => {
+    const { fixture, el } = create();
+    const blocks = await fixture.getDeferBlocks();
+    expect(blocks.length).toBe(1);
+    await blocks[0].render(DeferBlockState.Complete);
+    fixture.detectChanges();
+    const dag = el.querySelector('.gm-dag')!;
+    expect(dag.querySelector('.gm-dag-placeholder')).toBeNull();
+    expect(dag.querySelectorAll('app-dag-artefatos .n').length).toBe(13);
+    // continua entre gm-tech e gm-demo depois de carregar
+    expect(el.querySelector('.gm-tech')!.nextElementSibling).toBe(dag);
+  });
+
+  it('i18n: EN na raiz, PT-BR pela rota — o grafo recebe o locale da landing', async () => {
+    const en = create();
+    await (await en.fixture.getDeferBlocks())[0].render(DeferBlockState.Complete);
+    en.fixture.detectChanges();
+    expect(en.el.querySelector('.gm-dag h2')?.textContent).toContain('From requirement to code');
+    expect(en.el.querySelector('.gm-dag [data-node="cd"]')?.textContent).toContain('source code');
+
+    const pt = create('pt-BR');
+    await (await pt.fixture.getDeferBlocks())[0].render(DeferBlockState.Complete);
+    pt.fixture.detectChanges();
+    expect(pt.el.querySelector('.gm-dag h2')?.textContent).toContain(COPY['pt-BR'].landing.dag.heading);
+    expect(pt.el.querySelector('.gm-dag .gm-dag-note')?.textContent).toContain('ilustrativos');
+    expect(pt.el.querySelector('.gm-dag [data-node="cd"]')?.textContent).toContain('código-fonte');
+    expect(pt.el.querySelector('.gm-dag .cap-t')?.textContent).toBe(COPY['pt-BR'].landing.dag.chapters[0]);
+  });
+
+  it('RN-006: sem prova social; exemplos ilustrativos distintos dos de gm-tech', async () => {
+    const { fixture, el } = create();
+    await (await fixture.getDeferBlocks())[0].render(DeferBlockState.Complete);
+    fixture.detectChanges();
+    const text = el.querySelector('.gm-dag')!.textContent ?? '';
+    expect(text).not.toMatch(/stars?\b|estrelas?|testimonial|depoimento|case study|customers? (use|trust)/i);
+    expect(text).toContain('Illustrative examples');
+    expect(text).not.toContain('pedido.ts');
+    expect(text).not.toContain('a3f9c1');
+  });
+
+  it('RN-001-12: a seção não cria botões copiáveis nem links externos novos', async () => {
+    const { fixture, el } = create();
+    await (await fixture.getDeferBlocks())[0].render(DeferBlockState.Complete);
+    fixture.detectChanges();
+    // contagem de botões copiáveis da landing inalterada (hero + CTA final)
+    expect(el.querySelectorAll('.gm-install-copy').length).toBe(2);
+    expect(el.querySelectorAll('.gm-dag .gm-install-copy').length).toBe(0);
+    const dag = el.querySelector('.gm-dag')!;
+    expect(dag.querySelectorAll('a[href], iframe, img, script, link').length).toBe(0);
+    expect(dag.innerHTML).not.toMatch(/https?:\/\//);
   });
 });

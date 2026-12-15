@@ -65,6 +65,53 @@ export interface CopyTree {
         readonly captionTail: string;
       };
     };
+    // CR-007 / RN-001-6 — seção "DAG de artefatos entre as camadas"
+    readonly dag: {
+      readonly heading: string;
+      readonly intro: string;
+      readonly note: string;
+      readonly graphLabel: string;
+      readonly core: string;
+      readonly verdict: string;
+      readonly realCaption: string;
+      readonly rings: readonly { readonly title: string; readonly lines: readonly string[] }[];
+      /** rótulo e descrição por id de nó — chaves = ids do grafo canônico (dag.model.ts) */
+      readonly nodes: Readonly<Record<string, { readonly label: string; readonly desc: string }>>;
+      /** 5 capítulos + o final (grafo completo) */
+      readonly chapters: readonly string[];
+      /** modo "Siga uma regra": 7 estações, na ordem de HISTORY_NODES */
+      readonly history: readonly {
+        readonly title: string;
+        readonly source: string;
+        readonly snippet: string;
+      }[];
+      readonly modes: { readonly label: string; readonly map: string; readonly follow: string };
+      readonly hud: {
+        readonly group: string;
+        readonly chapterAria: string;
+        readonly finalAria: string;
+        readonly stepAria: string;
+        readonly play: string;
+        readonly pause: string;
+        readonly scrubber: string;
+      };
+      readonly zoom: {
+        readonly label: string;
+        readonly in: string;
+        readonly out: string;
+        readonly reset: string;
+      };
+      readonly panel: {
+        readonly label: string;
+        readonly close: string;
+        readonly before: string;
+        readonly after: string;
+        readonly origin: string;
+        readonly end: string;
+        readonly nodeHint: string;
+        readonly kind: { readonly file: string; readonly code: string; readonly step: string };
+      };
+    };
     readonly benefits: {
       readonly heading: string;
       readonly items: readonly { readonly title: string; readonly text: string }[];
@@ -186,6 +233,106 @@ const ptBR: CopyTree = {
         caption: 'Cada regra cita arquivo, linha e hash do código. Se o hash divergir, o',
         captionCode: 'golmet validate',
         captionTail: 'bloqueia a entrada no projeto.',
+      },
+    },
+    // CR-007 / RN-001-6 — FONTE PT-BR (ADR-009/RN-013). Exemplos ilustrativos:
+    // arquivo e hash DISTINTOS dos da cena de evidência de `tech` (ADR-016).
+    dag: {
+      heading: 'Do requisito ao código, cada artefato rastreável',
+      intro:
+        'Cada documento nasce de outro e alimenta o próximo. Clique num artefato para ver o que precisa existir antes dele e o que depende dele depois — e veja o validate bloquear o que diverge.',
+      note: 'Exemplos ilustrativos, sem dados de clientes.',
+      graphLabel:
+        'Grafo dirigido de artefatos sobre três camadas: CLI, Workflow Agêntico e Metodologia. Cada artefato é um botão; ao escolher um, o painel lista o que vem antes e o que vem depois dele.',
+      core: 'GOLMET',
+      verdict: 'x diverge',
+      realCaption: 'Grafo do módulo: cada artefato rastreável até a origem.',
+      rings: [
+        { title: 'CLI', lines: ['binário determinístico', 'valida e bloqueia'] },
+        { title: 'Workflow Agêntico', lines: ['skills gm-* produzem', 'e executam sob o contrato'] },
+        { title: 'Metodologia', lines: ['markdown no seu git'] },
+      ],
+      nodes: {
+        ch: { label: 'PROJECT_CHARTER.md', desc: 'O contrato do projeto — modos, idioma, limites.' },
+        rq: { label: 'REQUIREMENTS.md · RNs', desc: 'Regras de negócio confirmadas — o vocabulário da verdade.' },
+        cr: { label: 'CHANGE_REQUESTS.md', desc: 'Mudança solicitada em requisito já confirmado.' },
+        an: { label: 'analysis/ · specs/', desc: 'Análise funcional e especificação técnica por regra.' },
+        dc: { label: 'DECISIONS.md', desc: 'Decisões formais com rastreabilidade RN/PEND.' },
+        dl: { label: 'delivery/Feature.md', desc: 'A feature aprovada para implementação (RN-âncora).' },
+        cd: { label: 'código-fonte', desc: 'O código produzido pelo agente sob o contrato.' },
+        ev: { label: '[arquivo:linha @hash]', desc: 'Evidência: arquivo, linha e hash citados pela regra.' },
+        mc: { label: 'MCP · gm_*', desc: 'Skills e tools MCP que o agente executa.' },
+        gt: { label: 'golmet validate · H1–H10', desc: 'Os portões H1–H10 que bloqueiam divergência.' },
+        ix: { label: 'golmet.index.json', desc: 'Índice do workspace — estados e léxicos compostos.' },
+        tr: { label: 'TRACEABILITY.md', desc: 'Matriz de rastreabilidade RN → documento downstream.' },
+        pk: { label: 'pack de conhecimento', desc: 'Conhecimento acumulado entre projetos.' },
+      },
+      chapters: [
+        'Requisitos nascem da primeira conversa — charter, regras e mudanças no seu git.',
+        'Tradução técnica — as regras viram especificação, decisões e tasks.',
+        'Execução sob contrato — o agente escreve código e evidência arquivo a arquivo.',
+        'Arbitragem — o validate bloqueia o que diverge e libera o que traz evidência.',
+        'Acúmulo — a rastreabilidade fecha e o conhecimento vira pack.',
+        'O grafo completo: cada artefato rastreável até a origem.',
+      ],
+      history: [
+        {
+          title: 'A regra nasce',
+          source: 'REQUIREMENTS.md',
+          snippet: 'RN-009 — Reembolso acima de R$ 500 exige aprovação do financeiro.',
+        },
+        {
+          title: 'A regra vira especificação',
+          source: 'analysis/RN-009',
+          snippet:
+            'ReembolsoService.solicitar() → se valor > 500 → status = AGUARDA_FINANCEIRO (transição aprovada com o cliente).',
+        },
+        {
+          title: 'A regra vira task',
+          source: 'delivery/Feature.md',
+          snippet: 'RN-009-M1 — implementar a transição de status + teste de borda (valor exatamente 500).',
+        },
+        {
+          title: 'O agente escreve o código',
+          source: 'reembolso.ts',
+          snippet: 'if (reembolso.valor > 500) reembolso.status = "AGUARDA_FINANCEIRO";',
+        },
+        {
+          title: 'O código assina a regra',
+          source: 'evidência',
+          snippet: '[src/reembolso.ts:87 @c41d7e] — citada dentro da RN-009.',
+        },
+        {
+          title: 'O validate arbitra',
+          source: 'golmet validate · H1–H10',
+          snippet: 'H4 ✓ RN-009 confere com reembolso.ts:87 @c41d7e — nada divergiu.',
+        },
+        {
+          title: 'A trilha fecha',
+          source: 'TRACEABILITY.md',
+          snippet: 'RN-009 → reembolso.ts:87 @c41d7e ✓ — rastreável da conversa ao código.',
+        },
+      ],
+      modes: { label: 'Modo de exibição', map: 'Mapa do sistema', follow: 'Siga uma regra' },
+      hud: {
+        group: 'Capítulos da narração',
+        chapterAria: 'Capítulo {n} de {total}',
+        finalAria: 'Grafo completo',
+        stepAria: 'Estação {n} de {total}',
+        play: 'Retomar a narração',
+        pause: 'Pausar a narração',
+        scrubber: 'Linha do tempo da narração',
+      },
+      zoom: { label: 'Zoom do grafo', in: 'Aproximar', out: 'Afastar', reset: 'Recentrar o grafo' },
+      panel: {
+        label: 'Rastreabilidade de {name}',
+        close: 'Fechar painel',
+        before: 'antes — o que precisa existir',
+        after: 'depois — o que usa isto',
+        origin: '— origem (nada antes)',
+        end: '— fim da cadeia (nada depois)',
+        nodeHint: 'Enter abre a rastreabilidade.',
+        kind: { file: 'arquivo', code: 'código', step: 'etapa' },
       },
     },
     benefits: {
@@ -341,6 +488,11 @@ const ptBR: CopyTree = {
             'e os outros apenas leem os mesmos arquivos.',
         },
         {
+          question: 'O que é o MCP server do Golmet?',
+          answer:
+            'Tools MCP que o seu agente chama direto: status do workspace, próximo passo do projeto, validação, lint e até o grafo de conhecimento. O `golmet mcp` registra o catálogo completo no seu engine — 15 tools prontas.',
+        },
+        {
           question: 'Quanto custa?',
           answer: 'Nada. Licença MIT no GitHub, binário nativo no npm. Sem plano e sem cadastro.',
         },
@@ -364,6 +516,11 @@ const ptBR: CopyTree = {
             'acumulado ao clonar. Sem manual e sem ilhas — o que um projeto aprende, os outros herdam.',
         },
         {
+          question: 'O que é um PACK?',
+          answer:
+            'O pacote de conhecimento da sua organização: padrões, métricas, nuances e até idiomas acumulados entre projetos. `golmet pack add` instala, `golmet pack update` atualiza — o que um time aprendeu, os outros herdam.',
+        },
+        {
           question: 'O que preciso ter instalado?',
           answer:
             'Node e npm. O `npm i -g golmet-cli` instala a CLI e o `golmet install` configura o engine, as ' +
@@ -374,6 +531,11 @@ const ptBR: CopyTree = {
           answer:
             'Não. Tudo roda localmente — o Golmet instala as habilidades no seu engine e lê o seu projeto na ' +
             'sua máquina. Sem cadastro e sem serviço para manter.',
+        },
+        {
+          question: 'O Golmet é internacional?',
+          answer:
+            'O catálogo oficial é canônico em inglês e o kit aceita locales extras fornecidos por packs — com engine de i18n completo (lint, status, diff, scaffold, config) e tools MCP gm_i18n_* para contribuir idiomas.',
         },
         {
           question: 'Como atualizo o Golmet?',
@@ -486,6 +648,105 @@ const en: CopyTree = {
         caption: 'Every rule cites the file, line and hash of its code. If the hash diverges,',
         captionCode: 'golmet validate',
         captionTail: 'blocks it from entering the project.',
+      },
+    },
+    // CR-007 / RN-001-6 — EN derivado da fonte PT-BR (RN-011/RN-013).
+    dag: {
+      heading: 'From requirement to code, every artifact traceable',
+      intro:
+        'Each document is born from another and feeds the next. Click an artifact to see what must exist before it and what depends on it after, and watch validate block whatever diverges.',
+      note: 'Illustrative examples, no customer data.',
+      graphLabel:
+        'Directed graph of artifacts over three layers: CLI, Agentic Workflow and Methodology. Each artifact is a button; choosing one opens a panel listing what comes before and after it.',
+      core: 'GOLMET',
+      verdict: 'x diverges',
+      realCaption: 'Module graph: every artifact traceable to its origin.',
+      rings: [
+        { title: 'CLI', lines: ['deterministic binary', 'validates and blocks'] },
+        { title: 'Agentic Workflow', lines: ['gm-* skills write', 'and run under the contract'] },
+        { title: 'Methodology', lines: ['markdown in your git'] },
+      ],
+      nodes: {
+        ch: { label: 'PROJECT_CHARTER.md', desc: 'The project contract — modes, language, limits.' },
+        rq: { label: 'REQUIREMENTS.md · RNs', desc: 'Confirmed business rules — the vocabulary of truth.' },
+        cr: { label: 'CHANGE_REQUESTS.md', desc: 'A requested change to an already confirmed requirement.' },
+        an: { label: 'analysis/ · specs/', desc: 'Functional analysis and technical specification per rule.' },
+        dc: { label: 'DECISIONS.md', desc: 'Formal decisions traceable to RNs and open questions.' },
+        dl: { label: 'delivery/Feature.md', desc: 'The feature approved for implementation (anchor RN).' },
+        cd: { label: 'source code', desc: 'The code the agent produced under the contract.' },
+        ev: { label: '[file:line @hash]', desc: 'Evidence: the file, line and hash a rule cites.' },
+        mc: { label: 'MCP · gm_*', desc: 'Skills and MCP tools the agent runs.' },
+        gt: { label: 'golmet validate · H1–H10', desc: 'The H1–H10 gates that block divergence.' },
+        ix: { label: 'golmet.index.json', desc: 'Workspace index — states and composed lexicons.' },
+        tr: { label: 'TRACEABILITY.md', desc: 'Traceability matrix from each RN to its downstream documents.' },
+        pk: { label: 'knowledge pack', desc: 'Knowledge accumulated across projects.' },
+      },
+      chapters: [
+        'Requirements start with the first conversation — charter, rules and changes in your git.',
+        'Technical translation — rules become specification, decisions and tasks.',
+        'Execution under contract — the agent writes code and evidence, file by file.',
+        'Arbitration — validate blocks what diverges and releases what carries evidence.',
+        'Accumulation — traceability closes and knowledge becomes a pack.',
+        'The complete graph: every artifact traceable to its origin.',
+      ],
+      history: [
+        {
+          title: 'The rule is born',
+          source: 'REQUIREMENTS.md',
+          snippet: 'RN-009 — Refunds above $500 require finance approval.',
+        },
+        {
+          title: 'The rule becomes a specification',
+          source: 'analysis/RN-009',
+          snippet:
+            'ReembolsoService.solicitar() → if valor > 500 → status = AGUARDA_FINANCEIRO (transition approved with the client).',
+        },
+        {
+          title: 'The rule becomes a task',
+          source: 'delivery/Feature.md',
+          snippet: 'RN-009-M1 — implement the status transition + edge-case test (amount exactly 500).',
+        },
+        {
+          title: 'The agent writes the code',
+          source: 'reembolso.ts',
+          snippet: 'if (reembolso.valor > 500) reembolso.status = "AGUARDA_FINANCEIRO";',
+        },
+        {
+          title: 'The code signs the rule',
+          source: 'evidence',
+          snippet: '[src/reembolso.ts:87 @c41d7e] — cited inside RN-009.',
+        },
+        {
+          title: 'validate arbitrates',
+          source: 'golmet validate · H1–H10',
+          snippet: 'H4 ✓ RN-009 matches reembolso.ts:87 @c41d7e — nothing diverged.',
+        },
+        {
+          title: 'The trail closes',
+          source: 'TRACEABILITY.md',
+          snippet: 'RN-009 → reembolso.ts:87 @c41d7e ✓ — traceable from the conversation to the code.',
+        },
+      ],
+      modes: { label: 'Display mode', map: 'System map', follow: 'Follow a rule' },
+      hud: {
+        group: 'Narration chapters',
+        chapterAria: 'Chapter {n} of {total}',
+        finalAria: 'Complete graph',
+        stepAria: 'Station {n} of {total}',
+        play: 'Resume the narration',
+        pause: 'Pause the narration',
+        scrubber: 'Narration timeline',
+      },
+      zoom: { label: 'Graph zoom', in: 'Zoom in', out: 'Zoom out', reset: 'Recenter the graph' },
+      panel: {
+        label: 'Traceability of {name}',
+        close: 'Close panel',
+        before: 'before — what must exist',
+        after: 'after — what uses this',
+        origin: '— origin (nothing before)',
+        end: '— end of the chain (nothing after)',
+        nodeHint: 'Press Enter to open traceability.',
+        kind: { file: 'file', code: 'code', step: 'step' },
       },
     },
     benefits: {
@@ -641,6 +902,11 @@ const en: CopyTree = {
             'and the rest just read the same files.',
         },
         {
+          question: 'What is the GOLMET MCP server?',
+          answer:
+            'MCP tools your agent calls directly: workspace status, the project next step, validation, project lint and even the knowledge graph. The `golmet mcp` command registers the full catalog in your engine - 15 tools ready.',
+        },
+        {
           question: 'How much does it cost?',
           answer: 'Nothing. MIT license on GitHub, native binary on npm. No plan and no signup.',
         },
@@ -664,6 +930,11 @@ const en: CopyTree = {
             'knowledge by cloning. No manual and no islands — what one project learns, the others inherit.',
         },
         {
+          question: 'What is a PACK?',
+          answer:
+            'Your organization\'s knowledge package: patterns, metrics, nuances and even languages accumulated across projects. `golmet pack add` installs it, `golmet pack update` refreshes it - what one team learned, the others inherit.',
+        },
+        {
           question: 'What do I need installed?',
           answer:
             'Node and npm. `npm i -g golmet-cli` installs the CLI and `golmet install` sets up the engine, ' +
@@ -674,6 +945,11 @@ const en: CopyTree = {
           answer:
             'No. Everything runs locally — GOLMET installs the skills into your engine and reads your project ' +
             'on your machine. No signup and no service to maintain.',
+        },
+        {
+          question: 'Is GOLMET international?',
+          answer:
+            'The official catalog is canonically English and the kit accepts extra locales provided by packs - with a full i18n engine (lint, status, diff, scaffold, config) and gm_i18n_* MCP tools to contribute languages.',
         },
         {
           question: 'How do I update GOLMET?',
